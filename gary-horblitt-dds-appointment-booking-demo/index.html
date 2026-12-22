@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Gary Horblitt DDS — Appointment Booking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#edf3f4; --surface:#ffffff; --surface2:#f4f8f8; --ink:#12303a; --muted:#5c747d;
+    --line:#d7e3e6; --teal:#0e5a6d; --teal-dark:#093f4e;
+    --aqua:#d9ecec; --accent:#178a7a; --amber:#d9930d; --amber-bg:#fdf3dd;
+    --demo:#7c4a03; --demo-bg:#fdeec9; --radius:20px;
+    --shadow:0 18px 45px rgba(14,60,74,.13), 0 2px 8px rgba(14,60,74,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1a1f; --surface:#13262d; --surface2:#0f2027; --ink:#e7f1f3; --muted:#a3bcc3;
+      --line:#28424c; --teal:#5fc3d6; --teal-dark:#a8dde9; --aqua:#1b3a42; --accent:#4cc2ab;
+      --amber:#f0b84a; --amber-bg:#3a2f14; --demo:#ffd98a; --demo-bg:#3d3011;
+      --shadow:0 18px 45px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit; color:inherit}
+  button{cursor:pointer}
+  a{color:var(--teal)}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* Demo banner */
+  .demo-banner{background:var(--demo-bg); color:var(--demo); border-bottom:1px solid var(--line)}
+  .demo-banner .wrap{display:flex; gap:10px; align-items:center; justify-content:center; text-align:center; padding-top:10px; padding-bottom:10px; font-size:.86rem; font-weight:600}
+  .demo-banner .dot{flex:none; width:9px; height:9px; border-radius:50%; background:var(--amber)}
+
+  /* Header */
+  header{padding:22px 0 6px}
+  .head-row{display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; justify-content:space-between}
+  .wordmark{display:flex; gap:14px; align-items:center}
+  .wm-mark{
+    flex:none; width:54px; height:54px; border-radius:16px; display:grid; place-items:center;
+    background:var(--teal); color:#fff; font-weight:800; letter-spacing:.02em; font-size:1.05rem;
+  }
+  @media (prefers-color-scheme: dark){ .wm-mark{background:#174a59; color:#cfeef5} }
+  .wm-name{font-weight:800; font-size:1.28rem; letter-spacing:.01em; line-height:1.15}
+  .wm-sub{font-size:.82rem; color:var(--muted); margin-top:2px}
+  .wm-note{display:inline-block; margin-top:5px; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--demo); background:var(--demo-bg); border:1px dashed var(--amber); padding:2px 8px; border-radius:999px}
+  .head-contact{text-align:right; font-size:.92rem}
+  .head-contact .phone{font-size:1.12rem; font-weight:800; text-decoration:none; display:inline-block; padding:6px 2px}
+  .head-contact .hours{color:var(--muted)}
+
+  /* Hero */
+  .hero{display:grid; grid-template-columns:1fr 1.05fr; gap:36px; align-items:start; padding:30px 0 10px}
+  @media (max-width:880px){ .hero{grid-template-columns:1fr; gap:26px} .head-contact{text-align:left} }
+  .eyebrow{font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+  h1{font-size:clamp(2.1rem,5vw,3.3rem); line-height:1.08; margin:12px 0 14px; letter-spacing:-.02em; font-weight:800}
+  h1 em{font-family:"Newsreader", Georgia, serif; font-style:italic; font-weight:600; color:var(--teal)}
+  .lede{font-size:1.06rem; color:var(--muted); max-width:32rem; margin:0 0 22px}
+  .rating{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:22px}
+  .stars{color:var(--amber); font-size:1.15rem; letter-spacing:.12em}
+  .rating strong{font-size:1.02rem}
+  .rating span{color:var(--muted); font-size:.92rem}
+  .facts{display:grid; gap:0; border-top:1px solid var(--line); max-width:34rem}
+  .fact{display:grid; grid-template-columns:118px 1fr; gap:14px; padding:13px 2px; border-bottom:1px solid var(--line); font-size:.95rem}
+  .fact dt{font-weight:700; color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; padding-top:3px}
+  .fact dd{margin:0}
+  .fact dd .sub{display:block; color:var(--muted); font-size:.88rem}
+  .hero-note{margin-top:18px; font-size:.9rem; color:var(--muted); max-width:32rem}
+  .hero-note strong{color:var(--ink)}
+
+  /* Booking card */
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  .booking{padding:24px}
+  @media (max-width:520px){ .booking{padding:18px 16px} }
+  .booking-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .booking-top h2{margin:0; font-size:1.28rem; letter-spacing:-.01em}
+  .demo-chip{font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--demo);
+    background:var(--demo-bg); padding:4px 10px; border-radius:999px; white-space:nowrap}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:18px 0 6px}
+  .step-tab{border:0; background:none; padding:6px 2px; text-align:left; min-height:44px; color:var(--muted)}
+  .step-tab .bar{height:4px; border-radius:99px; background:var(--line); margin-bottom:7px; transition:background .25s}
+  .step-tab .lbl{font-size:.76rem; font-weight:700; line-height:1.25; display:block}
+  .step-tab[aria-current="step"]{color:var(--ink)}
+  .step-tab[aria-current="step"] .bar, .step-tab.done .bar{background:var(--accent)}
+  .step-tab:disabled{cursor:default; opacity:.75}
+  .panel{display:none; padding-top:14px}
+  .panel.active{display:block; animation:fade .3s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .panel h3{margin:0 0 4px; font-size:1.05rem}
+  .panel .hint{margin:0 0 16px; color:var(--muted); font-size:.9rem}
+
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:520px){ .visit-grid{grid-template-columns:1fr} }
+  .visit{
+    text-align:left; border:1.5px solid var(--line); background:var(--surface2); border-radius:14px;
+    padding:14px; min-height:44px; transition:border-color .15s, background .15s; width:100%;
+  }
+  .visit:hover{border-color:var(--accent)}
+  .visit[aria-pressed="true"]{border-color:var(--teal); background:var(--aqua); box-shadow:inset 0 0 0 1px var(--teal)}
+  .visit .v-name{font-weight:700; display:block; line-height:1.3}
+  .visit .v-desc{display:block; color:var(--muted); font-size:.85rem; margin-top:4px; line-height:1.45}
+  .visit .v-len{display:inline-block; margin-top:9px; font-size:.74rem; font-weight:700; color:var(--teal);
+    background:var(--surface); border:1px solid var(--line); padding:2px 8px; border-radius:999px}
+
+  .day-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:18px}
+  @media (max-width:520px){ .day-grid{grid-template-columns:repeat(3,1fr)} }
+  .day{border:1.5px solid var(--line); background:var(--surface2); border-radius:12px; padding:9px 4px; text-align:center; min-height:56px; width:100%}
+  .day .dow{display:block; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .day .dnum{display:block; font-weight:800; font-size:1.05rem; line-height:1.25}
+  .day .dmon{display:block; font-size:.74rem; color:var(--muted)}
+  .day[aria-pressed="true"]{border-color:var(--teal); background:var(--aqua); box-shadow:inset 0 0 0 1px var(--teal)}
+  .day[aria-pressed="true"] .dow, .day[aria-pressed="true"] .dmon{color:var(--teal)}
+  .times-label{font-weight:700; font-size:.9rem; margin:0 0 10px}
+  .time-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+  @media (max-width:520px){ .time-grid{grid-template-columns:repeat(3,1fr)} }
+  .time{border:1.5px solid var(--line); background:var(--surface); border-radius:10px; padding:10px 4px; font-weight:600; font-size:.92rem; min-height:44px; width:100%}
+  .time[aria-pressed="true"]{border-color:var(--teal); background:var(--teal); color:#fff}
+  @media (prefers-color-scheme: dark){ .time[aria-pressed="true"]{background:#174a59; color:#eaf7fa} }
+  .time:disabled{color:var(--muted); background:var(--surface2); text-decoration:line-through; cursor:not-allowed; opacity:.65}
+  .closed-note{margin:14px 0 0; font-size:.86rem; color:var(--muted); background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:520px){ .form-grid{grid-template-columns:1fr} }
+  .field{display:grid; gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:.85rem; font-weight:700}
+  .field label .opt{color:var(--muted); font-weight:500}
+  .field input, .field textarea{
+    border:1.5px solid var(--line); background:var(--surface2); border-radius:10px;
+    padding:11px 12px; min-height:44px; width:100%; font-size:1rem;
+  }
+  .field textarea{min-height:76px; resize:vertical}
+  .field input:focus, .field textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+  .field input.invalid{border-color:#c0392b}
+  .seg{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+  .seg button{border:1.5px solid var(--line); background:var(--surface2); border-radius:10px; padding:10px 4px; font-weight:600; font-size:.9rem; min-height:44px}
+  .seg button[aria-pressed="true"]{border-color:var(--teal); background:var(--aqua); box-shadow:inset 0 0 0 1px var(--teal)}
+  .error{display:none; margin:14px 0 0; color:#b3261e; background:#fdecea; border:1px solid #f2c6c2; border-radius:10px; padding:10px 12px; font-size:.9rem; font-weight:600}
+  @media (prefers-color-scheme: dark){ .error{color:#ffb4ab; background:#3d1a17; border-color:#6e2b25} }
+  .error.show{display:block}
+
+  .nav-row{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
+  .nav-row .btn{flex:1 1 180px}
+  .nav-row .btn-ghost{flex:0 1 auto}
+  @media (max-width:560px){
+    .nav-row{flex-direction:column}
+    .nav-row .btn, .nav-row .btn-ghost{flex:none; width:100%}
+  }
+  .btn{
+    border:0; border-radius:12px; padding:13px 22px; font-weight:700; min-height:48px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-size:.98rem;
+  }
+  .btn-primary{background:var(--teal); color:#fff; flex:1}
+  @media (prefers-color-scheme: dark){ .btn-primary{background:#1d6379; color:#eef9fb} }
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{background:none; border:1.5px solid var(--line); color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .summary-line{margin:16px 0 0; padding:12px 14px; background:var(--surface2); border:1px solid var(--line); border-radius:12px; font-size:.92rem}
+  .summary-line strong{color:var(--teal)}
+
+  /* Confirmation */
+  .confirm-icon{width:58px; height:58px; border-radius:50%; background:var(--aqua); color:var(--accent);
+    display:grid; place-items:center; margin-bottom:14px}
+  .confirm-grid{display:grid; gap:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:16px 0}
+  .confirm-grid .row{display:grid; grid-template-columns:130px 1fr; gap:12px; padding:12px 16px; background:var(--surface2); font-size:.94rem}
+  .confirm-grid .row + .row{border-top:1px solid var(--line)}
+  .confirm-grid .k{font-weight:700; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; padding-top:2px}
+  .live-version{font-size:.92rem; color:var(--muted)}
+  .live-version ul{margin:8px 0 0; padding-left:20px}
+  .live-version li{margin:4px 0}
+
+  /* Sections */
+  section{padding:52px 0 6px}
+  .sec-head{max-width:40rem; margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem); margin:8px 0 10px; letter-spacing:-.015em; line-height:1.15}
+  .sec-head h2 em{font-family:"Newsreader", Georgia, serif; font-style:italic; font-weight:600; color:var(--teal)}
+  .sec-head p{color:var(--muted); margin:0; font-size:1rem}
+
+  /* Text-back */
+  .textback{display:grid; grid-template-columns:1fr 380px; gap:36px; align-items:start}
+  @media (max-width:880px){ .textback{grid-template-columns:1fr} }
+  .scenario-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px}
+  .scenario{border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:10px 16px; font-weight:600; font-size:.9rem; min-height:44px}
+  .scenario[aria-pressed="true"]{border-color:var(--teal); background:var(--aqua); box-shadow:inset 0 0 0 1px var(--teal)}
+  .how-rows{display:grid; gap:0; border-top:1px solid var(--line)}
+  .how-row{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:16px 2px; border-bottom:1px solid var(--line)}
+  .how-row .n{width:34px; height:34px; border-radius:50%; background:var(--aqua); color:var(--teal);
+    display:grid; place-items:center; font-weight:800; font-size:.92rem}
+  .how-row h3{margin:4px 0 4px; font-size:1rem}
+  .how-row p{margin:0; color:var(--muted); font-size:.93rem}
+  .play-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px}
+  .play-row .btn{flex:none}
+
+  .phone{
+    background:var(--surface); border:1px solid var(--line); border-radius:34px; box-shadow:var(--shadow);
+    padding:14px 14px 18px; max-width:380px; width:100%; margin:0 auto;
+  }
+  .phone-notch{width:110px; height:5px; border-radius:99px; background:var(--line); margin:2px auto 14px}
+  .phone-head{text-align:center; padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:14px}
+  .phone-head .avatar{width:46px; height:46px; border-radius:50%; background:var(--teal); color:#fff;
+    display:grid; place-items:center; font-weight:800; margin:0 auto 7px; font-size:.9rem}
+  @media (prefers-color-scheme: dark){ .phone-head .avatar{background:#174a59; color:#cfeef5} }
+  .phone-head .p-name{font-weight:700; font-size:.95rem}
+  .phone-head .p-num{color:var(--muted); font-size:.82rem}
+  .thread{display:grid; gap:10px; min-height:300px; align-content:start}
+  .sys-note{text-align:center; font-size:.78rem; color:var(--muted); padding:2px 18px}
+  .sys-note .missed{display:inline-block; background:var(--amber-bg); color:var(--demo); font-weight:700;
+    padding:5px 12px; border-radius:999px}
+  .bubble{max-width:84%; padding:11px 14px; border-radius:18px; font-size:.92rem; line-height:1.5; animation:fade .35s ease}
+  .bubble.them{background:var(--surface2); border:1px solid var(--line); border-bottom-left-radius:6px; justify-self:start}
+  .bubble.me{background:var(--teal); color:#fff; border-bottom-right-radius:6px; justify-self:end}
+  @media (prefers-color-scheme: dark){ .bubble.me{background:#1d6379} }
+  .bubble .linkish{font-weight:700; text-decoration:underline; text-underline-offset:2px}
+  .bubble .when{display:block; font-size:.72rem; opacity:.75; margin-top:5px}
+  .typing{justify-self:start; background:var(--surface2); border:1px solid var(--line); border-radius:18px;
+    border-bottom-left-radius:6px; padding:12px 16px; display:flex; gap:5px}
+  .typing span{width:7px; height:7px; border-radius:50%; background:var(--muted); animation:blink 1s infinite}
+  .typing span:nth-child(2){animation-delay:.18s} .typing span:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.3} 50%{opacity:1}}
+  .chips{display:none; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .chips.show{display:flex}
+  .chip{border:1.5px solid var(--accent); color:var(--teal); background:none; border-radius:999px;
+    padding:9px 14px; font-weight:600; font-size:.87rem; min-height:42px}
+  .chip:hover{background:var(--aqua)}
+  .phone-foot{margin-top:14px; text-align:center; font-size:.78rem; color:var(--muted)}
+
+  /* Estimate */
+  .estimate-card{padding:26px}
+  @media (max-width:520px){ .estimate-card{padding:20px 16px} }
+  .est-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:34px}
+  @media (max-width:880px){ .est-grid{grid-template-columns:1fr; gap:24px} }
+  .slider-field{margin-bottom:24px}
+  .slider-field:last-child{margin-bottom:0}
+  .slider-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:4px}
+  .slider-top label{font-weight:700; font-size:.95rem}
+  .slider-val{font-weight:800; color:var(--teal); font-size:1.05rem; white-space:nowrap}
+  .slider-sub{color:var(--muted); font-size:.85rem; margin:0 0 8px}
+  input[type="range"]{width:100%; min-height:36px; accent-color:var(--accent); cursor:pointer}
+  .est-out{background:var(--surface2); border:1px solid var(--line); border-radius:16px; padding:20px}
+  .est-tag{display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.1em; color:var(--demo);
+    background:var(--demo-bg); border:1px dashed var(--amber); padding:2px 8px; border-radius:999px; vertical-align:middle}
+  .est-big{font-size:2.15rem; font-weight:800; letter-spacing:-.02em; line-height:1.1; margin:8px 0 2px}
+  .est-big small{font-size:1rem; font-weight:600; color:var(--muted)}
+  .est-row{display:flex; justify-content:space-between; gap:14px; padding:11px 0; border-top:1px solid var(--line); font-size:.94rem}
+  .est-row .v{font-weight:800; white-space:nowrap}
+  .assumptions{margin:18px 0 0; font-size:.86rem; color:var(--muted)}
+  .assumptions strong{color:var(--ink)}
+
+  /* Footer */
+  footer{margin-top:60px; border-top:1px solid var(--line); padding:34px 0 44px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr} }
+  footer h3{margin:0 0 10px; font-size:.82rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+  footer p, footer li{font-size:.93rem; color:var(--muted)}
+  footer p{margin:0 0 6px}
+  footer ul{list-style:none; margin:0; padding:0}
+  footer li{display:flex; justify-content:space-between; gap:14px; padding:5px 0; border-bottom:1px solid var(--line)}
+  footer li:last-child{border-bottom:0}
+  .foot-legal{margin-top:30px; padding-top:18px; border-top:1px solid var(--line); font-size:.84rem; color:var(--muted); max-width:52rem}
+</style>
+</head>
+<body>
+
+<div class="demo-banner" role="note">
+  <div class="wrap"><span class="dot" aria-hidden="true"></span>
+    <span>Concept preview — this is a demo built for Gary Horblitt DDS. Nothing here books an appointment or sends a text.</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap head-row">
+    <div class="wordmark">
+      <div class="wm-mark" aria-hidden="true">GH</div>
+      <div>
+        <div class="wm-name">Gary Horblitt DDS</div>
+        <div class="wm-sub">Dental practice &amp; prosthodontics team · Fairfield, CT</div>
+        <span class="wm-note">Placeholder wordmark — not the practice logo</span>
+      </div>
+    </div>
+    <div class="head-contact">
+      <a class="phone" href="tel:+12033351011">(203) 335-1011</a>
+      <div class="hours">Mon–Fri · 8 AM–5 PM · Weekends closed</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO + BOOKING -->
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Online booking concept</p>
+      <h1>A calmer way to book your <em>next visit.</em></h1>
+      <p class="lede">Pick a visit type and a weekday time in under a minute — no phone tag, no waiting on hold. And if a call to the practice goes unanswered, an automatic text keeps the conversation going.</p>
+
+      <div class="rating">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <strong>5.0</strong>
+        <span>across 199 Google reviews</span>
+      </div>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>Visit us</dt>
+          <dd>2226 Black Rock Tpke, Suite 201<span class="sub">Fairfield, CT 06824</span></dd>
+        </div>
+        <div class="fact">
+          <dt>Hours</dt>
+          <dd>Monday–Friday, 8 AM–5 PM<span class="sub">Saturday &amp; Sunday: closed</span></dd>
+        </div>
+        <div class="fact">
+          <dt>Care</dt>
+          <dd>General dentistry with a prosthodontics team<span class="sub">Crowns, bridges, dentures, and implant restorations</span></dd>
+        </div>
+        <div class="fact">
+          <dt>Prefer to talk?</dt>
+          <dd><a href="tel:+12033351011" style="font-weight:700; text-decoration:none">(203) 335-1011</a><span class="sub">Call during office hours, Mon–Fri</span></dd>
+        </div>
+      </dl>
+
+      <p class="hero-note"><strong>How to read this page:</strong> everything below is a working preview of what patients would see. Try the full booking flow and the missed-call text-back — both run entirely in your browser, and neither contacts the practice.</p>
+    </div>
+
+    <!-- BOOKING CARD -->
+    <div class="card booking" id="booking" aria-label="Demo appointment booking">
+      <div class="booking-top">
+        <h2>Book an appointment</h2>
+        <span class="demo-chip">Demo — not a real booking</span>
+      </div>
+
+      <div class="steps" role="list" aria-label="Booking steps">
+        <button class="step-tab" data-goto="1" aria-current="step"><span class="bar"></span><span class="lbl">1 · Visit type</span></button>
+        <button class="step-tab" data-goto="2" disabled><span class="bar"></span><span class="lbl">2 · Day &amp; time</span></button>
+        <button class="step-tab" data-goto="3" disabled><span class="bar"></span><span class="lbl">3 · Your details</span></button>
+        <button class="step-tab" data-goto="4" disabled><span class="bar"></span><span class="lbl">4 · Confirmation</span></button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="panel active" id="panel-1">
+        <h3>What brings you in?</h3>
+        <p class="hint">Choose the visit that fits best. The front desk confirms the exact length when they review your request.</p>
+        <div class="visit-grid" id="visitGrid">
+          <button class="visit" data-visit="New patient exam &amp; cleaning" aria-pressed="false">
+            <span class="v-name">New patient exam &amp; cleaning</span>
+            <span class="v-desc">First visit: exam, X-rays as needed, and a cleaning.</span>
+            <span class="v-len">About 60 min</span>
+          </button>
+          <button class="visit" data-visit="Prosthodontics consultation" aria-pressed="false">
+            <span class="v-name">Prosthodontics consultation</span>
+            <span class="v-desc">Crowns, bridges, dentures, or implant restorations.</span>
+            <span class="v-len">About 45 min</span>
+          </button>
+          <button class="visit" data-visit="Tooth pain or urgent concern" aria-pressed="false">
+            <span class="v-name">Tooth pain or urgent concern</span>
+            <span class="v-desc">Pain, a broken tooth, or something that can't wait.</span>
+            <span class="v-len">About 40 min</span>
+          </button>
+          <button class="visit" data-visit="Follow-up / treatment check" aria-pressed="false">
+            <span class="v-name">Follow-up / treatment check</span>
+            <span class="v-desc">Checking healing or fit after recent treatment.</span>
+            <span class="v-len">About 30 min</span>
+          </button>
+        </div>
+        <p class="error" id="err1">Please choose a visit type to continue.</p>
+        <div class="nav-row">
+          <button class="btn btn-primary" id="toStep2">Continue to day &amp; time →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="panel" id="panel-2">
+        <h3>Pick a weekday</h3>
+        <p class="hint">Office hours are Monday–Friday, 8 AM–5 PM. In this demo, a few times are shown as already taken.</p>
+        <div class="day-grid" id="dayGrid" aria-label="Choose a day"></div>
+        <p class="times-label" id="timesLabel">Available times</p>
+        <div class="time-grid" id="timeGrid" aria-label="Choose a time"></div>
+        <p class="closed-note">No times on weekends — the office is closed Saturday and Sunday. Need something sooner? Call <a href="tel:+12033351011">(203) 335-1011</a> during office hours.</p>
+        <p class="error" id="err2">Please pick a day and a time to continue.</p>
+        <div class="nav-row">
+          <button class="btn btn-ghost" data-back="1">← Back</button>
+          <button class="btn btn-primary" id="toStep3">Continue to your details →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="panel" id="panel-3">
+        <h3>Your details</h3>
+        <p class="hint">In the live version this goes to the front desk. In this demo it stays on this page — nothing is sent anywhere.</p>
+        <form id="detailsForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" autocomplete="given-name" placeholder="Jordan">
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" autocomplete="family-name" placeholder="Lee">
+            </div>
+            <div class="field">
+              <label for="phone">Mobile phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(203) 555-0142">
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="opt">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field full">
+              <label>Are you a current patient?</label>
+              <div class="seg" id="patientSeg">
+                <button type="button" data-val="New patient" aria-pressed="true">New patient</button>
+                <button type="button" data-val="Current patient" aria-pressed="false">Current patient</button>
+                <button type="button" data-val="Not sure" aria-pressed="false">Not sure</button>
+              </div>
+            </div>
+            <div class="field full">
+              <label>Best way to confirm?</label>
+              <div class="seg" id="contactSeg">
+                <button type="button" data-val="Text message" aria-pressed="true">Text</button>
+                <button type="button" data-val="Phone call" aria-pressed="false">Phone call</button>
+                <button type="button" data-val="Email" aria-pressed="false">Email</button>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="notes">Anything we should know? <span class="opt">(optional)</span></label>
+              <textarea id="notes" placeholder="e.g. Sensitive to cold on the lower left; insurance questions…"></textarea>
+            </div>
+          </div>
+        </form>
+        <p class="summary-line" id="summaryLine"></p>
+        <p class="error" id="err3"></p>
+        <div class="nav-row">
+          <button class="btn btn-ghost" data-back="2">← Back</button>
+          <button class="btn btn-primary" id="toStep4">Request this appointment</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="panel" id="panel-4">
+        <div class="confirm-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3 id="confirmTitle">Request received — in the demo, at least.</h3>
+        <p class="hint">This is exactly the screen a patient would see. <strong>Nothing was booked and nothing was sent</strong> — this preview runs only in your browser.</p>
+        <div class="confirm-grid" id="confirmGrid"></div>
+        <div class="live-version">
+          <strong style="color:var(--ink)">In the live version, next would come:</strong>
+          <ul>
+            <li>A confirmation text (or call/email, per the patient's choice) once the front desk approves the slot.</li>
+            <li>A short intake form link, so paperwork is done before arrival.</li>
+            <li>A reminder the day before, with one-tap reschedule.</li>
+          </ul>
+        </div>
+        <div class="nav-row">
+          <button class="btn btn-ghost" id="bookAnother">↺ Try another booking</button>
+          <a class="btn btn-primary" href="tel:+12033351011">Call (203) 335-1011</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSED-CALL TEXT-BACK -->
+  <section id="textback" aria-label="Missed-call text-back demo">
+    <div class="sec-head">
+      <p class="eyebrow">Missed-call text-back</p>
+      <h2>When the phone can't be answered, <em>the text answers.</em></h2>
+      <p>Front desks get busy, lunch happens, and the office closes at 5. Instead of a voicemail that may never be returned, the caller instantly gets a text from the practice — with a link to book. Press play and watch it happen.</p>
+    </div>
+
+    <div class="textback">
+      <div>
+        <div class="scenario-row" id="scenarioRow" role="group" aria-label="Choose a scenario">
+          <button class="scenario" data-scenario="afterhours" aria-pressed="true">After hours · 5:42 PM</button>
+          <button class="scenario" data-scenario="busy" aria-pressed="false">Front desk busy · 10:15 AM</button>
+          <button class="scenario" data-scenario="lunch" aria-pressed="false">Lunch break · 12:18 PM</button>
+        </div>
+
+        <div class="how-rows">
+          <div class="how-row">
+            <div class="n">1</div>
+            <div>
+              <h3>A call goes unanswered</h3>
+              <p>After 5 PM, during lunch, or while the team is with a patient. Today, that caller hears voicemail — and many simply call the next practice on the list.</p>
+            </div>
+          </div>
+          <div class="how-row">
+            <div class="n">2</div>
+            <div>
+              <h3>An automatic text goes out within a minute</h3>
+              <p>From the practice's own number, in its own voice, with the booking link attached. No staff action needed.</p>
+            </div>
+          </div>
+          <div class="how-row">
+            <div class="n">3</div>
+            <div>
+              <h3>The patient books — or replies</h3>
+              <p>They can book a weekday slot right from the text, or just reply. Replies land in one inbox the front desk checks between patients.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-row">
+          <button class="btn btn-primary" id="playBtn" style="flex:none">▶&nbsp; Play the simulation</button>
+          <button class="btn btn-ghost" id="resetBtn">Reset</button>
+        </div>
+        <p style="color:var(--muted); font-size:.88rem; margin-top:14px">Simulation only — no call is placed and no text is sent. Message wording would be approved by the practice before anything goes live.</p>
+      </div>
+
+      <div class="phone" aria-label="Simulated text conversation">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="phone-head">
+          <div class="avatar" aria-hidden="true">GH</div>
+          <div class="p-name">Gary Horblitt DDS</div>
+          <div class="p-num">(203) 335-1011 · placeholder wordmark</div>
+        </div>
+        <div class="thread" id="thread">
+          <div class="sys-note">Press <strong>Play the simulation</strong> to see what a caller receives when their call isn't answered.</div>
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip" data-reply="cleaning">I'd like a cleaning</button>
+          <button class="chip" data-reply="pain">I have tooth pain</button>
+          <button class="chip" data-reply="reschedule">I need to reschedule</button>
+        </div>
+        <p class="phone-foot">Demo conversation · No real messages are sent</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTIMATE -->
+  <section aria-label="Recovered appointments estimate">
+    <div class="sec-head">
+      <p class="eyebrow">What it could be worth</p>
+      <h2>Recovered appointments, <em>with the math shown.</em></h2>
+      <p>No published prices are used anywhere on this page — the practice doesn't list fees publicly, so this calculator runs entirely on assumptions you set. Move the sliders to match your front desk's reality.</p>
+    </div>
+
+    <div class="card estimate-card">
+      <div class="est-grid">
+        <div>
+          <div class="slider-field">
+            <div class="slider-top">
+              <label for="missed">Calls that go unanswered each week</label>
+              <span class="slider-val" id="missedVal">15 / week</span>
+            </div>
+            <p class="slider-sub">After hours, lunch, and busy-front-desk calls combined. Assumption — adjust to your call log.</p>
+            <input type="range" id="missed" min="2" max="40" step="1" value="15">
+          </div>
+          <div class="slider-field">
+            <div class="slider-top">
+              <label for="convert">Share who book after the text-back</label>
+              <span class="slider-val" id="convertVal">25%</span>
+            </div>
+            <p class="slider-sub">Of those unanswered callers, how many go on to book from the text. Assumption.</p>
+            <input type="range" id="convert" min="5" max="60" step="5" value="25">
+          </div>
+          <div class="slider-field">
+            <div class="slider-top">
+              <label for="value">Assumed average value per recovered visit</label>
+              <span class="slider-val" id="valueVal">$350</span>
+            </div>
+            <p class="slider-sub">Your assumption only — this is not a published practice price, and no fee schedule is shown in this demo.</p>
+            <input type="range" id="value" min="100" max="1000" step="25" value="350">
+          </div>
+        </div>
+
+        <div class="est-out" aria-live="polite">
+          <span class="est-tag">Estimate</span>
+          <div class="est-big"><span id="estAppts">16</span> <small>recovered appointments / month (ESTIMATE)</small></div>
+          <div class="est-row"><span>Recovered visits per year (ESTIMATE)</span><span class="v" id="estYear">195</span></div>
+          <div class="est-row"><span>Revenue recovered per month (ESTIMATE)</span><span class="v" id="estRevMonth">$5,688</span></div>
+          <div class="est-row"><span>Revenue recovered per year (ESTIMATE)</span><span class="v" id="estRevYear">$68,250</span></div>
+          <p class="assumptions"><strong>Assumptions behind every figure above:</strong> <span id="assumpText"></span> Figures are estimates for planning only — not a guarantee, and not based on any published practice pricing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT -->
+  <section aria-label="How this fits the practice">
+    <div class="sec-head">
+      <p class="eyebrow">Fitting the front desk</p>
+      <h2>Built around an 8-to-5, <em>Monday-to-Friday practice.</em></h2>
+      <p>The system only offers weekday times inside office hours, and the text-back covers the gaps the schedule can't — evenings, lunch, and the moments the whole team is chairside.</p>
+    </div>
+    <div class="how-rows" style="max-width:52rem">
+      <div class="how-row">
+        <div class="n">✓</div>
+        <div>
+          <h3>Requests, not instant bookings</h3>
+          <p>Patients request a slot; the front desk approves it before anything is confirmed. The schedule stays under the practice's control, including longer prosthodontics appointments.</p>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="n">✓</div>
+        <div>
+          <h3>Weekends stay closed</h3>
+          <p>No Saturday or Sunday times are ever offered. A weekend caller still gets the text-back, with Monday–Friday options to choose from.</p>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="n">✓</div>
+        <div>
+          <h3>Urgent concerns surface fast</h3>
+          <p>Tooth-pain requests and replies are flagged at the top of the inbox, so the team sees them first thing at 8 AM — not buried in voicemail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Gary Horblitt DDS</h3>
+        <p>2226 Black Rock Tpke, Suite 201<br>Fairfield, CT 06824</p>
+        <p><a href="tel:+12033351011" style="font-weight:700; text-decoration:none">(203) 335-1011</a></p>
+        <p><span class="stars" aria-hidden="true" style="font-size:.95rem">★★★★★</span> 5.0 across 199 Google reviews</p>
+      </div>
+      <div>
+        <h3>Office hours</h3>
+        <ul>
+          <li><span>Monday – Friday</span><span>8 AM – 5 PM</span></li>
+          <li><span>Saturday</span><span>Closed</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About this page</h3>
+        <p>A personalized concept preview of online booking with missed-call text-back, prepared for this practice.</p>
+        <p>The name treatment is a placeholder wordmark, not the practice's logo.</p>
+      </div>
+    </div>
+    <p class="foot-legal"><strong>Demo disclosure:</strong> This page is a concept preview only. It is not the practice's website, no appointment can be booked here, and no call or text is sent by using it. Availability shown is illustrative. Any revenue or appointment figures are labeled ESTIMATE and rest on the assumptions stated beside them; no practice prices are published or shown. To reach the practice, call <a href="tel:+12033351011">(203) 335-1011</a> Monday–Friday, 8 AM–5 PM.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var state = { visit:null, day:null, dayLabel:null, time:null,
+                patientType:"New patient", contact:"Text message" };
+  var currentStep = 1, maxReached = 1;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ---------- Step navigation ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".step-tab"));
+  function goStep(n){
+    currentStep = n;
+    if(n > maxReached) maxReached = n;
+    for(var i=1;i<=4;i++){
+      $("panel-"+i).classList.toggle("active", i===n);
+    }
+    tabs.forEach(function(t, idx){
+      var s = idx+1;
+      t.disabled = s > maxReached || s === 4 && n !== 4;
+      if(s === n) t.setAttribute("aria-current","step"); else t.removeAttribute("aria-current");
+      t.classList.toggle("done", s < n);
+    });
+    if(n === 3) updateSummary();
+    var card = $("booking");
+    var top = card.getBoundingClientRect().top;
+    if(top < 0 || top > window.innerHeight * 0.5){
+      card.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      var s = parseInt(t.getAttribute("data-goto"),10);
+      if(s < currentStep) goStep(s);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function(b){
+    b.addEventListener("click", function(){ goStep(parseInt(b.getAttribute("data-back"),10)); });
+  });
+
+  /* ---------- Step 1: visit type ---------- */
+  var visitBtns = Array.prototype.slice.call(document.querySelectorAll("#visitGrid .visit"));
+  visitBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      visitBtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      state.visit = b.getAttribute("data-visit");
+      $("err1").classList.remove("show");
+    });
+  });
+  $("toStep2").addEventListener("click", function(){
+    if(!state.visit){ $("err1").classList.add("show"); return; }
+    goStep(2);
+  });
+
+  /* ---------- Step 2: weekday + time ---------- */
+  var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var FULLDOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var TIMES = ["8:00 AM","8:40 AM","9:20 AM","10:00 AM","10:40 AM","11:20 AM",
+               "1:00 PM","1:40 PM","2:20 PM","3:00 PM","3:40 PM","4:20 PM"];
+
+  var days = [];
+  var cursor = new Date(); cursor.setHours(0,0,0,0);
+  cursor.setDate(cursor.getDate() + 1); /* start tomorrow */
+  while(days.length < 10){
+    var d = cursor.getDay();
+    if(d >= 1 && d <= 5) days.push(new Date(cursor));
+    cursor.setDate(cursor.getDate() + 1);
+  }
+
+  var dayGrid = $("dayGrid"), timeGrid = $("timeGrid");
+  function dayLabel(dt){
+    return FULLDOW[dt.getDay()] + ", " + MON[dt.getMonth()] + " " + dt.getDate();
+  }
+  function renderTimes(dt){
+    timeGrid.innerHTML = "";
+    $("timesLabel").textContent = "Available times — " + dayLabel(dt);
+    /* Deterministic "taken" slots for the demo */
+    var seed = dt.getDate() * 7 + dt.getMonth() * 13;
+    TIMES.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "time"; b.textContent = t;
+      b.setAttribute("aria-pressed", state.time === t ? "true" : "false");
+      if(((seed + i * 3) % 5) === 0){
+        b.disabled = true;
+        b.setAttribute("aria-label", t + " (taken in this demo)");
+        if(state.time === t) state.time = null;
+      }
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(timeGrid.children, function(x){
+          x.setAttribute("aria-pressed","false");
+        });
+        b.setAttribute("aria-pressed","true");
+        state.time = t;
+        $("err2").classList.remove("show");
+      });
+      timeGrid.appendChild(b);
+    });
+  }
+  days.forEach(function(dt, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "day";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = '<span class="dow">'+DOW[dt.getDay()]+'</span>' +
+                  '<span class="dnum">'+dt.getDate()+'</span>' +
+                  '<span class="dmon">'+MON[dt.getMonth()]+'</span>';
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(dayGrid.children, function(x){
+        x.setAttribute("aria-pressed","false");
+      });
+      b.setAttribute("aria-pressed","true");
+      state.day = dt; state.dayLabel = dayLabel(dt); state.time = null;
+      renderTimes(dt);
+    });
+    dayGrid.appendChild(b);
+  });
+  state.day = days[0]; state.dayLabel = dayLabel(days[0]);
+  renderTimes(days[0]);
+
+  $("toStep3").addEventListener("click", function(){
+    if(!state.day || !state.time){ $("err2").classList.add("show"); return; }
+    goStep(3);
+  });
+
+  /* ---------- Step 3: details ---------- */
+  function wireSeg(id, key){
+    var btns = Array.prototype.slice.call(document.querySelectorAll("#"+id+" button"));
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        btns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        state[key] = b.getAttribute("data-val");
+      });
+    });
+  }
+  wireSeg("patientSeg","patientType");
+  wireSeg("contactSeg","contact");
+
+  function updateSummary(){
+    $("summaryLine").innerHTML = "You're requesting: <strong>" + esc(state.visit || "") +
+      "</strong> on <strong>" + esc(state.dayLabel || "") + "</strong> at <strong>" +
+      esc(state.time || "") + "</strong> · 2226 Black Rock Tpke, Suite 201, Fairfield";
+  }
+
+  $("toStep4").addEventListener("click", function(){
+    var first = $("firstName"), last = $("lastName"), phone = $("phone"), email = $("email");
+    var problems = [];
+    [first,last,phone,email].forEach(function(f){ f.classList.remove("invalid"); });
+    if(!first.value.trim()){ first.classList.add("invalid"); problems.push("first name"); }
+    if(!last.value.trim()){ last.classList.add("invalid"); problems.push("last name"); }
+    var digits = phone.value.replace(/\D/g,"");
+    if(digits.length < 10){ phone.classList.add("invalid"); problems.push("a 10-digit mobile number"); }
+    if(email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){
+      email.classList.add("invalid"); problems.push("a valid email (or leave it blank)");
+    }
+    var err = $("err3");
+    if(problems.length){
+      err.textContent = "Please add " + problems.join(", ") + " so the front desk could reach you.";
+      err.classList.add("show");
+      return;
+    }
+    err.classList.remove("show");
+
+    var ref = "GH-DEMO-" + Math.floor(1000 + Math.random()*9000);
+    var name = first.value.trim() + " " + last.value.trim();
+    $("confirmTitle").textContent = "Thanks, " + first.value.trim() + " — request received, in the demo at least.";
+    var rows = [
+      ["Patient", name + " (" + state.patientType.toLowerCase() + ")"],
+      ["Visit", state.visit],
+      ["When", state.dayLabel + " at " + state.time],
+      ["Where", "2226 Black Rock Tpke, Suite 201, Fairfield, CT 06824"],
+      ["Confirm by", state.contact + " · " + phone.value.trim()],
+      ["Demo reference", ref + " (illustrative only)"]
+    ];
+    if($("notes").value.trim()) rows.splice(5,0,["Note", $("notes").value.trim()]);
+    $("confirmGrid").innerHTML = rows.map(function(r){
+      return '<div class="row"><div class="k">'+esc(r[0])+'</div><div>'+esc(r[1])+'</div></div>';
+    }).join("");
+    goStep(4);
+  });
+
+  $("bookAnother").addEventListener("click", function(){
+    state.visit = null; state.time = null;
+    visitBtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    Array.prototype.forEach.call(timeGrid.children, function(x){ x.setAttribute("aria-pressed","false"); });
+    maxReached = 1;
+    goStep(1);
+  });
+
+  /* ---------- Missed-call text-back simulation ---------- */
+  var SCENARIOS = {
+    afterhours: {
+      missed: "Missed call · Today 5:42 PM",
+      note: "The office closed at 5:00 PM. The caller would normally reach voicemail.",
+      text: "Hi, this is Gary Horblitt DDS in Fairfield — sorry we missed your call! We're closed for the evening (Mon–Fri, 8 AM–5 PM), but you can book a visit right here: <span class='linkish'>book.example/gary-horblitt-dds</span> — or just reply to this text and we'll help first thing in the morning.",
+      when: "Text sent automatically · 5:43 PM"
+    },
+    busy: {
+      missed: "Missed call · Today 10:15 AM",
+      note: "The front desk is checking in two patients and can't pick up.",
+      text: "Hi, this is Gary Horblitt DDS — sorry we missed your call, we're with patients right now. You can grab a time that works for you here: <span class='linkish'>book.example/gary-horblitt-dds</span> — or reply to this text and we'll get right back to you.",
+      when: "Text sent automatically · 10:16 AM"
+    },
+    lunch: {
+      missed: "Missed call · Today 12:18 PM",
+      note: "The team is at lunch; the phones roll to voicemail until 1 PM.",
+      text: "Hi, this is Gary Horblitt DDS — sorry we missed your call over lunch. Book a weekday visit anytime here: <span class='linkish'>book.example/gary-horblitt-dds</span> — or reply to this text and we'll follow up this afternoon.",
+      when: "Text sent automatically · 12:19 PM"
+    }
+  };
+  var REPLIES = {
+    cleaning: {
+      me: "I'd like a cleaning — do you have anything this week?",
+      them: "We'd be glad to help! Tap the booking link above to pick a weekday time, or tell us a morning or afternoon that suits you and we'll hold a spot. New patients are welcome."
+    },
+    pain: {
+      me: "I have tooth pain — it started last night.",
+      them: "Sorry you're dealing with that. We've flagged this for the team as urgent — we'll call you as soon as the office opens at 8 AM. If it becomes severe swelling or fever, please seek urgent care right away."
+    },
+    reschedule: {
+      me: "I need to reschedule my appointment.",
+      them: "No problem at all. Reply with the day that works better, or use the booking link above to pick a new weekday time — we'll confirm the change by text."
+    }
+  };
+  var scenario = "afterhours";
+  var timers = [];
+  var thread = $("thread"), chips = $("chips");
+
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function addSys(html){
+    var d = document.createElement("div");
+    d.className = "sys-note"; d.innerHTML = html;
+    thread.appendChild(d);
+  }
+  function addBubble(cls, html, when){
+    var d = document.createElement("div");
+    d.className = "bubble " + cls;
+    d.innerHTML = html + (when ? '<span class="when">'+esc(when)+'</span>' : "");
+    thread.appendChild(d);
+    d.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function resetThread(){
+    clearTimers();
+    chips.classList.remove("show");
+    thread.innerHTML = '<div class="sys-note">Press <strong>Play the simulation</strong> to see what a caller receives when their call isn\'t answered.</div>';
+  }
+  function play(){
+    clearTimers();
+    chips.classList.remove("show");
+    thread.innerHTML = "";
+    var s = SCENARIOS[scenario];
+    later(function(){ addSys('<span class="missed">📞 ' + esc(s.missed) + '</span>'); }, 250);
+    later(function(){ addSys(esc(s.note)); }, 1100);
+    later(function(){
+      var t = document.createElement("div");
+      t.className = "typing"; t.id = "typing";
+      t.innerHTML = "<span></span><span></span><span></span>";
+      thread.appendChild(t);
+    }, 1900);
+    later(function(){
+      var t = $("typing"); if(t) t.remove();
+      addBubble("them", s.text, s.when);
+    }, 3100);
+    later(function(){
+      addSys("Try replying as the patient:");
+      chips.classList.add("show");
+    }, 3700);
+  }
+  $("playBtn").addEventListener("click", play);
+  $("resetBtn").addEventListener("click", resetThread);
+  Array.prototype.forEach.call(document.querySelectorAll("#scenarioRow .scenario"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#scenarioRow .scenario"), function(x){
+        x.setAttribute("aria-pressed","false");
+      });
+      b.setAttribute("aria-pressed","true");
+      scenario = b.getAttribute("data-scenario");
+      resetThread();
+    });
+  });
+  Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function(c){
+    c.addEventListener("click", function(){
+      var r = REPLIES[c.getAttribute("data-reply")];
+      chips.classList.remove("show");
+      addBubble("me", esc(r.me));
+      later(function(){
+        var t = document.createElement("div");
+        t.className = "typing"; t.id = "typing";
+        t.innerHTML = "<span></span><span></span><span></span>";
+        thread.appendChild(t);
+      }, 500);
+      later(function(){
+        var t = $("typing"); if(t) t.remove();
+        addBubble("them", esc(r.them), "Auto-reply in this demo · a person reviews every thread");
+        addSys('<a href="#booking">See the booking page the link opens ↑</a>');
+      }, 1700);
+    });
+  });
+
+  /* ---------- Estimate calculator ---------- */
+  function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+  function updateEstimate(){
+    var missed = parseInt($("missed").value,10);
+    var convert = parseInt($("convert").value,10);
+    var value = parseInt($("value").value,10);
+    $("missedVal").textContent = missed + " / week";
+    $("convertVal").textContent = convert + "%";
+    $("valueVal").textContent = money(value);
+    var perMonth = missed * 4.33 * (convert/100);
+    var perYear = perMonth * 12;
+    $("estAppts").textContent = Math.round(perMonth).toLocaleString("en-US");
+    $("estYear").textContent = Math.round(perYear).toLocaleString("en-US");
+    $("estRevMonth").textContent = money(perMonth * value);
+    $("estRevYear").textContent = money(perYear * value);
+    $("assumpText").textContent =
+      missed + " unanswered calls per week × 4.33 weeks × " + convert +
+      "% booking after the text-back × " + money(value) +
+      " assumed average value per recovered visit.";
+  }
+  ["missed","convert","value"].forEach(function(id){
+    $(id).addEventListener("input", updateEstimate);
+  });
+  updateEstimate();
+})();
+</script>
+</body>
+</html>

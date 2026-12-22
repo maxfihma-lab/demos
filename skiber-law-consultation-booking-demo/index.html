@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Skiber Law — Consultation Booking Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ec; --surface:#fffdf9; --surface2:#ece7dd; --ink:#1a2436; --muted:#5d687c;
+  --navy:#16243d; --navy2:#22365a; --brass:#a87f45; --brass-soft:#e9dcc4; --line:#ddd5c6;
+  --good:#2e6b4f; --good-bg:#e3efe7; --shadow:0 24px 60px rgba(22,36,61,.16);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101722;--surface:#182234;--surface2:#1f2c42;--ink:#eef1f6;--muted:#a9b4c6;--navy:#0c1524;--navy2:#243a5e;--brass:#c9a266;--brass-soft:#3a3222;--line:#2c3a52;--good:#7fc9a4;--good-bg:#1c3529;--shadow:0 24px 60px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* concept banner */
+.concept{background:var(--navy);color:#f2ead9;text-align:center;padding:10px 16px;font-size:.82rem;letter-spacing:.02em}
+.concept strong{color:#e8c98f;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.concept span{opacity:.92}
+
+/* header */
+header.site{padding:22px 0 6px}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wordmark{line-height:1}
+.wordmark .name{font-family:"Libre Baskerville",Georgia,serif;font-size:1.65rem;font-weight:700;letter-spacing:.16em}
+.wordmark .name em{color:var(--brass);font-style:normal}
+.wordmark .sub{font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.placeholder-tag{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--brass);color:var(--brass);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.header-meta{font-size:.86rem;color:var(--muted);text-align:right}
+.header-meta b{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;padding:34px 0 54px;align-items:start}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--brass)}
+h1{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(2.15rem,5.2vw,3.55rem);line-height:1.12;margin:16px 0 18px;font-weight:700}
+h1 i{color:var(--brass)}
+.lede{font-size:1.08rem;color:var(--muted);max-width:34rem;margin:0 0 24px}
+.stars{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stars .glyphs{color:var(--brass);letter-spacing:2px;font-size:1.05rem}
+.stars b{font-size:1rem}
+.stars span{color:var(--muted);font-size:.9rem}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.promise div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.promise b{display:block;font-family:"Libre Baskerville",serif;font-size:1.02rem;margin-bottom:4px}
+.promise p{margin:0;font-size:.88rem;color:var(--muted)}
+.offices{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--muted)}
+.offices .pin{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:600;color:var(--ink)}
+.note{font-size:.82rem;color:var(--muted);margin-top:18px;max-width:32rem}
+
+/* booking card */
+.book{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;position:sticky;top:18px}
+.book-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.book-head h2{font-family:"Libre Baskerville",serif;font-size:1.35rem;margin:0 0 4px}
+.book-head p{margin:0;font-size:.88rem;color:var(--muted)}
+.free-badge{background:var(--good-bg);color:var(--good);font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.step{margin-bottom:20px}
+.step-label{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;margin-bottom:11px}
+.step-label .n{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#f2ead9;display:grid;place-items:center;font-size:.76rem;flex:none}
+@media(prefers-color-scheme:dark){.step-label .n{background:var(--brass);color:#16243d}}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choice{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:13px;padding:12px 8px;text-align:center;transition:border-color .15s,background .15s}
+.choice .ic{display:block;font-size:1.15rem;margin-bottom:4px}
+.choice b{display:block;font-size:.9rem}
+.choice small{color:var(--muted);font-size:.74rem}
+.choice[aria-pressed="true"]{border-color:var(--brass);background:var(--brass-soft)}
+.choice:focus-visible,.slot:focus-visible,.day:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.office-row{display:none;margin-top:10px}
+.office-row.show{display:block}
+label.f{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px}
+select,input[type=text],input[type=tel],input[type=email],textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:11px 13px}
+textarea{min-height:64px;resize:vertical}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:11px}
+.day{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;padding:9px 2px;text-align:center}
+.day small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.day b{font-size:1rem}
+.day[aria-pressed="true"]{background:var(--navy);color:#f6efe0;border-color:var(--navy)}
+.day[aria-pressed="true"] small{color:#cbbd9c}
+@media(prefers-color-scheme:dark){.day[aria-pressed="true"]{background:var(--brass);color:#16243d;border-color:var(--brass)}.day[aria-pressed="true"] small{color:#4a3d22}}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 4px;font-weight:600;font-size:.88rem}
+.slot[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#fff}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.fields .full{grid-column:1/-1}
+.summary{background:var(--surface2);border-radius:13px;padding:14px 16px;font-size:.9rem;margin-bottom:14px}
+.summary b{font-family:"Libre Baskerville",serif}
+.summary .muted{color:var(--muted)}
+.cta{width:100%;background:var(--navy);color:#f6efe0;border:none;border-radius:13px;padding:15px;font-weight:800;font-size:1rem;letter-spacing:.01em}
+.cta:hover{background:var(--navy2)}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.fine{font-size:.76rem;color:var(--muted);text-align:center;margin:11px 0 0}
+.err{color:#b3402e;font-size:.84rem;font-weight:600;margin:10px 0 0;display:none}
+@media(prefers-color-scheme:dark){.err{color:#f09a8a}}
+.err.show{display:block}
+
+/* confirmation */
+.confirm{display:none;text-align:center;padding:10px 0 4px}
+.confirm.show{display:block}
+.confirm .seal{width:64px;height:64px;border-radius:50%;background:var(--good-bg);color:var(--good);display:grid;place-items:center;font-size:1.7rem;margin:0 auto 16px}
+.confirm h3{font-family:"Libre Baskerville",serif;font-size:1.4rem;margin:0 0 8px}
+.confirm p{color:var(--muted);margin:0 auto 16px;max-width:24rem}
+.confirm .recap{text-align:left;background:var(--surface2);border-radius:13px;padding:16px;margin-bottom:16px;font-size:.92rem}
+.confirm .recap div{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
+.confirm .recap span{color:var(--muted)}
+.confirm .recap b{text-align:right}
+.demo-warning{border:1.5px dashed var(--brass);border-radius:13px;padding:13px 15px;font-size:.86rem;margin-bottom:16px;text-align:left}
+.ghost{width:100%;background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:13px;padding:13px;font-weight:700}
+
+/* missed call section */
+.section{padding:52px 0}
+.section.alt{background:var(--navy);color:#eef1f6}
+.section.alt .muted,.section.alt p.sub{color:#b9c4d8}
+h2.big{font-family:"Libre Baskerville",serif;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;margin:14px 0 12px}
+p.sub{color:var(--muted);max-width:38rem;margin:0 0 30px;font-size:1.02rem}
+.mc-grid{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:center}
+.flow{display:grid;gap:0}
+.flow-step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14)}
+.flow-step:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.flow-step .dot{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--brass);color:#e8c98f;display:grid;place-items:center;font-weight:800}
+.flow-step h3{margin:4px 0 4px;font-size:1.02rem}
+.flow-step p{margin:0;color:#b9c4d8;font-size:.93rem;max-width:30rem}
+.phone{background:#0b1220;border:1px solid rgba(255,255,255,.16);border-radius:34px;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.4);max-width:360px;margin:0 auto;width:100%}
+.phone-screen{background:#f7f5f0;border-radius:24px;overflow:hidden;color:#1a2436;min-height:480px;display:flex;flex-direction:column}
+.phone-bar{background:#fff;border-bottom:1px solid #e5e0d4;padding:13px 16px;text-align:center}
+.phone-bar b{font-family:"Libre Baskerville",serif;letter-spacing:.1em;font-size:.92rem}
+.phone-bar small{display:block;color:#7a8499;font-size:.72rem;margin-top:2px}
+.thread{padding:16px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.sys{align-self:center;background:#e8e2d4;color:#6b6350;font-size:.7rem;font-weight:700;border-radius:999px;padding:4px 10px;text-align:center}
+.bubble{max-width:86%;padding:10px 13px;border-radius:17px;font-size:.86rem;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.bubble.in{align-self:flex-start;background:#fff;border:1px solid #e5e0d4;border-bottom-left-radius:5px}
+.bubble.out{align-self:flex-end;background:var(--navy);color:#f6efe0;border-bottom-right-radius:5px}
+.bubble a{color:var(--brass);font-weight:700}
+.bubble.show{opacity:1;transform:none}
+.typing{align-self:flex-start;background:#fff;border:1px solid #e5e0d4;border-radius:17px;border-bottom-left-radius:5px;padding:11px 14px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:#b7ae99;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bubble{transition:none}.typing i{animation:none}html{scroll-behavior:auto}}
+.sim-btn{width:100%;margin-top:16px;background:var(--brass);border:none;color:#fff;border-radius:13px;padding:14px;font-weight:800}
+.sim-btn:disabled{opacity:.55;cursor:default}
+.sim-note{text-align:center;font-size:.78rem;color:#93a2ba;margin:10px 0 0}
+
+/* why / next */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.why .k{font-family:"Libre Baskerville",serif;font-size:1.5rem;color:var(--brass)}
+.why h3{margin:10px 0 7px;font-size:1.02rem}
+.why p{margin:0;color:var(--muted);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.83rem}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer p{margin:0;max-width:42rem}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:24px}
+  .book{position:static}
+  .mc-grid{grid-template-columns:1fr;gap:34px}
+  .why{grid-template-columns:1fr}
+  .header-meta{display:none}
+}
+@media(max-width:480px){
+  .wrap{padding:0 16px}
+  .book{padding:20px 16px}
+  .choices{grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .choice small{display:none}
+  .days{gap:5px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .fields{grid-template-columns:1fr}
+  .promise{grid-template-columns:1fr}
+  .wordmark .name{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+
+<div class="concept"><strong>Concept preview</strong> &nbsp;<span>A demo prepared for Skiber Law — not the firm’s official website. Nothing on this page books or sends anything.</span></div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div class="wordmark" aria-label="Skiber Law (placeholder wordmark)">
+        <div class="name">SKIBER <em>LAW</em></div>
+        <div class="sub">Personal Injury · Connecticut</div>
+      </div>
+      <span class="placeholder-tag">Placeholder wordmark</span>
+    </div>
+    <div class="header-meta">Norwalk · Stamford · Bridgeport<br><b>Contact 24/7</b> per the firm’s website</div>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Free case consultation</div>
+    <h1>Hurt in an accident? Talk to a lawyer <i>before</i> the insurance company calls.</h1>
+    <p class="lede">Skiber Law represents injured people across Connecticut. Pick a time that works for you — by phone, video, or in person — and the firm comes to the conversation already knowing the basics of your case.</p>
+
+    <div class="stars" aria-label="Rated 5.0 out of 5 from 321 Google reviews">
+      <span class="glyphs" aria-hidden="true">★★★★★</span>
+      <b>5.0</b><span>from 321 Google reviews</span>
+    </div>
+
+    <div class="promise">
+      <div><b>Free consultation</b><p>Your first conversation costs nothing and carries no obligation.</p></div>
+      <div><b>No fee unless we win</b><p>Contingency representation, as published by the firm.</p></div>
+    </div>
+
+    <div class="offices"><span>Offices in</span><span class="pin">Norwalk</span><span class="pin">Stamford</span><span class="pin">Bridgeport</span></div>
+    <p class="note">This concept shows how an online booking page could sit alongside the firm’s existing 24/7 contact options — so someone researching at 11&nbsp;p.m. can claim a time instead of hoping they remember to call in the morning.</p>
+  </div>
+
+  <!-- Booking card -->
+  <div class="book" id="book">
+    <form id="bookForm" novalidate>
+      <div class="book-head">
+        <div><h2>Book your free consultation</h2><p>Takes about a minute.</p></div>
+        <span class="free-badge">Free</span>
+      </div>
+
+      <div class="step">
+        <div class="step-label"><span class="n">1</span> How would you like to meet?</div>
+        <div class="choices" role="group" aria-label="Consultation type">
+          <button type="button" class="choice" data-type="Phone call" aria-pressed="true"><span class="ic" aria-hidden="true">☎</span><b>Phone</b><small>We call you</small></button>
+          <button type="button" class="choice" data-type="Video call" aria-pressed="false"><span class="ic" aria-hidden="true">▣</span><b>Video</b><small>From anywhere</small></button>
+          <button type="button" class="choice" data-type="In person" aria-pressed="false"><span class="ic" aria-hidden="true">⌂</span><b>In person</b><small>At an office</small></button>
+        </div>
+        <div class="office-row" id="officeRow">
+          <label class="f" for="office">Which office?</label>
+          <select id="office">
+            <option>Norwalk</option><option>Stamford</option><option>Bridgeport</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-label"><span class="n">2</span> Pick a day &amp; time</div>
+        <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+        <div class="slots" id="slots" role="group" aria-label="Choose a time"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-label"><span class="n">3</span> Where should we reach you?</div>
+        <div class="fields">
+          <div class="full"><label class="f" for="name">Full name</label><input id="name" type="text" autocomplete="name" placeholder="Jordan Ellis"></div>
+          <div><label class="f" for="phone">Mobile phone</label><input id="phone" type="tel" autocomplete="tel" placeholder="(203) 555-0142"></div>
+          <div><label class="f" for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="full"><label class="f" for="about">Briefly, what happened? <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+          <textarea id="about" placeholder="e.g. Rear-ended on I-95 last Tuesday, treating for neck pain…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <button class="cta" id="cta" type="submit">Request this consultation</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="fine">Demo only — submitting shows a sample confirmation. Nothing is booked, sent, or stored.</p>
+    </form>
+
+    <div class="confirm" id="confirm" aria-live="polite">
+      <div class="seal" aria-hidden="true">✓</div>
+      <h3>Here’s what your client would see</h3>
+      <p>A clear confirmation, with a reminder text and email to follow in the live version.</p>
+      <div class="recap" id="recap"></div>
+      <div class="demo-warning"><strong>Demo confirmation.</strong> Nothing was actually booked or sent, and no information left this page. In production, this step would create the calendar event and notify the firm instantly.</div>
+      <button class="ghost" id="again" type="button">Try the demo again</button>
+    </div>
+  </div>
+</section>
+
+<!-- Missed-call text-back -->
+<section class="section alt">
+  <div class="wrap mc-grid">
+    <div>
+      <div class="eyebrow">Missed-call text-back</div>
+      <h2 class="big">The call you can’t answer shouldn’t become the case you never hear about.</h2>
+      <p class="sub">Injury calls come at bad moments — court, depositions, after hours. When a call to the firm goes unanswered, an automatic text keeps the conversation alive and points the caller straight to booking.</p>
+      <div class="flow">
+        <div class="flow-step"><div class="dot">1</div><div><h3>A call is missed</h3><p>Evenings, weekends, or while the team is with another client.</p></div></div>
+        <div class="flow-step"><div class="dot">2</div><div><h3>A text goes out in seconds</h3><p>Warm, human, and clearly from the firm — with a link to book a free consultation.</p></div></div>
+        <div class="flow-step"><div class="dot">3</div><div><h3>They book, or just reply</h3><p>Either way the firm sees the conversation and can follow up personally.</p></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone" aria-label="Phone mockup showing a sample missed-call text conversation">
+        <div class="phone-screen">
+          <div class="phone-bar"><b>SKIBER LAW</b><small>Text message · sample conversation</small></div>
+          <div class="thread" id="thread">
+            <div class="sys" id="sysMsg" style="display:none">Missed call · 9:42 PM</div>
+            <div class="typing" id="typing"><i></i><i></i><i></i></div>
+            <div class="bubble in" data-msg>Hi, this is Skiber Law — sorry we missed your call. If you were hurt in an accident, we can help. Book a free consultation here: <a href="#book">skiberlaw.example/book</a></div>
+            <div class="bubble out" data-msg>Hi, I was in a car accident yesterday. Can I talk to someone tomorrow?</div>
+            <div class="bubble in" data-msg>Of course — and we’re sorry you’re dealing with this. Tomorrow morning works. Pick a time at the link above, or just reply here and we’ll set it up.</div>
+            <div class="bubble out" data-msg>Booked for 10:30. Thank you.</div>
+            <div class="bubble in" data-msg>You’re all set for 10:30 AM. We’ll call you then. Rest up — we’ll take it from here.</div>
+          </div>
+        </div>
+      </div>
+      <button class="sim-btn" id="simBtn" type="button">▶&nbsp; Simulate a missed call</button>
+      <p class="sim-note">Sample wording for illustration — final copy would be approved by the firm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why it fits -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Why this fits Skiber Law</div>
+    <h2 class="big">Built around how injured clients actually reach out</h2>
+    <p class="sub">A 5.0-star reputation earns the click. This page makes sure the click turns into a conversation — whenever it happens.</p>
+    <div class="why">
+      <article><div class="k">24/7</div><h3>Matches the firm’s promise</h3><p>The firm already invites contact around the clock. Booking and text-back give that promise a mechanism after hours.</p></article>
+      <article><div class="k">3</div><h3>All three offices, one page</h3><p>Norwalk, Stamford, and Bridgeport clients choose phone, video, or the office nearest them — no phone tag to sort it out.</p></article>
+      <article><div class="k">0</div><h3>Zero pressure up front</h3><p>Free consultation and no fee unless we win, stated plainly at the moment of booking — exactly as the firm publishes it.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Concept preview.</strong> This demo was prepared to illustrate a possible booking and missed-call text-back experience for Skiber Law. It is not the firm’s official website, the wordmark is a text placeholder, and no consultation can be booked here. Firm details shown (personal injury practice; Norwalk, Stamford &amp; Bridgeport offices; free consultation; no fee unless we win; 24/7 contact; 5.0 stars from 321 Google reviews) reflect the firm’s public listings at the time of preparation.</p>
+    <p>Demo · Nothing is sent or stored</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var state={type:"Phone call",office:"Norwalk",date:null,time:null};
+  var daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots'),
+      summary=document.getElementById('summary'),err=document.getElementById('err');
+
+  // Build next 7 days starting tomorrow
+  var fmtDay=new Intl.DateTimeFormat('en-US',{weekday:'short'});
+  var fmtFull=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric'});
+  var dates=[];
+  for(var i=1;i<=7;i++){var d=new Date();d.setDate(d.getDate()+i);dates.push(d);}
+  dates.forEach(function(d,idx){
+    var b=document.createElement('button');b.type='button';b.className='day';
+    b.setAttribute('aria-pressed',idx===0?'true':'false');
+    b.setAttribute('aria-label',fmtFull.format(d));
+    b.innerHTML='<small>'+fmtDay.format(d)+'</small><b>'+d.getDate()+'</b>';
+    b.addEventListener('click',function(){
+      daysEl.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');state.date=d;state.time=null;renderSlots();renderSummary();
+    });
+    daysEl.appendChild(b);
+  });
+  state.date=dates[0];
+
+  var ALL=['9:00 AM','9:30 AM','10:30 AM','11:30 AM','1:00 PM','2:30 PM','3:30 PM','4:30 PM'];
+  function renderSlots(){
+    slotsEl.innerHTML='';
+    var seed=state.date.getDate()*7+state.date.getMonth()*13;
+    ALL.forEach(function(t,idx){
+      var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t;
+      var taken=((seed+idx*3)%5===0);
+      if(taken){b.disabled=true;b.setAttribute('aria-label',t+' unavailable');}
+      b.setAttribute('aria-pressed',state.time===t?'true':'false');
+      b.addEventListener('click',function(){
+        slotsEl.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');state.time=t;err.classList.remove('show');renderSummary();
+      });
+      slotsEl.appendChild(b);
+    });
+  }
+
+  // Consultation type
+  var officeRow=document.getElementById('officeRow');
+  document.querySelectorAll('.choice').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      c.setAttribute('aria-pressed','true');state.type=c.getAttribute('data-type');
+      officeRow.classList.toggle('show',state.type==='In person');
+      renderSummary();
+    });
+  });
+  document.getElementById('office').addEventListener('change',function(e){state.office=e.target.value;renderSummary();});
+
+  function where(){return state.type==='In person'?('In person · '+state.office+' office'):state.type;}
+  function renderSummary(){
+    summary.innerHTML='<b>'+where()+'</b> <span class="muted">on</span> <b>'+fmtFull.format(state.date)+'</b>'+
+      (state.time?' <span class="muted">at</span> <b>'+state.time+'</b>':' <span class="muted">— pick a time above</span>')+
+      '<br><span class="muted">Free consultation · No fee unless we win</span>';
+  }
+  renderSlots();renderSummary();
+
+  // Submit -> demo confirmation
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim(),
+        phone=document.getElementById('phone').value.trim(),
+        email=document.getElementById('email').value.trim();
+    var msg='';
+    if(!state.time)msg='Please pick a time for your consultation.';
+    else if(!name)msg='Please add your name so the firm knows who to ask for.';
+    else if(phone.replace(/\D/g,'').length<7)msg='Please add a mobile number the firm can reach.';
+    else if(email && email.indexOf('@')<1)msg='That email looks incomplete — mind checking it?';
+    if(msg){err.textContent=msg;err.classList.add('show');return;}
+    err.classList.remove('show');
+    var rows=[['Name',name],['Consultation',where()],['When',fmtFull.format(state.date)+' · '+state.time],['Phone',phone]];
+    if(email)rows.push(['Email',email]);
+    document.getElementById('recap').innerHTML=rows.map(function(r){
+      return '<div><span>'+r[0]+'</span><b>'+r[1].replace(/</g,'&lt;')+'</b></div>';
+    }).join('');
+    document.getElementById('bookForm').style.display='none';
+    document.getElementById('confirm').classList.add('show');
+    document.getElementById('book').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    document.getElementById('confirm').classList.remove('show');
+    document.getElementById('bookForm').style.display='';
+  });
+
+  // Missed-call simulation
+  var simBtn=document.getElementById('simBtn'),typing=document.getElementById('typing'),
+      sys=document.getElementById('sysMsg'),
+      bubbles=Array.prototype.slice.call(document.querySelectorAll('[data-msg]')),
+      reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  simBtn.addEventListener('click',function(){
+    bubbles.forEach(function(b){b.classList.remove('show')});
+    sys.style.display='none';simBtn.disabled=true;simBtn.textContent='Simulating…';
+    var delay=reduced?60:650;
+    setTimeout(function(){sys.style.display='';},delay*0.6);
+    bubbles.forEach(function(b,i){
+      var isFirm=b.classList.contains('in');
+      setTimeout(function(){if(isFirm)typing.classList.add('show');},delay*(i+1));
+      setTimeout(function(){typing.classList.remove('show');b.classList.add('show');
+        if(i===bubbles.length-1){simBtn.disabled=false;simBtn.innerHTML='↻&nbsp; Replay the simulation';}
+      },delay*(i+1)+(isFirm?delay*0.9:delay*0.4));
+    });
+  });
+})();
+</script>
+</body>
+</html>

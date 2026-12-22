@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Atlantis Tax Services — Consultation Booking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Spectral:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef5f5; --surface:#ffffff; --surface2:#e3efee; --ink:#102a38; --muted:#55707f;
+  --navy:#0a2e42; --navy2:#0d3d56; --teal:#0e7c7b; --teal-dark:#0a5f5e; --gold:#c69a3a;
+  --line:#cfdedd; --danger:#b3261e; --ok:#0a6b4f; --chip:#e7f2f1;
+  --shadow:0 18px 44px rgba(10,46,66,.13);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#061a26;--surface:#0b2a3c;--surface2:#0e3449;--ink:#eaf4f4;--muted:#a7c0cb;
+  --navy:#eaf4f4;--navy2:#0e3449;--teal:#2db8b2;--teal-dark:#25a09b;--gold:#dcb45e;
+  --line:#1d465c;--danger:#ff9a93;--ok:#5fd3a5;--chip:#10384e;--shadow:0 18px 44px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--teal-dark)}
+@media (prefers-color-scheme:dark){a{color:var(--teal)}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo-bar{background:var(--gold);color:#241a04;text-align:center;font-weight:700;font-size:.86rem;padding:10px 16px}
+.demo-bar span{font-weight:500}
+header.site{background:var(--navy2);color:#eaf4f4}
+@media (prefers-color-scheme:dark){header.site{background:#082233}}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+.wordmark{border:1.5px dashed rgba(234,244,244,.55);border-radius:10px;padding:10px 16px 8px;line-height:1.1}
+.wordmark .name{font-family:"Spectral",serif;font-size:1.65rem;font-weight:700;letter-spacing:.22em}
+.wordmark .sub{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#bcd6dc;margin-top:3px}
+.wordmark .ph{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:700}
+.header-meta{text-align:right;font-size:.92rem;color:#cfe2e7}
+.header-meta strong{color:#fff}
+.header-meta a{color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:6px 0}
+.stars{color:var(--gold);letter-spacing:.08em}
+.hero{padding:52px 0 34px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+h1{font-family:"Spectral",serif;font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.08;margin:0 0 18px;font-weight:600}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{font-size:1.13rem;color:var(--muted);max-width:36rem;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;
+  border:1.5px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.btn:hover{background:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal-dark)}
+@media (prefers-color-scheme:dark){.btn.ghost{color:var(--teal)}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.facts h2{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:.95rem}
+.fact:first-of-type{border-top:none}
+.fact b{text-align:right}
+.gap-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 44px}
+.gap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.gap .score{font-family:"Spectral",serif;font-size:1.9rem;font-weight:700;color:var(--navy)}
+.gap .score small{font-size:.95rem;color:var(--muted)}
+.gap h3{margin:2px 0 6px;font-size:1rem}
+.gap p{margin:0;color:var(--muted);font-size:.92rem}
+section.block{padding:34px 0}
+.sec-head{max-width:42rem;margin-bottom:24px}
+.sec-head h2{font-family:"Spectral",serif;font-size:clamp(1.7rem,3.6vw,2.4rem);margin:0 0 10px;font-weight:600}
+.sec-head p{color:var(--muted);margin:0}
+.booking-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.step-pill{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--chip);
+  color:var(--muted);font-size:.88rem;font-weight:600;min-height:40px}
+.step-pill .n{width:26px;height:26px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:.82rem;color:var(--muted);flex:none}
+.step-pill.on{color:var(--ink);outline:2px solid var(--teal)}
+.step-pill.on .n{background:var(--teal);color:#fff}
+.step-pill.done .n{background:var(--ok);color:#fff}
+fieldset{border:none;margin:0;padding:0}
+legend,.field-label{font-weight:700;font-size:1.05rem;margin-bottom:6px;padding:0}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.choice{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);min-height:44px;width:100%}
+.choice:hover{border-color:var(--teal)}
+.choice[aria-pressed="true"]{border-color:var(--teal);background:var(--chip);outline:1px solid var(--teal)}
+.choice b{display:block;margin-bottom:3px}
+.choice span{color:var(--muted);font-size:.9rem}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 4px;min-height:74px;text-align:center}
+.day .dow{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.day .num{font-family:"Spectral",serif;font-size:1.35rem;font-weight:700;line-height:1.15}
+.day .mon{font-size:.72rem;color:var(--muted)}
+.day[aria-pressed="true"]{border-color:var(--teal);background:var(--chip);outline:1px solid var(--teal)}
+.day:disabled{opacity:.42;cursor:not-allowed;background:var(--surface2)}
+.day .closed{font-size:.66rem;font-weight:700;color:var(--danger);text-transform:uppercase;letter-spacing:.06em}
+.time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.slot{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:46px;font-weight:600;padding:8px 6px}
+.slot[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.92rem}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);color:var(--ink);min-height:48px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.err{color:var(--danger);font-size:.88rem;font-weight:600;min-height:1.2em;margin:10px 0 0}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.summary{background:var(--chip);border-radius:14px;padding:16px 18px;margin-bottom:20px;font-size:.96rem}
+.summary b{color:var(--navy)}
+.confirm{text-align:center;padding:14px 0 6px}
+.confirm .tick{width:72px;height:72px;border-radius:50%;background:var(--chip);display:grid;place-items:center;margin:0 auto 18px}
+.confirm h3{font-family:"Spectral",serif;font-size:1.8rem;margin:0 0 8px}
+.confirm .detail{max-width:30rem;margin:18px auto;text-align:left}
+.demo-note{background:#fdf3d7;color:#5c4705;border:1px solid #e8cf8a;border-radius:14px;padding:14px 18px;font-size:.94rem;max-width:34rem;margin:18px auto}
+@media (prefers-color-scheme:dark){.demo-note{background:#3a2f0d;color:#f0dc9f;border-color:#6b5818}}
+[hidden]{display:none!important}
+/* text-back */
+.tb-grid{display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:start}
+.scenarios{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.scen{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:46px;font-weight:600}
+.scen[aria-pressed="true"]{background:var(--navy2);color:#eaf4f4;border-color:var(--navy2)}
+@media (prefers-color-scheme:dark){.scen[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#04222a}}
+.flow-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.flow-list li{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.flow-list .ic{width:40px;height:40px;flex:none;border-radius:12px;background:var(--chip);display:grid;place-items:center;color:var(--teal-dark)}
+@media (prefers-color-scheme:dark){.flow-list .ic{color:var(--teal)}}
+.flow-list b{display:block}
+.flow-list p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+.phone{width:min(360px,100%);margin:0 auto;background:#0b1c26;border-radius:38px;padding:12px;box-shadow:var(--shadow)}
+.phone-screen{background:#f2f5f5;border-radius:28px;overflow:hidden;min-height:520px;display:flex;flex-direction:column;color:#16303d}
+.phone-head{background:#0d3d56;color:#eaf4f4;padding:16px 18px;text-align:center}
+.phone-head b{display:block;font-size:.98rem}
+.phone-head span{font-size:.78rem;color:#bcd6dc}
+.chat{padding:18px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bubble{max-width:86%;padding:11px 14px;border-radius:18px;font-size:.92rem;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.bubble.show{opacity:1;transform:none}
+.bubble.sys{align-self:center;background:#dde7e7;color:#4a6572;font-size:.78rem;border-radius:999px;padding:5px 12px;text-align:center}
+.bubble.them{align-self:flex-start;background:#fff;border:1px solid #dbe5e5;border-bottom-left-radius:5px}
+.bubble.me{align-self:flex-end;background:#0e7c7b;color:#fff;border-bottom-right-radius:5px}
+.bubble .link{color:#0a5f5e;font-weight:700;text-decoration:underline;word-break:break-all}
+.bubble.me .link{color:#d8fffa}
+.typing{align-self:flex-start;background:#fff;border:1px solid #dbe5e5;border-radius:18px;border-bottom-left-radius:5px;padding:12px 16px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8aa5ae;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.phone-foot{padding:12px 14px;border-top:1px solid #dbe5e5;background:#fff}
+.phone-foot button{width:100%}
+/* estimate */
+.est-card{background:var(--navy2);color:#eaf4f4;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
+@media (prefers-color-scheme:dark){.est-card{background:#0b2a3c;border:1px solid var(--line)}}
+.est-card h2{font-family:"Spectral",serif;margin:0 0 10px;font-size:1.7rem;font-weight:600}
+.est-card p{color:#bcd6dc;margin:0 0 8px}
+.est-tag{display:inline-block;background:var(--gold);color:#241a04;font-weight:800;font-size:.72rem;letter-spacing:.14em;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.slider-row{margin:20px 0}
+.slider-row label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px;gap:12px}
+.slider-row output{color:var(--gold);font-weight:800}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--gold)}
+.est-out{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px;text-align:center;align-self:center}
+.est-out .big{font-family:"Spectral",serif;font-size:3.4rem;font-weight:700;line-height:1;color:#fff}
+.est-out .cap{color:#bcd6dc;font-size:.92rem;margin-top:8px}
+.assump{font-size:.84rem;color:#9fbec8}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.9rem}
+footer .cols{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{display:inline-block;padding:4px 0}
+@media (max-width:860px){
+  .hero-grid,.tb-grid,.est-card{grid-template-columns:1fr}
+  .gap-strip{grid-template-columns:1fr}
+  .header-meta{text-align:left}
+  .day-grid{grid-template-columns:repeat(4,1fr)}
+  .service-grid,.form-grid{grid-template-columns:1fr}
+  .booking-card{padding:20px}
+  .hero{padding-top:36px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">CONCEPT DEMO <span>— prepared for Atlantis Tax Services LLC to show what online booking could look like. This is not the firm's official site; nothing you enter here is booked or sent.</span></div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <div class="wordmark" aria-label="Placeholder text wordmark for Atlantis Tax Services LLC">
+      <div class="name">ATLANTIS</div>
+      <div class="sub">Tax Services LLC</div>
+      <div class="ph">Text wordmark · placeholder logo</div>
+    </div>
+    <div class="header-meta">
+      <div><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.8</strong> · 107 Google reviews</div>
+      <div>1116 Madison Avenue, Bridgeport, CT 06606</div>
+      <a href="tel:+12033310045">(203) 331-0045</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Book a tax appointment <em>without waiting for office hours.</em></h1>
+        <p class="lede">Atlantis has the reputation — 4.8 stars across 107 Google reviews. What it doesn't have is a way in after hours: no booking link on Google, no scheduler on the website, and Sundays closed. This concept adds both missing pieces: a booking page that works at 9&nbsp;pm, and a text-back for every missed call.</p>
+        <div class="cta-row">
+          <a class="btn" href="#book">Try the booking flow</a>
+          <a class="btn ghost" href="#textback">See the missed-call text</a>
+        </div>
+      </div>
+      <aside class="facts" aria-label="Verified facts about Atlantis Tax Services">
+        <h2>Verified Dec 16, 2026</h2>
+        <div class="fact"><span>Google rating</span><b>4.8 ★ · 107 reviews</b></div>
+        <div class="fact"><span>Mon–Fri</span><b>9:00 am – 6:00 pm</b></div>
+        <div class="fact"><span>Saturday</span><b>9:00 am – 1:00 pm</b></div>
+        <div class="fact"><span>Sunday</span><b>Closed</b></div>
+        <div class="fact"><span>Services</span><b>Tax · Payroll · Translation</b></div>
+        <div class="fact"><span>Online booking today</span><b>None</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="gap-strip" aria-label="Audit snapshot">
+    <div class="gap"><div class="score">2<small>/10</small></div><h3>Booking process</h3><p>No booking link on the Google listing and no scheduler or form on the website. A new client must call during office hours — or email and wait.</p></div>
+    <div class="gap"><div class="score">3<small>/10</small></div><h3>Response time</h3><p>Closed Sunday, no stated response time, and no after-hours path. Someone who finds Atlantis in the evening can't lock in a time.</p></div>
+    <div class="gap"><div class="score">8<small>/10</small></div><h3>Reviews</h3><p>Near-perfect rating at real volume — but 0 owner replies in the first 5 reviews checked. The reputation sits unanswered where new clients read it.</p></div>
+  </div>
+
+  <!-- BOOKING -->
+  <section class="block" id="book">
+    <div class="sec-head">
+      <h2>Book a consultation</h2>
+      <p>Pick a service, a day, and a time inside real office hours — Sundays are closed, Saturday ends at 1&nbsp;pm. Slot availability shown is example data for this demo; no prices are shown because Atlantis doesn't publish any.</p>
+    </div>
+
+    <div class="booking-card">
+      <div class="steps" id="steps" aria-hidden="true">
+        <span class="step-pill on" data-step="1"><span class="n">1</span>Service</span>
+        <span class="step-pill" data-step="2"><span class="n">2</span>Day &amp; time</span>
+        <span class="step-pill" data-step="3"><span class="n">3</span>Your details</span>
+        <span class="step-pill" data-step="4"><span class="n">4</span>Confirmed</span>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="pane1">
+        <fieldset>
+          <legend>What do you need help with?</legend>
+          <p class="hint">Services as listed on atlantistaxllc.com. Fees are discussed with the office — Atlantis publishes no prices, so none are invented here.</p>
+          <div class="service-grid" id="services">
+            <button type="button" class="choice" data-service="Tax preparation &amp; help" aria-pressed="false"><b>Tax preparation &amp; help</b><span>Personal or business taxes, done “while you wait” per the firm's site.</span></button>
+            <button type="button" class="choice" data-service="Payroll services" aria-pressed="false"><b>Payroll services</b><span>Payroll calculation, deposits, and tax payment filings.</span></button>
+            <button type="button" class="choice" data-service="Professional translation" aria-pressed="false"><b>Professional translation</b><span>Human translation in Latin languages, by an ATA member.</span></button>
+            <button type="button" class="choice" data-service="General consultation" aria-pressed="false"><b>Not sure yet</b><span>A general consultation to talk through what you need.</span></button>
+          </div>
+        </fieldset>
+        <p class="err" id="err1" role="alert"></p>
+        <div class="nav-row"><span></span><button type="button" class="btn" id="toStep2">Choose a day &amp; time →</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="pane2" hidden>
+        <div class="field-label" id="dayLabel">Pick a day</div>
+        <p class="hint">Next 14 days. Sundays are closed; Saturday hours are 9:00 am – 1:00 pm.</p>
+        <div class="day-grid" id="days" role="group" aria-labelledby="dayLabel"></div>
+        <div id="timeWrap" hidden>
+          <div class="field-label" style="margin-top:26px" id="timeLabel">Pick a time</div>
+          <p class="hint" id="timeHint"></p>
+          <div class="time-grid" id="times" role="group" aria-labelledby="timeLabel"></div>
+        </div>
+        <p class="err" id="err2" role="alert"></p>
+        <div class="nav-row">
+          <button type="button" class="btn ghost" id="back1">← Back</button>
+          <button type="button" class="btn" id="toStep3">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="pane3" hidden>
+        <div class="summary" id="summary3"></div>
+        <div class="form-grid">
+          <div class="field"><label for="fName">Full name *</label><input id="fName" autocomplete="name" placeholder="e.g. Jordan Rivera"></div>
+          <div class="field"><label for="fPhone">Mobile phone *</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="(203) 555-0100"></div>
+          <div class="field"><label for="fEmail">Email (optional)</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="fContact">Preferred confirmation</label>
+            <select id="fContact"><option>Text message</option><option>Phone call</option><option>Email</option></select></div>
+          <div class="field full"><label for="fNotes">Anything the office should know? (optional)</label>
+            <textarea id="fNotes" placeholder="e.g. First time filing as a small-business owner; prefer Spanish-language help."></textarea></div>
+        </div>
+        <p class="err" id="err3" role="alert"></p>
+        <div class="nav-row">
+          <button type="button" class="btn ghost" id="back2">← Back</button>
+          <button type="button" class="btn" id="confirmBtn">Confirm appointment</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div id="pane4" hidden>
+        <div class="confirm">
+          <div class="tick" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a6b4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3 id="confirmTitle">You're booked in</h3>
+          <p style="color:var(--muted);margin:0" id="confirmSub"></p>
+          <div class="summary detail" id="summary4"></div>
+          <div class="demo-note"><strong>Demo only:</strong> no appointment was actually booked and nothing was sent to Atlantis Tax Services. In the live version, this confirmation would arrive by text, with a reminder before the visit.</div>
+          <div class="cta-row" style="justify-content:center">
+            <button type="button" class="btn ghost" id="againBtn">Book another (demo)</button>
+            <a class="btn" href="#textback">Now see the missed-call text →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXT BACK -->
+  <section class="block" id="textback">
+    <div class="sec-head">
+      <h2>Every missed call gets a text back</h2>
+      <p>During tax season the phones ring while the team is sitting with clients — and after 6&nbsp;pm, on Saturday afternoons, and all day Sunday, nobody answers at all. A caller who hits silence rarely leaves a voicemail. An automatic text keeps that call from becoming the next preparer's client.</p>
+    </div>
+    <div class="tb-grid">
+      <div>
+        <div class="scenarios" role="group" aria-label="Missed call scenario">
+          <button type="button" class="scen" data-scen="evening" aria-pressed="true">Weeknight, 8:42 pm</button>
+          <button type="button" class="scen" data-scen="sunday" aria-pressed="false">Sunday (closed)</button>
+          <button type="button" class="scen" data-scen="busy" aria-pressed="false">Busy with a client</button>
+        </div>
+        <ul class="flow-list">
+          <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+            <div><b>The call goes unanswered</b><p id="flow1">It's 8:42 pm on a Tuesday. The office closed at 6 — exactly when people shop for a preparer after work.</p></div></li>
+          <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <div><b>A text goes out within a minute</b><p>It names the firm, acknowledges the missed call, and carries one link — straight to the booking page above.</p></div></li>
+          <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <div><b>The caller books on the spot</b><p>No callback to remember, no voicemail to check. The appointment lands on the office calendar before the next firm gets a chance.</p></div></li>
+        </ul>
+      </div>
+      <div class="phone" aria-label="Simulated text conversation">
+        <div class="phone-screen">
+          <div class="phone-head"><b>Atlantis Tax Services</b><span>(203) 331-0045</span></div>
+          <div class="chat" id="chat">
+            <div class="typing" id="typing"><i></i><i></i><i></i></div>
+          </div>
+          <div class="phone-foot"><button type="button" class="btn" id="playBtn" style="width:100%">▶ Simulate a missed call</button></div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-top:18px">Simulation only — no text is sent. The booking link shown is illustrative.</p>
+  </section>
+
+  <!-- ESTIMATE -->
+  <section class="block">
+    <div class="est-card">
+      <div>
+        <span class="est-tag">ESTIMATE — YOUR ASSUMPTIONS</span>
+        <h2>What could after-hours booking recover?</h2>
+        <p>Atlantis publishes no call volume or prices, so this doesn't guess at revenue. Drag the sliders to your own numbers and see the appointments at stake.</p>
+        <div class="slider-row">
+          <label for="missedRange">Missed / after-hours inquiries per week <output id="missedOut">5</output></label>
+          <input type="range" id="missedRange" min="0" max="30" value="5">
+        </div>
+        <div class="slider-row">
+          <label for="convRange">Share who'd book from the text link <output id="convOut">30%</output></label>
+          <input type="range" id="convRange" min="0" max="80" value="30" step="5">
+        </div>
+        <p class="assump">Assumptions: your slider values above × 4.33 weeks per month. Illustrative estimate only — not a promise of results, and no fee or revenue figure is assumed.</p>
+      </div>
+      <div class="est-out">
+        <div class="big" id="estBig">≈ 6</div>
+        <div class="cap">recovered appointments per month<br><strong>ESTIMATE</strong>, based on the assumptions at left</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:6px">
+    <div class="sec-head">
+      <h2>One more quick win: answer the reviews</h2>
+      <p>107 reviews at 4.8 stars, with 0 owner replies in the first 5 checked. A short thank-you under each one makes that reputation visible to every new client before they call — newest first, a few minutes a week. The booking page above then gives those impressed readers somewhere to go, even on a Sunday.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong style="color:var(--ink)">Concept demo</strong> prepared for Atlantis Tax Services LLC, 1116 Madison Avenue, Bridgeport, CT 06606.<br>
+      Not the firm's official website. Nothing entered here is booked, sent, or stored.
+    </div>
+    <div>
+      Facts verified Dec 16, 2026 from the firm's Google listing and<br>
+      <a href="https://atlantistaxllc.com/" target="_blank" rel="noopener">atlantistaxllc.com</a> · <a href="tel:+12033310045">(203) 331-0045</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var state={service:null,date:null,time:null};
+  var $=function(id){return document.getElementById(id)};
+  var panes=[null,$("pane1"),$("pane2"),$("pane3"),$("pane4")];
+
+  function showStep(n){
+    for(var i=1;i<=4;i++) panes[i].hidden=(i!==n);
+    document.querySelectorAll(".step-pill").forEach(function(p){
+      var s=+p.getAttribute("data-step");
+      p.classList.toggle("on",s===n);
+      p.classList.toggle("done",s<n);
+      p.querySelector(".n").textContent=s<n?"✓":s;
+    });
+    $("book").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  /* service */
+  document.querySelectorAll("#services .choice").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#services .choice").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      state.service=b.getAttribute("data-service").replace(/&amp;/g,"&");
+      $("err1").textContent="";
+    });
+  });
+  $("toStep2").addEventListener("click",function(){
+    if(!state.service){$("err1").textContent="Please choose a service first.";return}
+    showStep(2);
+  });
+  $("back1").addEventListener("click",function(){showStep(1)});
+  $("back2").addEventListener("click",function(){showStep(2)});
+
+  /* days: next 14, Sunday closed */
+  var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var daysEl=$("days"), today=new Date(); today.setHours(0,0,0,0);
+  function fmtDate(d){return DOW[d.getDay()]+", "+MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()}
+  function fmtTime(h,m){
+    var ap=h>=12?"pm":"am", hh=h%12; if(hh===0)hh=12;
+    return hh+":"+(m<10?"0":"")+m+" "+ap;
+  }
+  for(var i=0;i<14;i++){
+    (function(offset){
+      var d=new Date(today); d.setDate(d.getDate()+offset);
+      var dow=d.getDay(), closed=(dow===0);
+      var b=document.createElement("button");
+      b.type="button"; b.className="day"; b.setAttribute("aria-pressed","false");
+      b.innerHTML='<div class="dow">'+DOW[dow]+'</div><div class="num">'+d.getDate()+'</div>'+
+        (closed?'<div class="closed">Closed</div>':'<div class="mon">'+MON[d.getMonth()]+(dow===6?" · til 1pm":"")+'</div>');
+      b.setAttribute("aria-label",fmtDate(d)+(closed?" — closed":""));
+      if(closed){b.disabled=true}
+      else b.addEventListener("click",function(){pickDay(d,b)});
+      daysEl.appendChild(b);
+    })(i);
+  }
+  function pickDay(d,btn){
+    document.querySelectorAll(".day").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");
+    state.date=d; state.time=null; $("err2").textContent="";
+    renderTimes(d);
+  }
+  function renderTimes(d){
+    var dow=d.getDay(), endHour=(dow===6)?13:18; /* Sat 9-1, Mon-Fri 9-6 */
+    var wrap=$("times"); wrap.innerHTML="";
+    $("timeWrap").hidden=false;
+    $("timeHint").textContent=fmtDate(d)+" · office hours 9:00 am – "+fmtTime(endHour,0)+
+      ". Greyed-out slots are example availability for this demo.";
+    var now=new Date(), isToday=d.getTime()===today.getTime();
+    var seed=d.getFullYear()*372+d.getMonth()*31+d.getDate();
+    for(var h=9;h<endHour;h++){
+      [0,30].forEach(function(m){
+        var t=fmtTime(h,m);
+        var b=document.createElement("button");
+        b.type="button"; b.className="slot"; b.textContent=t; b.setAttribute("aria-pressed","false");
+        var past=isToday&&(h<now.getHours()||(h===now.getHours()&&m<=now.getMinutes()));
+        var taken=((seed+h*7+m/30*13)%5===0);
+        if(past||taken){b.disabled=true;b.setAttribute("aria-label",t+(past?" — already passed":" — taken (example)"))}
+        else b.addEventListener("click",function(){
+          document.querySelectorAll(".slot").forEach(function(x){x.setAttribute("aria-pressed","false")});
+          b.setAttribute("aria-pressed","true"); state.time=t; $("err2").textContent="";
+        });
+        wrap.appendChild(b);
+      });
+    }
+  }
+  $("toStep3").addEventListener("click",function(){
+    if(!state.date){$("err2").textContent="Please pick a day (Sundays are closed).";return}
+    if(!state.time){$("err2").textContent="Please pick a time.";return}
+    $("summary3").innerHTML="Booking: <b>"+state.service+"</b> · <b>"+fmtDate(state.date)+"</b> at <b>"+state.time+"</b> · 1116 Madison Avenue, Bridgeport, CT";
+    showStep(3);
+  });
+
+  /* confirm */
+  $("confirmBtn").addEventListener("click",function(){
+    var name=$("fName").value.trim(), phone=$("fPhone").value.trim(), email=$("fEmail").value.trim();
+    if(name.length<2){$("err3").textContent="Please enter your full name.";$("fName").focus();return}
+    if(phone.replace(/\D/g,"").length<10){$("err3").textContent="Please enter a 10-digit mobile number so the office can confirm by text.";$("fPhone").focus();return}
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("err3").textContent="That email doesn't look complete — check it or leave it blank.";$("fEmail").focus();return}
+    $("err3").textContent="";
+    var first=name.split(/\s+/)[0];
+    var ref="ATL-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    $("confirmTitle").textContent="You're booked in, "+first;
+    $("confirmSub").textContent="A confirmation would be sent by "+$("fContact").value.toLowerCase()+" to "+( $("fContact").value==="Email"&&email?email:phone)+".";
+    $("summary4").innerHTML="<b>"+state.service+"</b><br>"+fmtDate(state.date)+" at "+state.time+
+      "<br>Atlantis Tax Services LLC, 1116 Madison Avenue, Bridgeport, CT 06606"+
+      "<br>Reference: <b>"+ref+"</b> (demo)";
+    showStep(4);
+  });
+  $("againBtn").addEventListener("click",function(){
+    state={service:null,date:null,time:null};
+    document.querySelectorAll('[aria-pressed="true"]').forEach(function(x){x.setAttribute("aria-pressed","false")});
+    $("timeWrap").hidden=true;
+    ["fName","fPhone","fEmail","fNotes"].forEach(function(id){$(id).value=""});
+    showStep(1);
+  });
+
+  /* text-back simulation */
+  var scenarios={
+    evening:{flow:"It's 8:42 pm on a Tuesday. The office closed at 6 — exactly when people shop for a preparer after work.",
+      sys:"Missed call · Tue 8:42 pm",
+      them:"Hi, this is Atlantis Tax Services in Bridgeport — sorry we missed your call! We're closed for the evening (Mon–Fri 9–6, Sat 9–1), but you can book an appointment right now here: <span class='link'>book.atlantistaxllc.com</span> — or just reply to this text.",
+      me:"Thanks! Just booked Thursday at 10:30. See you then.",
+      them2:"Perfect — you're confirmed for Thursday 10:30 am at 1116 Madison Ave. We'll text a reminder the day before. — Atlantis Tax Services"},
+    sunday:{flow:"It's Sunday and the office is closed all day. Without a text-back, this caller simply tries the next firm on Google.",
+      sys:"Missed call · Sun 11:15 am",
+      them:"Hi, this is Atlantis Tax Services in Bridgeport — sorry we missed your call! We're closed Sundays, but you can grab a Monday appointment here: <span class='link'>book.atlantistaxllc.com</span> — or reply to this text and we'll help first thing Monday.",
+      me:"Booked Monday 9:00 am. Appreciate the quick reply!",
+      them2:"You're all set for Monday 9:00 am at 1116 Madison Ave. See you then! — Atlantis Tax Services"},
+    busy:{flow:"It's 11:20 am in tax season and every staff member is with a client. The phone rings out — but the caller still hears back in a minute.",
+      sys:"Missed call · Wed 11:20 am",
+      them:"Hi, this is Atlantis Tax Services — sorry we missed your call, we're with clients right now. Book a time that works for you here: <span class='link'>book.atlantistaxllc.com</span> — or reply and we'll call you back between appointments.",
+      me:"No problem, booked Friday at 2:00. Thanks!",
+      them2:"Confirmed for Friday 2:00 pm at 1116 Madison Ave. We'll text a reminder beforehand. — Atlantis Tax Services"}
+  };
+  var current="evening", timers=[];
+  document.querySelectorAll(".scen").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".scen").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      current=b.getAttribute("data-scen");
+      $("flow1").textContent=scenarios[current].flow;
+      play();
+    });
+  });
+  function bubble(cls,html){
+    var d=document.createElement("div"); d.className="bubble "+cls; d.innerHTML=html;
+    $("chat").insertBefore(d,$("typing"));
+    requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("show")})});
+    return d;
+  }
+  function play(){
+    timers.forEach(clearTimeout); timers=[];
+    document.querySelectorAll("#chat .bubble").forEach(function(x){x.remove()});
+    $("typing").classList.remove("show");
+    var s=scenarios[current];
+    timers.push(setTimeout(function(){bubble("sys",s.sys)},250));
+    timers.push(setTimeout(function(){$("typing").classList.add("show")},900));
+    timers.push(setTimeout(function(){$("typing").classList.remove("show");bubble("them",s.them)},2100));
+    timers.push(setTimeout(function(){bubble("me",s.me)},3800));
+    timers.push(setTimeout(function(){$("typing").classList.add("show")},4700));
+    timers.push(setTimeout(function(){$("typing").classList.remove("show");bubble("them",s.them2)},5800));
+  }
+  $("playBtn").addEventListener("click",play);
+  play();
+
+  /* estimate */
+  function updateEst(){
+    var missed=+$("missedRange").value, conv=+$("convRange").value;
+    $("missedOut").textContent=missed;
+    $("convOut").textContent=conv+"%";
+    $("estBig").textContent="≈ "+Math.round(missed*(conv/100)*4.33);
+  }
+  $("missedRange").addEventListener("input",updateEst);
+  $("convRange").addEventListener("input",updateEst);
+  updateEst();
+})();
+</script>
+</body>
+</html>

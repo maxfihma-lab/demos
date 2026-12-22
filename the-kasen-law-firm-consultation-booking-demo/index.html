@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>The Kasen Law Firm — Consultation Booking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --surface2:#f7f8fa; --ink:#16233f; --muted:#5a6a84;
+  --navy:#14264a; --navy2:#0e1a33; --gold:#b08a3e; --gold-soft:#f3e9d2;
+  --line:#d9dfe8; --good:#177245; --good-bg:#e3f2e8; --warn:#9a5b00; --warn-bg:#fdf0d5;
+  --radius:16px; --shadow:0 10px 30px rgba(20,38,74,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0b1220;--surface:#141f36;--surface2:#101a2e;--ink:#e8edf6;--muted:#9fb0c9;
+  --navy:#1b2f57;--navy2:#0a1428;--gold:#d3ab5e;--gold-soft:#2c2413;--line:#28395c;
+  --good:#5fce96;--good-bg:#123324;--warn:#f0bc66;--warn-bg:#33260e;--shadow:0 10px 30px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.serif{font-family:"Libre Baskerville",Georgia,serif;line-height:1.2;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header */
+.topbar{background:var(--navy2);color:#eef2fa}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.wordmark{font-family:"Libre Baskerville",serif;font-size:1.35rem;letter-spacing:.14em;font-weight:700}
+.wordmark small{display:block;font-family:"Public Sans",sans-serif;font-size:.68rem;letter-spacing:.08em;font-weight:500;color:#a9bad6;text-transform:uppercase;margin-top:3px}
+.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:700}
+.pill-concept{background:var(--gold);color:#1a1405}
+.pill-phone{border:1px solid #41598a;color:#eef2fa;text-decoration:none;min-height:40px}
+.pill-phone:hover{border-color:var(--gold)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 78%);color:#eef2fa;overflow:hidden;position:relative}
+.hero .wrap{padding-top:52px;padding-bottom:52px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:700}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p.lede{font-size:1.08rem;color:#c4d2ea;max-width:34rem;margin:18px 0 26px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;
+  border:1px solid transparent;font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .15s,background .15s}
+.btn-gold{background:var(--gold);color:#1a1405}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:#4a6396;color:#eef2fa;background:transparent}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn-navy{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btn-navy{background:var(--gold);color:#1a1405}}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:24px;backdrop-filter:blur(4px)}
+.hero-card h3{font-size:1.05rem;margin-bottom:14px}
+.stat-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:.94rem}
+.stat-row:first-of-type{border-top:0}
+.stat-row b{white-space:nowrap}
+.stat-row span{color:#a9bad6}
+.stars{color:var(--gold);letter-spacing:2px}
+.columns{position:absolute;right:-30px;bottom:0;opacity:.10;pointer-events:none}
+
+section{padding:56px 0 8px}
+.section-head{max-width:44rem;margin-bottom:28px}
+.section-head h2{font-size:clamp(1.55rem,3vw,2.15rem);margin-bottom:10px}
+.section-head p{color:var(--muted);margin:0}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+
+/* gap */
+.gap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gap-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.gap-card .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn);margin-bottom:12px}
+.gap-card .tag.ok{background:var(--good-bg);color:var(--good)}
+.gap-card h3{font-size:1.08rem;margin-bottom:8px}
+.gap-card p{color:var(--muted);font-size:.94rem;margin:0}
+
+/* booking */
+.booking{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.booking-head{background:var(--surface2);border-bottom:1px solid var(--line);padding:20px 26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.booking-head h3{font-size:1.2rem}
+.booking-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step-dot{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--muted);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.step-dot .n{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:.75rem}
+.step-dot.active{color:var(--ink);border-color:var(--gold)}
+.step-dot.active .n{background:var(--gold);color:#1a1405}
+.step-dot.done .n{background:var(--good);color:#fff}
+.booking-body{padding:26px}
+.booking-body h4{margin:0 0 14px;font-size:1rem}
+.matter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.matter{text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:16px;min-height:76px;transition:border-color .15s}
+.matter:hover{border-color:var(--gold)}
+.matter.selected{border-color:var(--gold);background:var(--gold-soft)}
+.matter b{display:block;font-size:.98rem;margin-bottom:3px}
+.matter span{font-size:.84rem;color:var(--muted)}
+.matter.urgent{border-color:#c0564b}
+.matter.urgent.selected{background:#fbe9e7}
+@media (prefers-color-scheme:dark){.matter.urgent.selected{background:#3a1d1a}}
+.date-row{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:22px}
+.date-btn{background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:12px 4px;text-align:center;min-height:72px}
+.date-btn small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.date-btn b{font-size:1.2rem;display:block;line-height:1.25}
+.date-btn span{font-size:.74rem;color:var(--muted)}
+.date-btn.selected{border-color:var(--gold);background:var(--gold-soft)}
+.time-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.time-btn{background:var(--surface2);border:1.5px solid var(--line);border-radius:10px;padding:12px 4px;font-weight:700;min-height:48px}
+.time-btn:hover:not([disabled]){border-color:var(--gold)}
+.time-btn.selected{border-color:var(--gold);background:var(--gold-soft)}
+.time-btn[disabled]{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface2);min-height:50px}
+.field textarea{min-height:96px;resize:vertical}
+.field.full{grid-column:1/-1}
+.field .hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+.booking-foot{display:flex;justify-content:space-between;gap:12px;padding:0 26px 26px;flex-wrap:wrap}
+.summary{background:var(--good-bg);border:1px solid var(--good);border-radius:14px;padding:22px}
+.summary h4{color:var(--good)}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:14px 0;font-size:.95rem}
+.summary dt{font-weight:700;color:var(--muted)}
+.summary dd{margin:0}
+.demo-note{font-size:.86rem;color:var(--muted);background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:16px}
+
+/* phone sim */
+.sim-grid{display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:start}
+.sim-copy p{color:var(--muted)}
+.sim-copy ul{padding-left:20px;color:var(--muted)}
+.sim-copy li{margin-bottom:9px}
+.sim-copy li b{color:var(--ink)}
+.phone{background:var(--navy2);border-radius:36px;padding:14px;box-shadow:var(--shadow);max-width:380px;margin:0 auto;width:100%}
+.phone-screen{background:var(--surface2);border-radius:26px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
+.phone-head{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 18px;text-align:center}
+.phone-head b{display:block;font-size:.95rem}
+.phone-head span{font-size:.78rem;color:var(--muted)}
+.chat{flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:10px}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);font-size:.9rem;padding:0 20px}
+.bubble{max-width:84%;padding:11px 14px;border-radius:18px;font-size:.9rem;line-height:1.45;animation:pop .35s ease}
+.bubble.firm{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+.bubble.client{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:5px}
+@media (prefers-color-scheme:dark){.bubble.client{background:var(--gold);color:#1a1405}}
+.bubble .when{display:block;font-size:.7rem;opacity:.65;margin-top:5px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bubble{animation:none}html{scroll-behavior:auto}}
+.chat-actions{padding:12px 14px;border-top:1px solid var(--line);background:var(--surface);display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:42px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold-soft);font-weight:700;font-size:.86rem}
+.sim-controls{text-align:center;margin-top:16px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.flow-step{position:relative;padding:22px 18px;background:var(--surface);border:1px solid var(--line)}
+.flow-step:first-child{border-radius:16px 0 0 16px}
+.flow-step:last-child{border-radius:0 16px 16px 0}
+.flow-step+.flow-step{border-left:0}
+.flow-step .num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+@media (prefers-color-scheme:dark){.flow-step .num{background:var(--gold);color:#1a1405}}
+.flow-step h3{font-size:.98rem;font-family:"Public Sans",sans-serif;font-weight:800;margin-bottom:6px}
+.flow-step p{font-size:.86rem;color:var(--muted);margin:0}
+
+/* calculator */
+.calc{background:var(--navy);color:#eef2fa;border-radius:20px;padding:32px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px}
+.calc h2{color:#fff}
+.calc .sub{color:#b9c9e4;font-size:.94rem}
+.slider-row{margin:22px 0}
+.slider-row label{display:flex;justify-content:space-between;font-weight:700;font-size:.94rem;margin-bottom:8px;gap:12px}
+.slider-row label output{color:var(--gold);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--gold);height:36px}
+.calc-out{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:24px;align-self:start}
+.est-tag{display:inline-block;background:var(--gold);color:#1a1405;font-size:.7rem;font-weight:800;letter-spacing:.12em;padding:4px 9px;border-radius:6px;text-transform:uppercase}
+.calc-out .big{font-family:"Libre Baskerville",serif;font-size:2.5rem;margin:12px 0 2px;color:#fff}
+.calc-out .big-label{color:#b9c9e4;font-size:.9rem}
+.calc-lines{margin-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.calc-lines div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.92rem}
+.calc-lines span{color:#b9c9e4}
+.assumptions{font-size:.83rem;color:#93a9cc;margin-top:16px;line-height:1.6}
+
+/* review + checklist */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.15rem;margin-bottom:10px}
+.panel p{color:var(--muted);font-size:.94rem}
+.reply-box{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.92rem;margin-top:14px}
+.reply-box .who{font-weight:800;font-size:.82rem;margin-bottom:6px}
+.check-list{list-style:none;margin:14px 0 0;padding:0}
+.check-list li{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--line);font-size:.94rem}
+.check-list li:first-child{border-top:0}
+.check-list svg{flex:none;margin-top:3px}
+.check-list span{color:var(--muted)}
+
+footer{margin-top:64px;background:var(--navy2);color:#a9bad6;padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+footer b{color:#eef2fa}
+footer p{font-size:.88rem;margin:8px 0 0}
+footer a{color:var(--gold)}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:38px;padding-bottom:38px}
+  .gap-grid,.two-col{grid-template-columns:1fr}
+  .matter-grid{grid-template-columns:1fr 1fr}
+  .sim-grid,.calc{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow-step{border-radius:0!important}
+  .flow-step:first-child{border-radius:16px 16px 0 0!important}
+  .flow-step:last-child{border-radius:0 0 16px 16px!important}
+  .flow-step+.flow-step{border-left:1px solid var(--line);border-top:0}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .matter-grid{grid-template-columns:1fr}
+  .date-row{grid-template-columns:repeat(4,1fr)}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .booking-body{padding:20px}
+  .calc{padding:24px 20px}
+  section{padding-top:42px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="wordmark">THE KASEN LAW FIRM
+      <small>Text-wordmark placeholder — not the firm's logo</small>
+    </div>
+    <div class="top-actions">
+      <span class="pill pill-concept">Concept preview</span>
+      <a class="pill pill-phone" href="tel:+17183378012">Call 718-337-8012</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="columns" width="420" height="360" viewBox="0 0 420 360" aria-hidden="true" fill="#ffffff">
+    <rect x="10" y="0" width="400" height="18"/><rect x="30" y="30" width="34" height="300"/>
+    <rect x="110" y="30" width="34" height="300"/><rect x="190" y="30" width="34" height="300"/>
+    <rect x="270" y="30" width="34" height="300"/><rect x="350" y="30" width="34" height="300"/>
+    <rect x="10" y="338" width="400" height="18"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>Book a consultation in Flushing — <em>without waiting on hold.</em></h1>
+      <p class="lede">The Kasen Law Firm already earns the trust: 4.6 stars across 1,427 Google reviews. What it doesn't have is a way to book online. This preview shows consultation booking, missed-call text-back, and follow-up connected to the firm's real schedule.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#book">Try the booking flow</a>
+        <a class="btn btn-ghost" href="#textback">See missed-call text-back</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Firm details">
+      <h3>The firm today</h3>
+      <div class="stat-row"><span>Google rating</span><b><span class="stars">★★★★★</span> 4.6 · 1,427 reviews</b></div>
+      <div class="stat-row"><span>Office hours</span><b>Mon–Sun · 9 AM–6 PM</b></div>
+      <div class="stat-row"><span>Emergency bailout</span><b>24/7</b></div>
+      <div class="stat-row"><span>Location</span><b>136-20 38th Ave #3C, Flushing</b></div>
+      <div class="stat-row"><span>Online booking</span><b>Not offered yet</b></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section aria-labelledby="gap-h">
+    <div class="section-head">
+      <div class="eyebrow">The gap this fixes</div>
+      <h2 id="gap-h">People find the firm. Then they have to call — and hope someone picks up.</h2>
+      <p>With 1,427 reviews, discovery isn't the problem. The leak is between "this firm looks right" and a booked consultation.</p>
+    </div>
+    <div class="gap-grid">
+      <article class="gap-card">
+        <span class="tag">Gap</span>
+        <h3>No booking link on Google</h3>
+        <p>Someone searching at 8 PM after an arrest, an accident, or a court notice finds no way to reserve a time. They either wait until morning — or call the next firm on the list.</p>
+      </article>
+      <article class="gap-card">
+        <span class="tag">Gap</span>
+        <h3>Missed calls go silent</h3>
+        <p>Attorneys are in court and staff are with clients. A call that hits voicemail during a busy afternoon has no automatic text-back to keep that person engaged.</p>
+      </article>
+      <article class="gap-card">
+        <span class="tag ok">Strength to build on</span>
+        <h3>Reviews nobody answers</h3>
+        <p>None of the first five Google reviews has an owner reply. A drafted-reply workflow turns that 4.6-star reputation into visible responsiveness — with approval before anything posts.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="section-head">
+      <div class="eyebrow">Live preview · try it</div>
+      <h2 id="book-h">Consultation booking, connected to the schedule</h2>
+      <p>Pick a matter, a day, and a time inside the firm's Mon–Sun, 9 AM–6 PM hours. In the live version this holds the slot on the firm's calendar and texts a confirmation. Here, nothing is booked or sent.</p>
+    </div>
+
+    <div class="booking">
+      <div class="booking-head">
+        <div>
+          <h3>Request a consultation</h3>
+          <p>136-20 38th Ave #3C, Flushing, NY 11354 · No consultation price is shown — the firm doesn't publish one.</p>
+        </div>
+        <div class="steps" aria-hidden="true">
+          <span class="step-dot active" data-step-dot="1"><span class="n">1</span>Matter</span>
+          <span class="step-dot" data-step-dot="2"><span class="n">2</span>Day &amp; time</span>
+          <span class="step-dot" data-step-dot="3"><span class="n">3</span>Details</span>
+        </div>
+      </div>
+
+      <div class="booking-body" id="step1">
+        <h4>What do you need help with?</h4>
+        <div class="matter-grid" id="matterGrid"></div>
+      </div>
+
+      <div class="booking-body" id="step2" hidden>
+        <h4>Choose a day</h4>
+        <div class="date-row" id="dateRow"></div>
+        <h4>Choose a time <span style="color:var(--muted);font-weight:500">(struck-through times are already held)</span></h4>
+        <div class="time-grid" id="timeGrid"></div>
+      </div>
+
+      <div class="booking-body" id="step3" hidden>
+        <h4>Your details</h4>
+        <form id="detailsForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input id="fName" autocomplete="name" placeholder="e.g. Jordan Lee">
+            </div>
+            <div class="field">
+              <label for="fPhone">Mobile number</label>
+              <input id="fPhone" type="tel" autocomplete="tel" placeholder="(718) 555-0100">
+              <div class="hint">Confirmation and reminders would go here by text.</div>
+            </div>
+            <div class="field">
+              <label for="fContact">Preferred contact</label>
+              <select id="fContact">
+                <option>Text message</option><option>Phone call</option><option>Email</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fFormat">Consultation format</label>
+              <select id="fFormat">
+                <option>In person — Flushing office</option><option>Phone call</option><option>Video call</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fNotes">Briefly, what happened? <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+              <textarea id="fNotes" placeholder="A sentence or two helps the attorney prepare. Please don't include anything you consider highly sensitive in a first message."></textarea>
+            </div>
+          </div>
+          <p id="formError" role="alert" style="color:#c0392b;font-weight:700;margin:14px 0 0" hidden></p>
+        </form>
+      </div>
+
+      <div class="booking-body" id="stepDone" hidden>
+        <div class="summary">
+          <h4>✓ Consultation request ready</h4>
+          <dl id="summaryList"></dl>
+          <p style="margin:0;font-size:.94rem">In the live system, this would hold the calendar slot, text the client a confirmation, and send the intake summary to the firm — before anyone picks up the phone.</p>
+        </div>
+        <div class="demo-note"><b>Demo only:</b> nothing was booked, saved, or sent. This preview runs entirely in your browser.</div>
+      </div>
+
+      <div class="booking-foot">
+        <button class="btn btn-ghost" id="backBtn" style="color:var(--ink);border-color:var(--line)" hidden>← Back</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-navy" id="nextBtn" disabled>Continue</button>
+        <button class="btn btn-navy" id="againBtn" hidden>Book another (demo)</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="textback" aria-labelledby="tb-h">
+    <div class="sim-grid">
+      <div class="sim-copy">
+        <div class="eyebrow">After hours &amp; busy afternoons</div>
+        <h2 id="tb-h" style="font-size:clamp(1.55rem,3vw,2.15rem);margin-bottom:14px">A missed call becomes a conversation, not a voicemail.</h2>
+        <p>The office closes at 6 PM, but arrests, accidents, and court notices don't. When a call to 718-337-8012 goes unanswered, an automatic text goes out within a minute — and the reply lands in one inbox for staff to pick up.</p>
+        <ul>
+          <li><b>Instant text-back</b> so the caller doesn't dial the next firm.</li>
+          <li><b>Emergency bailout path</b> flagged immediately, matching the firm's 24/7 bailout service.</li>
+          <li><b>Booking link inside the text</b> for everything that can wait until morning.</li>
+          <li><b>Human handoff</b> — staff see the full thread and take over anytime.</li>
+        </ul>
+        <div class="sim-controls" style="text-align:left">
+          <button class="btn btn-gold" id="simulateBtn">Simulate a missed call · 7:42 PM</button>
+        </div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Missed-call text-back simulation">
+          <div class="phone-screen">
+            <div class="phone-head"><b>The Kasen Law Firm</b><span>718-337-8012 · Text message</span></div>
+            <div class="chat" id="chat">
+              <div class="chat-empty" id="chatEmpty">Tap “Simulate a missed call” to watch the text-back thread play out.</div>
+            </div>
+            <div class="chat-actions" id="chatActions" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="flow-h">
+    <div class="section-head">
+      <div class="eyebrow">One connected system</div>
+      <h2 id="flow-h">From first tap to review request — nothing falls through</h2>
+      <p>Each step triggers the next automatically. Staff only step in where judgment matters.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="num">1</div><h3>Book or text</h3><p>Client books online or replies to a missed-call text — day or night.</p></div>
+      <div class="flow-step"><div class="num">2</div><h3>Slot held + intake sent</h3><p>Calendar hold placed; matter type and notes sent to the firm instantly.</p></div>
+      <div class="flow-step"><div class="num">3</div><h3>Reminder</h3><p>Text reminder the day before, with one-tap reschedule to cut no-shows.</p></div>
+      <div class="flow-step"><div class="num">4</div><h3>Follow-up</h3><p>No-show or unanswered inquiry? A polite follow-up goes out on its own.</p></div>
+      <div class="flow-step"><div class="num">5</div><h3>Review ask</h3><p>After the consultation, a review request — and drafted replies for approval.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <div class="calc">
+      <div>
+        <span class="est-tag">Estimate</span>
+        <h2 id="calc-h" style="font-size:clamp(1.5rem,3vw,2rem);margin:12px 0 8px">What could recovered calls be worth?</h2>
+        <p class="sub">Move the sliders to your own assumptions. Every figure here is an <b>ESTIMATE</b> — the firm publishes no prices, so case value is yours to set.</p>
+
+        <div class="slider-row">
+          <label for="sMissed">Missed / after-hours calls per week <output id="oMissed"></output></label>
+          <input type="range" id="sMissed" min="2" max="40" step="1" value="8">
+        </div>
+        <div class="slider-row">
+          <label for="sBook">Share who book a consultation <output id="oBook"></output></label>
+          <input type="range" id="sBook" min="5" max="60" step="5" value="25">
+        </div>
+        <div class="slider-row">
+          <label for="sRetain">Share of consults who retain the firm <output id="oRetain"></output></label>
+          <input type="range" id="sRetain" min="5" max="60" step="5" value="20">
+        </div>
+        <div class="slider-row">
+          <label for="sValue">Average value per retained matter <output id="oValue"></output></label>
+          <input type="range" id="sValue" min="500" max="15000" step="250" value="3000">
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="est-tag">Estimate · per year</span>
+        <div class="big" id="calcBig">$0</div>
+        <div class="big-label">ESTIMATE of recovered matter value per year</div>
+        <div class="calc-lines">
+          <div><span>Missed calls / year (ESTIMATE)</span><b id="calcMissed"></b></div>
+          <div><span>Consultations booked (ESTIMATE)</span><b id="calcConsults"></b></div>
+          <div><span>New retained matters (ESTIMATE)</span><b id="calcMatters"></b></div>
+        </div>
+        <p class="assumptions" id="assumptions"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-h">
+    <div class="section-head">
+      <div class="eyebrow">Also included</div>
+      <h2 id="more-h">The reputation engine, and what gets connected</h2>
+    </div>
+    <div class="two-col">
+      <article class="panel">
+        <h3>Review replies, drafted for approval</h3>
+        <p>1,427 reviews at 4.6 stars is a real asset — but unanswered reviews read as unresponsive. New reviews get a drafted reply in the firm's voice; nothing posts until someone approves it.</p>
+        <div class="reply-box">
+          <div class="who">SAMPLE DRAFT — for illustration, not a real review</div>
+          “Thank you for trusting us with your case. We're glad we could help, and we're here if you or your family need anything further. — The Kasen Law Firm”
+        </div>
+        <div class="reply-box">
+          <div class="who">AFTER EACH CONSULTATION</div>
+          A short text asks how the consultation went and links to Google — timed while the experience is fresh.
+        </div>
+      </article>
+      <article class="panel">
+        <h3>What gets connected</h3>
+        <ul class="check-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#177245"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>Google profile booking link</b><br><span>So the 1,427-review listing can actually take appointments.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#177245"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>Firm calendar</b><br><span>Real availability inside Mon–Sun, 9 AM–6 PM; bailout flagged 24/7.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#177245"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>Phone line 718-337-8012</b><br><span>Missed-call text-back on the number clients already dial.</span></div></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#177245"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><div><b>One staff inbox</b><br><span>Texts, bookings, and review drafts in a single place.</span></div></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>The Kasen Law Firm — concept preview</b>
+      <p>Prepared by Fihma Advisory as a personalized demo. The wordmark above is a text placeholder, not the firm's logo. This page is not the firm's website and is not affiliated with or endorsed by the firm.</p>
+      <p>Nothing on this page books, saves, or sends anything. Firm details shown (address, phone, hours, rating, practice areas) are from public listings; no prices are shown because the firm publishes none. All revenue and matter figures are labeled ESTIMATE with assumptions stated.</p>
+    </div>
+    <div>
+      <b>Want this live?</b>
+      <p>Booking link on Google, text-back on the existing phone line, and follow-up running on its own — set up around the firm's current schedule.</p>
+      <p><a href="https://fihmaadvisory.com" target="_blank" rel="noopener">fihmaadvisory.com</a> · <a href="mailto:max@fihmaadvisory.com">max@fihmaadvisory.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var MATTERS=[
+    {name:"Criminal Defense",desc:"Charges, arrests, court dates"},
+    {name:"Immigration",desc:"Visas, status, removal defense"},
+    {name:"Personal Injury",desc:"Accidents and injury claims"},
+    {name:"Workers' Compensation",desc:"Injured at work"},
+    {name:"Commercial & Civil Litigation",desc:"Business and civil disputes"},
+    {name:"Trust & Estate",desc:"Wills, trusts, probate"},
+    {name:"Emergency Bailout",desc:"24/7 — someone is in custody now",urgent:true}
+  ];
+  var state={step:1,matter:null,date:null,time:null};
+  var $=function(id){return document.getElementById(id)};
+  var matterGrid=$("matterGrid"),dateRow=$("dateRow"),timeGrid=$("timeGrid");
+  var nextBtn=$("nextBtn"),backBtn=$("backBtn"),againBtn=$("againBtn");
+
+  MATTERS.forEach(function(m){
+    var b=document.createElement("button");b.type="button";
+    b.className="matter"+(m.urgent?" urgent":"");
+    b.innerHTML="<b></b><span></span>";
+    b.querySelector("b").textContent=m.name;
+    b.querySelector("span").textContent=m.desc;
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){
+      state.matter=m.name;
+      matterGrid.querySelectorAll(".matter").forEach(function(x){x.classList.remove("selected");x.setAttribute("aria-pressed","false")});
+      b.classList.add("selected");b.setAttribute("aria-pressed","true");
+      syncNav();
+    });
+    matterGrid.appendChild(b);
+  });
+
+  var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var dates=[];
+  for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()+i);dates.push(d);}
+  dates.forEach(function(d,idx){
+    var b=document.createElement("button");b.type="button";b.className="date-btn";
+    var label=idx===0?"Today":idx===1?"Tmrw":DAYS[d.getDay()];
+    b.innerHTML="<small>"+label+"</small><b>"+d.getDate()+"</b><span>"+MON[d.getMonth()]+"</span>";
+    b.addEventListener("click",function(){
+      state.date=d;state.time=null;
+      dateRow.querySelectorAll(".date-btn").forEach(function(x){x.classList.remove("selected")});
+      b.classList.add("selected");renderTimes();syncNav();
+    });
+    dateRow.appendChild(b);
+  });
+
+  var TIMES=["9:00 AM","9:45 AM","10:30 AM","11:15 AM","12:00 PM","12:45 PM","1:30 PM","2:15 PM","3:00 PM","3:45 PM","4:30 PM","5:15 PM"];
+  function renderTimes(){
+    timeGrid.innerHTML="";
+    var seed=state.date?state.date.getDate()*7+state.date.getMonth():0;
+    TIMES.forEach(function(t,idx){
+      var b=document.createElement("button");b.type="button";b.className="time-btn";b.textContent=t;
+      var held=((seed+idx*3)%5===0);
+      if(held){b.disabled=true;b.title="Already held";}
+      b.addEventListener("click",function(){
+        state.time=t;
+        timeGrid.querySelectorAll(".time-btn").forEach(function(x){x.classList.remove("selected")});
+        b.classList.add("selected");syncNav();
+      });
+      timeGrid.appendChild(b);
+    });
+  }
+  renderTimes();
+
+  function showStep(n){
+    state.step=n;
+    [1,2,3].forEach(function(i){$("step"+i).hidden=i!==n;});
+    $("stepDone").hidden=n!==4;
+    document.querySelectorAll("[data-step-dot]").forEach(function(dot){
+      var i=+dot.getAttribute("data-step-dot");
+      dot.classList.toggle("active",i===n);
+      dot.classList.toggle("done",i<n);
+    });
+    backBtn.hidden=n===1||n===4;
+    nextBtn.hidden=n===4;
+    againBtn.hidden=n!==4;
+    nextBtn.textContent=n===3?"Request consultation (demo)":"Continue";
+    syncNav();
+  }
+  function syncNav(){
+    if(state.step===1)nextBtn.disabled=!state.matter;
+    else if(state.step===2)nextBtn.disabled=!(state.date&&state.time);
+    else nextBtn.disabled=false;
+  }
+  nextBtn.addEventListener("click",function(){
+    if(state.step<3){showStep(state.step+1);return;}
+    var name=$("fName").value.trim(),phone=$("fPhone").value.trim(),err=$("formError");
+    if(!name||phone.replace(/\D/g,"").length<7){
+      err.textContent="Please add your name and a valid mobile number so the firm can confirm.";
+      err.hidden=false;return;
+    }
+    err.hidden=true;
+    var dateStr=DAYS[state.date.getDay()]+", "+MON[state.date.getMonth()]+" "+state.date.getDate();
+    var rows=[
+      ["Matter",state.matter],
+      ["When",dateStr+" at "+state.time],
+      ["Format",$("fFormat").value],
+      ["Name",name],
+      ["Confirmation to",phone+" ("+$("fContact").value.toLowerCase()+")"],
+      ["Demo reference","KASEN-DEMO-"+Math.floor(1000+Math.random()*9000)]
+    ];
+    var dl=$("summaryList");dl.innerHTML="";
+    rows.forEach(function(r){
+      var dt=document.createElement("dt");dt.textContent=r[0];
+      var dd=document.createElement("dd");dd.textContent=r[1];
+      dl.appendChild(dt);dl.appendChild(dd);
+    });
+    showStep(4);
+    $("stepDone").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  backBtn.addEventListener("click",function(){if(state.step>1)showStep(state.step-1);});
+  againBtn.addEventListener("click",function(){
+    state.matter=null;state.date=null;state.time=null;
+    document.querySelectorAll(".selected").forEach(function(x){x.classList.remove("selected")});
+    renderTimes();showStep(1);
+    $("book").scrollIntoView({behavior:"smooth"});
+  });
+  showStep(1);
+
+  /* missed-call simulation */
+  var chat=$("chat"),chatActions=$("chatActions"),simBtn=$("simulateBtn"),simRunning=false;
+  function bubble(who,text,when){
+    var empty=$("chatEmpty");if(empty)empty.remove();
+    var div=document.createElement("div");div.className="bubble "+who;
+    div.textContent=text;
+    if(when){var s=document.createElement("span");s.className="when";s.textContent=when;div.appendChild(s);}
+    chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+  }
+  function setActions(actions){
+    chatActions.innerHTML="";
+    chatActions.hidden=!actions.length;
+    actions.forEach(function(a){
+      var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=a.label;
+      b.addEventListener("click",function(){setActions([]);a.run();});
+      chatActions.appendChild(b);
+    });
+  }
+  simBtn.addEventListener("click",function(){
+    if(simRunning)return;simRunning=true;
+    chat.innerHTML="";setActions([]);
+    simBtn.textContent="Simulation running…";simBtn.disabled=true;
+    setTimeout(function(){
+      bubble("firm","Sorry we missed your call — this is The Kasen Law Firm in Flushing. Our office hours are 9 AM–6 PM, seven days a week.","7:43 PM · automatic text-back");
+    },600);
+    setTimeout(function(){
+      bubble("firm","If this is an emergency bailout, reply BAIL and we'll alert the on-call attorney right away. Otherwise, reply BOOK to pick a consultation time, or tell us briefly what you need.","7:43 PM");
+      setActions([
+        {label:"Reply: BOOK",run:function(){
+          bubble("client","BOOK","7:45 PM");
+          setTimeout(function(){
+            bubble("firm","Great — here are the next openings: tomorrow 9:45 AM, 11:15 AM, or 2:15 PM. Tap one and we'll hold it and send a confirmation.","7:45 PM");
+            setActions(["Tomorrow 9:45 AM","Tomorrow 11:15 AM","Tomorrow 2:15 PM"].map(function(t){
+              return {label:t,run:function(){
+                bubble("client",t,"7:46 PM");
+                setTimeout(function(){
+                  bubble("firm","You're booked for "+t.replace("Tomorrow","tomorrow")+" at 136-20 38th Ave #3C, Flushing. We'll text a reminder the day before. Reply here anytime to reschedule.","7:46 PM");
+                  finishSim();
+                },700);
+              }};
+            }));
+          },700);
+        }},
+        {label:"Reply: BAIL",run:function(){
+          bubble("client","BAIL","7:44 PM");
+          setTimeout(function(){
+            bubble("firm","Understood — this is flagged urgent. The on-call attorney has been alerted and will call this number back shortly. If you can, reply with the person's full name and where they're being held.","7:44 PM");
+            finishSim();
+          },700);
+        }}
+      ]);
+    },1500);
+  });
+  function finishSim(){
+    simRunning=false;simBtn.disabled=false;simBtn.textContent="Run the simulation again";
+  }
+
+  /* estimate calculator */
+  var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+  function calc(){
+    var missed=+$("sMissed").value,book=+$("sBook").value,retain=+$("sRetain").value,value=+$("sValue").value;
+    $("oMissed").textContent=missed+" / week";
+    $("oBook").textContent=book+"%";
+    $("oRetain").textContent=retain+"%";
+    $("oValue").textContent=fmt(value);
+    var missedYr=missed*52,consults=missedYr*book/100,matters=consults*retain/100,total=matters*value;
+    $("calcBig").textContent=fmt(total);
+    $("calcMissed").textContent=Math.round(missedYr).toLocaleString("en-US");
+    $("calcConsults").textContent=Math.round(consults).toLocaleString("en-US");
+    $("calcMatters").textContent=(Math.round(matters*10)/10).toLocaleString("en-US");
+    $("assumptions").textContent="ESTIMATE assumptions: "+missed+" missed or after-hours calls/week × 52 weeks; "+
+      book+"% book a consultation via text-back or online booking; "+retain+"% of consultations retain the firm; "+
+      fmt(value)+" average value per retained matter (your input — the firm publishes no prices). "+
+      "Actual results depend on call volume, matter mix, and capacity.";
+  }
+  ["sMissed","sBook","sRetain","sValue"].forEach(function(id){$(id).addEventListener("input",calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

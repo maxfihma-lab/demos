@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>All About Smiles Family Dentistry — Appointment Booking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f5; --surface:#ffffff; --surface2:#f4faf9; --ink:#12312f; --muted:#5a7370;
+  --line:#d7e8e5; --teal:#0e7c74; --teal-dark:#0a5f59; --teal-soft:#e0f2ef; --mint:#bfe8df;
+  --amber:#e9a23b; --amber-soft:#fdf3e0; --radius:20px; --shadow:0 18px 45px rgba(10,70,64,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1b1a; --surface:#122826; --surface2:#16302d; --ink:#e8f4f2; --muted:#a7c2be;
+    --line:#23423e; --teal:#2bb3a3; --teal-dark:#7fd8cc; --teal-soft:#173a36; --mint:#1d4a44;
+    --amber:#f2b95c; --amber-soft:#2e2a18; --shadow:0 18px 45px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--teal-dark)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
+
+/* Concept banner */
+.concept{background:var(--ink);color:#eaf6f4;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:.01em}
+@media (prefers-color-scheme: dark){.concept{background:#e8f4f2;color:#0b1b1a}}
+.concept span{opacity:.75;font-weight:400}
+
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px;flex-wrap:wrap}
+.wordmark{display:flex;align-items:center;gap:13px}
+.mark{width:50px;height:50px;border-radius:16px;background:var(--teal);display:grid;place-items:center;flex:none}
+.mark svg{width:30px;height:30px}
+.wordmark .name{font-family:"Lora",serif;font-size:24px;font-weight:600;line-height:1.1}
+.wordmark .sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:3px}
+.placeholder-note{font-size:11px;font-family:"Public Sans",sans-serif;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:3px 9px;margin-left:4px;vertical-align:middle;letter-spacing:0;text-transform:none;font-weight:500;white-space:nowrap}
+@media(max-width:560px){.wordmark .name{font-size:21px}.placeholder-note{font-size:10px;padding:2px 7px}}
+.header-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;
+  border:1.5px solid var(--teal);background:var(--teal);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal-dark)}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start;padding:26px 0 8px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal-dark);
+  font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px}
+h1{font-family:"Lora",serif;font-weight:600;font-size:clamp(34px,5.2vw,52px);line-height:1.12;margin:18px 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--teal)}
+.lede{font-size:17.5px;color:var(--muted);margin:0 0 22px;max-width:34em}
+.rating{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:14px 18px;max-width:440px;box-shadow:var(--shadow)}
+.rating .score{font-family:"Lora",serif;font-size:34px;font-weight:600;line-height:1}
+.stars{color:var(--amber);font-size:18px;letter-spacing:2px;line-height:1}
+.rating .meta{font-size:13.5px;color:var(--muted)}
+.rating .meta strong{color:var(--ink)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;max-width:560px}
+@media(max-width:520px){.info-grid{grid-template-columns:1fr}}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.info .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:5px}
+.info .v{font-weight:600;font-size:15px}
+.info .v small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
+.hours-mini{margin:0;padding:0;list-style:none;font-size:13.5px}
+.hours-mini li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;color:var(--muted)}
+.hours-mini li b{color:var(--ink);font-weight:600}
+.hours-mini li.closed b{color:var(--amber)}
+
+/* Booking card */
+.booking{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:26px;position:sticky;top:18px}
+@media(max-width:900px){.booking{position:static}}
+.booking h2{font-family:"Lora",serif;font-size:25px;margin:0 0 4px;font-weight:600}
+.booking .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.step{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding-top:10px;position:relative}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:99px;background:var(--line)}
+.step.on{color:var(--teal-dark)}
+.step.on::before{background:var(--teal)}
+.step.done::before{background:var(--mint)}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend{font-weight:800;font-size:14px;margin-bottom:10px;padding:0}
+legend .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;margin-right:8px;vertical-align:-5px}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:480px){.visit-grid{grid-template-columns:1fr}}
+.visit{text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;color:var(--ink);transition:border-color .15s,background .15s}
+.visit b{display:block;font-size:14.5px}
+.visit small{color:var(--muted);font-size:12.5px}
+.visit[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.day-row{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+@media(max-width:560px){.day-row{grid-template-columns:repeat(4,1fr)}}
+.day{background:var(--surface2);border:1.5px solid var(--line);border-radius:13px;padding:9px 2px;min-height:58px;text-align:center;color:var(--ink)}
+.day small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.day b{font-size:16px}
+.day[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.day[aria-pressed="true"] small{color:#cdeeea}
+.day:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.day-label{font-size:13px;color:var(--muted);margin:10px 0 0}
+.day-label strong{color:var(--ink)}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:480px){.time-grid{grid-template-columns:repeat(3,1fr)}}
+.time{background:var(--surface2);border:1.5px solid var(--line);border-radius:11px;padding:10px 2px;min-height:44px;font-weight:600;font-size:14px;color:var(--ink)}
+.time[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+.time:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.fields{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);
+  color:var(--ink);padding:12px 14px;min-height:48px;font-size:15px}
+.field textarea{min-height:64px;resize:vertical}
+.field.full{grid-column:1/-1}
+.field .err{display:none;color:#c0392b;font-size:12.5px;margin-top:5px;font-weight:600}
+@media (prefers-color-scheme: dark){.field .err{color:#ff9d8f}}
+.field.invalid input{border-color:#c0392b}
+.field.invalid .err{display:block}
+.toggle{display:flex;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.toggle button{flex:1;border:0;background:transparent;border-radius:999px;min-height:40px;font-weight:700;font-size:14px;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.summary{background:var(--amber-soft);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14px;margin-bottom:16px;display:none}
+.summary.show{display:block}
+.summary strong{color:var(--ink)}
+.confirm-btn{width:100%;font-size:16px;min-height:54px}
+.fineprint{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0}
+
+/* Confirmation */
+.confirmation{display:none;text-align:center;padding:8px 0 4px}
+.confirmation.show{display:block}
+.check{width:70px;height:70px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;margin:6px auto 16px}
+.confirmation h3{font-family:"Lora",serif;font-size:26px;margin:0 0 8px}
+.confirmation p{color:var(--muted);margin:0 auto 18px;max-width:36em;font-size:15px}
+.appt-card{text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.appt-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14.5px}
+.appt-card dt{color:var(--muted);font-weight:600}
+.appt-card dd{margin:0;font-weight:700;text-align:right}
+.confirm-actions{display:flex;gap:10px;flex-wrap:wrap}
+.confirm-actions .btn{flex:1}
+
+/* Sections */
+section.block{margin-top:56px}
+.sec-head{max-width:640px;margin-bottom:22px}
+.sec-head h2{font-family:"Lora",serif;font-size:clamp(26px,3.6vw,34px);font-weight:600;margin:0 0 8px}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+
+/* Missed call */
+.missed{display:grid;grid-template-columns:1fr 380px;gap:34px;align-items:center;background:var(--surface);
+  border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+@media(max-width:860px){.missed{grid-template-columns:1fr;padding:24px}}
+.missed h2{font-family:"Lora",serif;font-size:clamp(26px,3.4vw,33px);font-weight:600;margin:0 0 10px}
+.missed .intro{color:var(--muted);margin:0 0 20px;font-size:16px}
+.how{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
+.how li{display:flex;gap:13px;align-items:flex-start}
+.how .ic{width:38px;height:38px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;flex:none}
+.how b{display:block;font-size:15px}
+.how span{color:var(--muted);font-size:14px}
+.phone{background:var(--surface2);border:1.5px solid var(--line);border-radius:34px;padding:18px 16px 20px;max-width:380px;width:100%;margin:0 auto}
+.phone .notch{width:110px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 16px}
+.phone .who{text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.phone .who b{display:block;font-size:15px}
+.phone .who small{color:var(--muted);font-size:12px}
+.thread{display:grid;gap:10px;min-height:250px;align-content:start}
+.sys{text-align:center;font-size:12px;color:var(--muted)}
+.bubble{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.bubble.in{opacity:1;transform:none}
+.bubble.them{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px;justify-self:start}
+.bubble.me{background:var(--teal);color:#fff;border-bottom-right-radius:5px;justify-self:end}
+.bubble a{color:inherit;font-weight:700}
+.typing{justify-self:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:5px;padding:12px 16px;display:none;gap:5px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.bubble{transition:none}.typing i{animation:none}html{scroll-behavior:auto}}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;color:var(--ink);width:100%;transition:border-color .15s}
+.svc:hover{border-color:var(--teal)}
+.svc .ic{width:42px;height:42px;border-radius:13px;background:var(--teal-soft);display:grid;place-items:center;margin-bottom:12px}
+.svc h3{margin:0 0 6px;font-size:16.5px}
+.svc p{margin:0;color:var(--muted);font-size:14px}
+.svc .book-link{display:inline-block;margin-top:12px;font-weight:700;font-size:13.5px;color:var(--teal-dark)}
+
+/* Hours + visit */
+.visit-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.visit-grid2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel h3{font-family:"Lora",serif;font-size:21px;margin:0 0 14px;font-weight:600}
+.hours-table{width:100%;border-collapse:collapse;font-size:15px}
+.hours-table td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours-table tr:last-child td{border-bottom:0}
+.hours-table td:last-child{text-align:right;font-weight:600}
+.hours-table tr.today td{color:var(--teal-dark);font-weight:700}
+.hours-table .today-tag{background:var(--teal-soft);border-radius:999px;font-size:11px;padding:2px 8px;margin-left:8px;font-weight:800}
+.panel p{color:var(--muted);margin:0 0 12px;font-size:15px}
+.panel p strong{color:var(--ink)}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+footer .fw{font-family:"Lora",serif;font-size:17px;color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="concept">Concept preview — demo only. <span>Nothing you enter here is booked, sent, or saved.</span></div>
+
+<div class="wrap">
+  <header>
+    <div class="wordmark">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 9c2.5 4.5 5.2 6.5 8 6.5S17.5 13.5 20 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="6" r="1.6" fill="#fff"/><circle cx="17" cy="6" r="1.6" fill="#fff"/></svg>
+      </div>
+      <div>
+        <div class="name">All About Smiles <span class="placeholder-note">placeholder wordmark</span></div>
+        <div class="sub">Family Dentistry · Nutley, NJ</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn ghost" href="tel:+19736673456">Call (973) 667-3456</a>
+      <a class="btn" href="#book">Book a visit</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Now welcoming new patients in Nutley</span>
+      <h1>Book your next visit in <em>under a minute</em> — no phone tag.</h1>
+      <p class="lede">Pick a visit type, choose a day and time that fits your schedule, and get an instant confirmation. If we miss your call, we text you right back with a link to book.</p>
+
+      <div class="rating">
+        <div class="score">4.9</div>
+        <div>
+          <div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div>
+          <div class="meta"><strong>169 Google reviews</strong> from patients across Nutley and Essex County</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info">
+          <div class="k">Visit us</div>
+          <div class="v">175 Franklin Ave, Ste 203<small>Nutley, NJ 07110</small></div>
+        </div>
+        <div class="info">
+          <div class="k">Call or text</div>
+          <div class="v"><a href="tel:+19736673456" style="text-decoration:none">(973) 667-3456</a><small>Missed us? We'll text you back.</small></div>
+        </div>
+        <div class="info" style="grid-column:1/-1">
+          <div class="k">Office hours</div>
+          <ul class="hours-mini">
+            <li><span>Mon – Wed</span><b>9:00 AM – 6:00 PM</b></li>
+            <li><span>Thursday</span><b>9:00 AM – 5:00 PM</b></li>
+            <li><span>Friday</span><b>9:00 AM – 3:00 PM</b></li>
+            <li><span>Saturday</span><b>8:00 AM – 1:00 PM</b></li>
+            <li class="closed"><span>Sunday</span><b>Closed</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking -->
+    <div class="booking" id="book">
+      <div id="bookingForm">
+        <h2>Request an appointment</h2>
+        <p class="sub">Three quick steps. This demo shows exactly what a patient would see.</p>
+        <div class="steps" aria-hidden="true">
+          <div class="step on" id="step1">1 · Visit</div>
+          <div class="step" id="step2">2 · Day &amp; time</div>
+          <div class="step" id="step3">3 · Your details</div>
+        </div>
+
+        <fieldset>
+          <legend><span class="n">1</span>What brings you in?</legend>
+          <div class="visit-grid" id="visitGrid"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">2</span>Pick a day &amp; time</legend>
+          <div class="day-row" id="dayRow"></div>
+          <p class="day-label" id="dayLabel"></p>
+          <div class="time-grid" id="timeGrid"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">3</span>Your details</legend>
+          <div class="fields">
+            <div class="field full">
+              <label id="patientTypeLabel">Are you a new patient?</label>
+              <div class="toggle" role="group" aria-labelledby="patientTypeLabel">
+                <button type="button" id="ptNew" aria-pressed="true">New patient</button>
+                <button type="button" id="ptExisting" aria-pressed="false">Existing patient</button>
+              </div>
+            </div>
+            <div class="field" id="fName">
+              <label for="inName">Full name</label>
+              <input id="inName" type="text" autocomplete="name" placeholder="Jordan Smith">
+              <div class="err">Please enter your name.</div>
+            </div>
+            <div class="field" id="fPhone">
+              <label for="inPhone">Mobile phone</label>
+              <input id="inPhone" type="tel" autocomplete="tel" placeholder="(973) 555-0100">
+              <div class="err">Please enter a valid phone number.</div>
+            </div>
+            <div class="field full">
+              <label for="inNotes">Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+              <textarea id="inNotes" placeholder="Tooth sensitivity, insurance questions, preferred hygienist…"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="summary" id="summary" aria-live="polite"></div>
+        <button class="btn confirm-btn" id="confirmBtn" type="button">Confirm appointment</button>
+        <p class="fineprint">Demo only — confirming here does not book, send, or save anything.</p>
+      </div>
+
+      <div class="confirmation" id="confirmation" aria-live="polite">
+        <div class="check" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 id="confTitle">You're booked!</h3>
+        <p id="confText"></p>
+        <div class="appt-card"><dl id="confDetails"></dl></div>
+        <div class="confirm-actions">
+          <button class="btn ghost" type="button" id="editBtn">Change details</button>
+          <button class="btn" type="button" id="againBtn">Book another visit</button>
+        </div>
+        <p class="fineprint">Concept preview — no appointment was actually made and no text was sent.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Missed-call text-back -->
+  <section class="block" aria-labelledby="missedH">
+    <div class="missed">
+      <div>
+        <span class="eyebrow">Missed-call text-back</span>
+        <h2 id="missedH" style="margin-top:14px">Can't get through? We text you back automatically.</h2>
+        <p class="intro">When the front desk is with a patient — or it's after hours — a missed call no longer means a lost patient. An instant text keeps the conversation going.</p>
+        <ul class="how">
+          <li>
+            <div class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="var(--teal)" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div><b>A call goes unanswered</b><span>Lunch rush, a busy hygiene schedule, or Sunday when we're closed.</span></div>
+          </li>
+          <li>
+            <div class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-8 8H4l2.3-2.9A8 8 0 1121 12z" stroke="var(--teal)" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div><b>An instant text goes out</b><span>Within seconds, from the practice's own number — no app to download.</span></div>
+          </li>
+          <li>
+            <div class="ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="var(--teal)" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div><b>The patient books from the text</b><span>One tap opens this booking page; the visit lands on the schedule with a confirmation text.</span></div>
+          </li>
+        </ul>
+        <button class="btn" type="button" id="simulateBtn">▶&nbsp; Simulate a missed call</button>
+        <p class="fineprint" style="text-align:left;margin-top:10px">Simulation only — no call or text is actually placed.</p>
+      </div>
+
+      <div class="phone" aria-label="Example text conversation">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="who"><b>All About Smiles Family Dentistry</b><small>(973) 667-3456 · Text message</small></div>
+        <div class="thread" id="thread">
+          <div class="sys" id="threadSys">Tap “Simulate a missed call” to see the text-back in action.</div>
+          <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="block" aria-labelledby="svcH">
+    <div class="sec-head">
+      <h2 id="svcH">Care for the whole family</h2>
+      <p>From routine cleanings to implants and Invisalign — tap any service to start booking that visit.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </section>
+
+  <!-- Hours & visit -->
+  <section class="block" aria-labelledby="visitH">
+    <div class="sec-head">
+      <h2 id="visitH">Hours &amp; getting here</h2>
+    </div>
+    <div class="visit-grid2">
+      <div class="panel">
+        <h3>Office hours</h3>
+        <table class="hours-table" id="hoursTable"></table>
+      </div>
+      <div class="panel">
+        <h3>Find us in Nutley</h3>
+        <p><strong>All About Smiles Family Dentistry</strong><br>175 Franklin Ave, Suite 203<br>Nutley, NJ 07110</p>
+        <p>Questions before you book? Call us at <a href="tel:+19736673456"><strong>(973) 667-3456</strong></a> during office hours — and if we can't pick up, watch for our text back.</p>
+        <p>Rated <strong>4.9 stars across 169 Google reviews</strong> by your neighbors in Nutley, Belleville, Bloomfield, and Clifton.</p>
+        <a class="btn" href="#book" style="margin-top:6px">Book a visit</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="fw">All About Smiles Family Dentistry</div>
+      <div>175 Franklin Ave, Ste 203, Nutley, NJ 07110 · (973) 667-3456</div>
+    </div>
+    <div>Concept preview prepared for demonstration.<br>Nothing on this page books, sends, or saves information.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var VISITS = [
+    {id:"cleaning", name:"Cleaning & Exam", desc:"Routine checkup and cleaning", svc:"Preventive care that keeps small issues small — exams, cleanings, and a plan for your smile."},
+    {id:"cosmetic", name:"Cosmetic Dentistry", desc:"Whitening, veneers & bonding", svc:"Whitening, veneers, and bonding to brighten and reshape your smile."},
+    {id:"implants", name:"Dental Implants", desc:"Permanent tooth replacement", svc:"A natural-looking, long-lasting replacement for missing teeth."},
+    {id:"rootcanal", name:"Root Canal", desc:"Relieve pain, save the tooth", svc:"Gentle endodontic care to relieve pain and save your natural tooth."},
+    {id:"ortho", name:"Orthodontics / Invisalign", desc:"Straighten discreetly", svc:"Invisalign clear aligners and orthodontic options for teens and adults."},
+    {id:"dentures", name:"Dentures", desc:"Full & partial dentures", svc:"Comfortable full and partial dentures fitted to you."},
+    {id:"extraction", name:"Tooth Extraction", desc:"Including wisdom teeth", svc:"Safe, comfortable extractions when a tooth can't be saved."}
+  ];
+  // Hours by JS weekday (0=Sun): [openHour, closeHour] or null
+  var HOURS = {0:null, 1:[9,18], 2:[9,18], 3:[9,18], 4:[9,17], 5:[9,15], 6:[8,13]};
+  var DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  var state = {visit:null, date:null, time:null, patientType:"New patient"};
+
+  function fmtHour(h){
+    var suffix = h >= 12 ? "PM" : "AM";
+    var hr = h % 12; if(hr === 0) hr = 12;
+    return hr + ":00 " + suffix;
+  }
+  function fmtSlot(h, m){
+    var suffix = h >= 12 ? "PM" : "AM";
+    var hr = h % 12; if(hr === 0) hr = 12;
+    return hr + ":" + (m === 0 ? "00" : "30") + " " + suffix;
+  }
+  function fmtDate(d){
+    return DAY_NAMES[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate();
+  }
+
+  /* Visit types */
+  var visitGrid = document.getElementById("visitGrid");
+  VISITS.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "visit"; b.dataset.id = v.id;
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = "<b></b><small></small>";
+    b.querySelector("b").textContent = v.name;
+    b.querySelector("small").textContent = v.desc;
+    b.addEventListener("click", function(){ selectVisit(v.id); });
+    visitGrid.appendChild(b);
+  });
+  function selectVisit(id){
+    state.visit = VISITS.filter(function(v){return v.id===id;})[0];
+    Array.prototype.forEach.call(visitGrid.children, function(el){
+      el.setAttribute("aria-pressed", el.dataset.id===id ? "true" : "false");
+    });
+    updateProgress(); updateSummary();
+  }
+
+  /* Days: next 14 days, Sundays disabled */
+  var dayRow = document.getElementById("dayRow");
+  var days = [];
+  var today = new Date(); today.setHours(0,0,0,0);
+  for(var i=0;i<14;i++){
+    var d = new Date(today); d.setDate(today.getDate()+i);
+    days.push(d);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "day"; b.dataset.idx = i;
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = "<small></small><b></b>";
+    b.querySelector("small").textContent = DAY_NAMES[d.getDay()].slice(0,3);
+    b.querySelector("b").textContent = d.getDate();
+    if(!HOURS[d.getDay()]){
+      b.disabled = true;
+      b.title = "Closed Sundays";
+      b.setAttribute("aria-label", fmtDate(d) + " — closed");
+    } else {
+      b.setAttribute("aria-label", fmtDate(d));
+      (function(idx){ b.addEventListener("click", function(){ selectDay(idx); }); })(i);
+    }
+    dayRow.appendChild(b);
+  }
+
+  function slotsFor(date){
+    var h = HOURS[date.getDay()];
+    if(!h) return [];
+    var slots = [];
+    var now = new Date();
+    for(var hour=h[0]; hour<h[1]; hour++){
+      [0,30].forEach(function(m){
+        // Last slot starts 30 min before close
+        if(hour === h[1]-1 && m === 30) return;
+        var slotTime = new Date(date); slotTime.setHours(hour, m, 0, 0);
+        if(slotTime <= now) return; // hide past times today
+        // Deterministic "already taken" pattern for the demo
+        var seed = (date.getDate()*7 + hour*3 + (m?1:0)) % 5;
+        slots.push({label: fmtSlot(hour,m), taken: seed === 0});
+      });
+    }
+    return slots;
+  }
+
+  function selectDay(idx){
+    state.date = days[idx]; state.time = null;
+    Array.prototype.forEach.call(dayRow.children, function(el){
+      el.setAttribute("aria-pressed", +el.dataset.idx===idx ? "true" : "false");
+    });
+    var h = HOURS[state.date.getDay()];
+    document.getElementById("dayLabel").innerHTML =
+      "<strong>" + fmtDate(state.date) + "</strong> · Open " + fmtHour(h[0]) + " – " + fmtHour(h[1]) +
+      " · <span>Demo availability shown</span>";
+    var tg = document.getElementById("timeGrid");
+    tg.innerHTML = "";
+    var slots = slotsFor(state.date);
+    if(!slots.length){
+      tg.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:14px;margin:4px 0">No times left today — please pick another day.</p>';
+    }
+    slots.forEach(function(s){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "time"; b.textContent = s.label;
+      b.setAttribute("aria-pressed","false");
+      if(s.taken){ b.disabled = true; b.title = "Already booked (demo)"; }
+      b.addEventListener("click", function(){
+        state.time = s.label;
+        Array.prototype.forEach.call(tg.children, function(el){
+          if(el.classList) el.setAttribute("aria-pressed", el===b ? "true" : "false");
+        });
+        updateProgress(); updateSummary();
+      });
+      tg.appendChild(b);
+    });
+    updateProgress(); updateSummary();
+  }
+  // Preselect today if open, else next open day
+  var firstOpen = days.findIndex(function(d){ return HOURS[d.getDay()] && slotsFor(d).length; });
+  if(firstOpen >= 0) selectDay(firstOpen);
+
+  /* Patient type toggle */
+  var ptNew = document.getElementById("ptNew"), ptExisting = document.getElementById("ptExisting");
+  function setPatientType(t){
+    state.patientType = t;
+    ptNew.setAttribute("aria-pressed", t==="New patient" ? "true" : "false");
+    ptExisting.setAttribute("aria-pressed", t==="Existing patient" ? "true" : "false");
+  }
+  ptNew.addEventListener("click", function(){ setPatientType("New patient"); });
+  ptExisting.addEventListener("click", function(){ setPatientType("Existing patient"); });
+
+  /* Progress + summary */
+  function updateProgress(){
+    var s1 = document.getElementById("step1"), s2 = document.getElementById("step2"), s3 = document.getElementById("step3");
+    s1.className = "step " + (state.visit ? "done" : "on");
+    s2.className = "step " + (state.date && state.time ? "done" : (state.visit ? "on" : ""));
+    s3.className = "step " + (state.visit && state.date && state.time ? "on" : "");
+  }
+  function updateSummary(){
+    var el = document.getElementById("summary");
+    if(state.visit && state.date && state.time){
+      el.innerHTML = "You're booking a <strong></strong> on <strong></strong> at <strong></strong>.";
+      var strongs = el.querySelectorAll("strong");
+      strongs[0].textContent = state.visit.name;
+      strongs[1].textContent = fmtDate(state.date);
+      strongs[2].textContent = state.time;
+      el.classList.add("show");
+    } else {
+      el.classList.remove("show");
+    }
+  }
+
+  /* Confirm */
+  document.getElementById("confirmBtn").addEventListener("click", function(){
+    var name = document.getElementById("inName").value.trim();
+    var phone = document.getElementById("inPhone").value.trim();
+    var digits = phone.replace(/\D/g,"");
+    var ok = true;
+    document.getElementById("fName").classList.toggle("invalid", !name);
+    if(!name) ok = false;
+    var phoneOk = digits.length >= 10;
+    document.getElementById("fPhone").classList.toggle("invalid", !phoneOk);
+    if(!phoneOk) ok = false;
+    if(!state.visit){
+      visitGrid.scrollIntoView({behavior:"smooth", block:"center"});
+      visitGrid.children[0].focus();
+      return;
+    }
+    if(!state.date || !state.time){
+      document.getElementById("timeGrid").scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    if(!ok){
+      document.getElementById(!name ? "inName" : "inPhone").focus();
+      return;
+    }
+    var first = name.split(/\s+/)[0];
+    document.getElementById("confTitle").textContent = "You're booked, " + first + "!";
+    document.getElementById("confText").textContent =
+      "In the live version, a confirmation text would go to " + phone + " right away, with a reminder before your visit. " +
+      "Please arrive a few minutes early — and if you need to reschedule, just reply to the text or call (973) 667-3456.";
+    var dl = document.getElementById("confDetails");
+    dl.innerHTML = "";
+    [["Visit", state.visit.name],
+     ["When", fmtDate(state.date) + " at " + state.time],
+     ["Patient", name + " (" + state.patientType.toLowerCase() + ")"],
+     ["Where", "175 Franklin Ave, Ste 203, Nutley, NJ"],
+     ["Demo reference", "DEMO-" + Math.random().toString(36).slice(2,7).toUpperCase()]
+    ].forEach(function(row){
+      var dt = document.createElement("dt"); dt.textContent = row[0];
+      var dd = document.createElement("dd"); dd.textContent = row[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    document.getElementById("bookingForm").style.display = "none";
+    document.getElementById("confirmation").classList.add("show");
+    document.getElementById("book").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  document.getElementById("editBtn").addEventListener("click", function(){
+    document.getElementById("confirmation").classList.remove("show");
+    document.getElementById("bookingForm").style.display = "";
+  });
+  document.getElementById("againBtn").addEventListener("click", function(){
+    document.getElementById("confirmation").classList.remove("show");
+    document.getElementById("bookingForm").style.display = "";
+    state.visit = null; state.time = null;
+    Array.prototype.forEach.call(visitGrid.children, function(el){ el.setAttribute("aria-pressed","false"); });
+    Array.prototype.forEach.call(document.getElementById("timeGrid").children, function(el){
+      if(el.classList) el.setAttribute("aria-pressed","false");
+    });
+    document.getElementById("inNotes").value = "";
+    updateProgress(); updateSummary();
+  });
+
+  /* Services grid */
+  var ICON = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3c-1.8-1.2-3-1.8-4.6-1.8C4.6 1.2 3 3.2 3 5.9c0 1.7.7 3 1.2 4.7.6 2 .9 4.3 1.2 6.6.2 1.7.6 4.6 2.1 4.6 1.8 0 1.3-3.4 2.2-5.2.4-.9 1.2-1.4 2.3-1.4s1.9.5 2.3 1.4c.9 1.8.4 5.2 2.2 5.2 1.5 0 1.9-2.9 2.1-4.6.3-2.3.6-4.6 1.2-6.6.5-1.7 1.2-3 1.2-4.7 0-2.7-1.6-4.7-4.4-4.7C15 1.2 13.8 1.8 12 3z" stroke="var(--teal)" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  var svcGrid = document.getElementById("svcGrid");
+  VISITS.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "svc";
+    b.innerHTML = '<div class="ic" aria-hidden="true">' + ICON + '</div><h3></h3><p></p><span class="book-link">Book this visit →</span>';
+    b.querySelector("h3").textContent = v.name;
+    b.querySelector("p").textContent = v.svc;
+    b.addEventListener("click", function(){
+      selectVisit(v.id);
+      document.getElementById("book").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    svcGrid.appendChild(b);
+  });
+
+  /* Hours table with today highlighted */
+  var order = [1,2,3,4,5,6,0];
+  var ht = document.getElementById("hoursTable");
+  order.forEach(function(dow){
+    var tr = document.createElement("tr");
+    if(dow === new Date().getDay()) tr.className = "today";
+    var h = HOURS[dow];
+    var td1 = document.createElement("td");
+    td1.textContent = DAY_NAMES[dow];
+    if(dow === new Date().getDay()){
+      var tag = document.createElement("span"); tag.className = "today-tag"; tag.textContent = "Today";
+      td1.appendChild(tag);
+    }
+    var td2 = document.createElement("td");
+    td2.textContent = h ? fmtHour(h[0]) + " – " + fmtHour(h[1]) : "Closed";
+    tr.appendChild(td1); tr.appendChild(td2);
+    ht.appendChild(tr);
+  });
+
+  /* Missed-call simulation */
+  var simBtn = document.getElementById("simulateBtn");
+  var thread = document.getElementById("thread");
+  var typing = document.getElementById("typing");
+  var timers = [];
+  function bubble(cls, html){
+    var d = document.createElement("div");
+    d.className = "bubble " + cls;
+    d.innerHTML = html;
+    thread.insertBefore(d, typing);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add("in"); }); });
+    return d;
+  }
+  function sysLine(text){
+    var d = document.createElement("div");
+    d.className = "sys"; d.textContent = text;
+    thread.insertBefore(d, typing);
+  }
+  simBtn.addEventListener("click", function(){
+    timers.forEach(clearTimeout); timers = [];
+    Array.prototype.slice.call(thread.querySelectorAll(".bubble,.sys")).forEach(function(el){ el.remove(); });
+    typing.classList.remove("show");
+    simBtn.disabled = true;
+    simBtn.textContent = "Simulating…";
+    sysLine("Missed call · All About Smiles Family Dentistry · just now");
+    timers.push(setTimeout(function(){ typing.classList.add("show"); }, 700));
+    timers.push(setTimeout(function(){
+      typing.classList.remove("show");
+      bubble("them", "Hi! This is <strong>All About Smiles Family Dentistry</strong> in Nutley — sorry we missed your call. " +
+        "You can book your visit right here in under a minute: <a href=\"#book\">book.allaboutsmiles.example</a> " +
+        "Or just reply to this text and we'll help. We're open Mon–Wed 9–6, Thu 9–5, Fri 9–3, Sat 8–1.");
+    }, 1900));
+    timers.push(setTimeout(function(){
+      bubble("me", "Thanks! Just booked a cleaning for Saturday morning.");
+    }, 3400));
+    timers.push(setTimeout(function(){ typing.classList.add("show"); }, 4200));
+    timers.push(setTimeout(function(){
+      typing.classList.remove("show");
+      bubble("them", "You're all set — see you Saturday! We'll text a reminder the day before. Reply here anytime if you need to reschedule.");
+      simBtn.disabled = false;
+      simBtn.innerHTML = "▶&nbsp; Run the simulation again";
+    }, 5400));
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

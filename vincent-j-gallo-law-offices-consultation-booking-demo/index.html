@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Vincent J. Gallo Law Offices — Consultation Booking Concept Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f6; --ink:#16233a; --muted:#5a6a80;
+  --line:#d8e0ea; --navy:#14243e; --navy2:#1d3559; --brass:#a87f34; --brass-soft:#f3e9d2;
+  --good:#1e7a4c; --good-bg:#e6f3ec; --warn-bg:#fdf3e0; --warn-ink:#7a5a14;
+  --shadow:0 18px 44px rgba(20,36,62,.13); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1420;--surface:#162032;--surface2:#1c2a42;--ink:#eef2f8;--muted:#a7b4c6;--line:#2a3a54;
+  --navy:#0a1526;--navy2:#13263f;--brass:#d3ab5e;--brass-soft:#2c2a1c;--good:#5fce96;--good-bg:#123324;
+  --warn-bg:#2e2712;--warn-ink:#e8c87a;--shadow:0 18px 44px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,-apple-system,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.18;margin:0}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* demo banner */
+.banner{background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--line);font-size:.86rem}
+.banner .wrap{display:flex;gap:10px;align-items:flex-start;padding-top:10px;padding-bottom:10px}
+.banner strong{letter-spacing:.06em}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--brass);margin-top:6px}
+
+/* header */
+header.site{background:var(--navy);color:#f2f5fa}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.wordmark{text-decoration:none;display:block}
+.wordmark span{display:block}
+.wordmark .name{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.55rem;letter-spacing:.04em;line-height:1.1}
+.wordmark .sub{letter-spacing:.42em;font-size:.68rem;font-weight:700;color:#c9a75e;margin-top:4px}
+.wordmark .note{font-size:.68rem;color:#93a5bf;margin-top:5px;letter-spacing:.02em}
+nav.main{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav.main a{text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover{background:rgba(255,255,255,.1)}
+nav.main a.call{background:#c9a75e;color:#14243e}
+nav.main a.call:hover{background:#dcbc77}
+
+/* hero */
+.hero{background:var(--navy);color:#f2f5fa;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;padding-top:44px;padding-bottom:56px;align-items:start;position:relative;z-index:1}
+.roofline{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:110px;opacity:.16;pointer-events:none}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c9a75e}
+.hero h1{font-size:clamp(2rem,4.6vw,3.15rem);margin:14px 0 16px;max-width:14ch}
+.hero .lede{color:#c3d0e2;font-size:1.06rem;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fact{border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:11px 14px;font-size:.9rem;background:rgba(255,255,255,.05)}
+.fact b{display:block;font-size:1.02rem}
+.fact span{color:#aebdd2;font-size:.8rem}
+.stars{color:#e3bc66;letter-spacing:.12em}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:.9rem;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);padding:9px 14px;border-radius:999px}
+.status i{width:9px;height:9px;border-radius:50%;background:#8a97a8;flex:0 0 auto}
+.status.open i{background:#4ade80}
+.status small{color:#aebdd2;font-weight:500}
+
+/* booking card */
+.card{background:var(--surface);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;border:1px solid var(--line)}
+.card h2{font-size:1.45rem}
+.card .cardsub{color:var(--muted);font-size:.93rem;margin-top:6px}
+.steps{display:flex;gap:6px;margin:20px 0 4px}
+.steps span{flex:1;height:5px;border-radius:99px;background:var(--surface2)}
+.steps span.on{background:var(--brass)}
+.step-label{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 14px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px;font-weight:600;font-size:.94rem;min-height:44px;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--brass)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--brass);color:#141414;border-color:var(--brass)}}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{border:1.5px solid var(--line);background:var(--surface);border-radius:13px;padding:10px 4px;text-align:center;min-height:64px}
+.day small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.day b{display:block;font-size:1.05rem;margin-top:2px}
+.day span{font-size:.74rem;color:var(--muted)}
+.day[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.day[aria-pressed="true"] small,.day[aria-pressed="true"] span{color:#c3d0e2}
+@media (prefers-color-scheme:dark){.day[aria-pressed="true"]{background:var(--brass);color:#141414;border-color:var(--brass)}.day[aria-pressed="true"] small,.day[aria-pressed="true"] span{color:#4a3d1c}}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.time{border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:11px 4px;font-weight:600;font-size:.92rem;min-height:44px}
+.time:hover:not(:disabled){border-color:var(--brass)}
+.time[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.time:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+@media (prefers-color-scheme:dark){.time[aria-pressed="true"]{background:var(--brass);color:#141414;border-color:var(--brass)}}
+.sample-note{font-size:.8rem;color:var(--muted);margin-top:10px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field label small{color:var(--muted);font-weight:500}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px;min-height:48px}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--brass);outline-offset:1px;border-color:transparent}
+.err{color:#c0392b;font-size:.86rem;font-weight:600;margin-top:5px;display:none}
+@media (prefers-color-scheme:dark){.err{color:#ff9a8a}}
+.summary{background:var(--surface2);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:.95rem}
+.summary div{display:flex;justify-content:space-between;gap:18px;padding:5px 0}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:700;text-align:right}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:.97rem;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--brass);color:#fff;flex:1}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.navy{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btn.navy{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}}
+.pane{display:none}
+.pane.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.done-badge{width:56px;height:56px;border-radius:50%;background:var(--good-bg);color:var(--good);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;margin-bottom:14px}
+.live-note{background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:15px 17px;font-size:.92rem;margin-top:16px}
+.live-note b{display:block;margin-bottom:3px}
+
+/* sections */
+section.block{padding:60px 0}
+section.block.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:680px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin:10px 0 10px}
+.sec-head p{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+section.alt .mini{background:var(--bg)}
+.mini .num{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.7rem;color:var(--brass);line-height:1}
+.mini h3{font-size:1.12rem;margin:12px 0 8px}
+.mini p{color:var(--muted);font-size:.95rem}
+
+/* text-back */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.flow li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:0}
+.flow .n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+@media (prefers-color-scheme:dark){.flow .n{background:var(--brass);color:#141414}}
+.flow h3{font-size:1.05rem;font-family:"Libre Franklin",sans-serif;margin-bottom:3px}
+.flow p{color:var(--muted);font-size:.94rem}
+.phone{max-width:360px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);padding:18px 16px 22px}
+.phone .phead{text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.phone .phead b{display:block;font-size:.95rem}
+.phone .phead span{font-size:.78rem;color:var(--muted)}
+.bubble{max-width:86%;padding:11px 14px;border-radius:18px;font-size:.9rem;margin-bottom:10px;line-height:1.45}
+.bubble.them{background:var(--surface2);border-bottom-left-radius:5px}
+.bubble.me{background:var(--navy2);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.bubble .link{color:#e3bc66;font-weight:700;text-decoration:underline;word-break:break-all}
+.ptime{text-align:center;font-size:.74rem;color:var(--muted);margin:12px 0 8px}
+.phone .pnote{font-size:.76rem;color:var(--muted);text-align:center;margin-top:14px}
+
+/* visit + estimator */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel h3{font-size:1.25rem;margin-bottom:14px}
+.hours{width:100%;border-collapse:collapse;font-size:.96rem}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .closed{color:var(--muted)}
+.addr{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+.panel .muted{color:var(--muted);font-size:.93rem}
+.bigcall{display:inline-flex;margin-top:18px}
+.slider-row{margin-bottom:20px}
+.slider-row label{display:flex;justify-content:space-between;gap:14px;font-weight:700;font-size:.93rem;margin-bottom:8px}
+.slider-row label output{color:var(--brass);font-weight:800;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--brass);min-height:36px}
+.fee-input{display:flex;align-items:center;gap:8px}
+.fee-input span{font-weight:800;color:var(--muted)}
+.fee-input input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);min-height:48px;min-width:0}
+.est-out{background:var(--navy);color:#f2f5fa;border-radius:14px;padding:18px 20px;margin-top:6px}
+.est-out .tag{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:#c9a75e}
+.est-out .big{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.9rem;line-height:1.15;margin:6px 0 4px}
+.est-out p{color:#b9c7da;font-size:.86rem}
+.assumptions{font-size:.82rem;color:var(--muted);margin-top:14px}
+.assumptions li{margin-bottom:3px}
+
+footer{background:var(--navy);color:#aebdd2;padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.88rem}
+footer .wrap{display:grid;gap:10px}
+footer b{color:#f2f5fa}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px}
+  .grid3{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:32px}
+  .visit{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .days{grid-template-columns:repeat(5,1fr);gap:6px}
+  .day b{font-size:.95rem}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .card{padding:20px}
+  .actions .btn{flex:1 1 100%}
+  .actions .btn.ghost{flex:0 1 auto}
+}
+</style>
+</head>
+<body>
+
+<div class="banner" role="note">
+  <div class="wrap"><span class="dot" aria-hidden="true"></span>
+    <p><strong>CONCEPT DEMO</strong> — This page was prepared to show Vincent J. Gallo Law Offices what online consultation booking could look like. It is not the firm's website, the wordmark below is a text placeholder (not the firm's logo), and <strong>nothing you enter here is booked or sent.</strong></p>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="Vincent J. Gallo Law Offices — concept demo home">
+      <span class="name">Vincent J. Gallo</span>
+      <span class="sub">LAW OFFICES</span>
+      <span class="note">Text-wordmark placeholder — not the firm's logo</span>
+    </a>
+    <nav class="main" aria-label="Page sections">
+      <a href="#book">Book a consultation</a>
+      <a href="#textback">Missed-call text-back</a>
+      <a href="#visit">Visit</a>
+      <a class="call" href="tel:+17182731699">Call (718) 273-1699</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <svg class="roofline" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 V78 L70 40 L140 78 V120 M150 120 V62 L235 18 L320 62 V120 M330 120 V84 L395 48 L460 84 V120 M470 120 V55 L565 8 L660 55 V120 M670 120 V80 L740 42 L810 80 V120 M820 120 V60 L905 16 L990 60 V120 M1000 120 V84 L1065 48 L1130 84 V120" fill="none" stroke="#c9a75e" stroke-width="3"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Real estate law · Staten Island</p>
+      <h1>Buying or selling? Request a consultation time online.</h1>
+      <p class="lede">Vincent J. Gallo Law Offices represents buyers and sellers of houses, co-ops, and condos. Today there is no way to book online — this concept shows how a client could pick a weekday time in under a minute, even after the office closes at 5&nbsp;PM.</p>
+      <div class="facts">
+        <div class="fact"><b><span class="stars" aria-hidden="true">★★★★★</span> 4.9</b><span>260 Google reviews</span></div>
+        <div class="fact"><b>Mon–Fri, 9 AM–5 PM</b><span>Closed Saturday &amp; Sunday</span></div>
+        <div class="fact"><b>706 Forest Ave</b><span>Staten Island, NY 10310</span></div>
+      </div>
+      <p class="status" id="openStatus"><i aria-hidden="true"></i><span id="openText">Checking posted hours…</span><small>based on Mon–Fri 9–5</small></p>
+    </div>
+
+    <!-- BOOKING CARD -->
+    <div class="card" id="book">
+      <h2>Request a consultation</h2>
+      <p class="cardsub">Pick a matter, a weekday, and a time. This demo stops before anything is sent — a live version would send the request to the office for confirmation.</p>
+      <div class="steps" aria-hidden="true"><span id="bar1" class="on"></span><span id="bar2"></span><span id="bar3"></span></div>
+      <p class="step-label" id="stepLabel">Step 1 of 3 — What is this about?</p>
+
+      <!-- Step 1 -->
+      <div class="pane active" id="pane1">
+        <fieldset>
+          <legend>I am…</legend>
+          <div class="chips" id="matterChips">
+            <button type="button" class="chip" aria-pressed="false" data-matter="Buying a house">Buying a house</button>
+            <button type="button" class="chip" aria-pressed="false" data-matter="Selling a house">Selling a house</button>
+            <button type="button" class="chip" aria-pressed="false" data-matter="Buying or selling a co-op">Co-op</button>
+            <button type="button" class="chip" aria-pressed="false" data-matter="Buying or selling a condo">Condo</button>
+            <button type="button" class="chip" aria-pressed="false" data-matter="Another real estate question">Another real estate question</button>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="btn primary" id="toStep2" disabled>Choose a day &amp; time →</button>
+        </div>
+        <p class="sample-note">Prefer to talk first? Call the office at <a href="tel:+17182731699"><strong>(718) 273-1699</strong></a>, Monday–Friday 9 AM–5 PM.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="pane" id="pane2">
+        <fieldset>
+          <legend>Pick a weekday</legend>
+          <div class="days" id="dayGrid"></div>
+        </fieldset>
+        <fieldset style="margin-top:20px">
+          <legend id="timeLegend">Pick a time</legend>
+          <div class="times" id="timeGrid"></div>
+        </fieldset>
+        <p class="sample-note">Sample availability for this demo only — these slots are not connected to the office calendar. Weekends are not offered; the office is closed Saturday and Sunday.</p>
+        <div class="actions">
+          <button type="button" class="btn ghost" data-back="1">← Back</button>
+          <button type="button" class="btn primary" id="toStep3" disabled>Your details →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="pane" id="pane3">
+        <div class="field">
+          <label for="fName">Full name</label>
+          <input id="fName" type="text" autocomplete="name" placeholder="e.g. Jordan Rivera">
+          <p class="err" id="eName">Please add a name so the office knows who the request is for.</p>
+        </div>
+        <div class="field">
+          <label for="fPhone">Mobile phone <small>— for a confirmation text in a live version</small></label>
+          <input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(718) 555-0100">
+          <p class="err" id="ePhone">Please add a phone number the office could reach you at.</p>
+        </div>
+        <div class="field">
+          <label for="fNote">Anything the office should know? <small>(optional)</small></label>
+          <textarea id="fNote" placeholder="e.g. Offer accepted on a house in West Brighton, closing timeline is flexible."></textarea>
+        </div>
+        <dl class="summary" aria-label="Your request summary">
+          <div><dt>Matter</dt><dd id="sumMatter">—</dd></div>
+          <div><dt>Requested</dt><dd id="sumWhen">—</dd></div>
+          <div><dt>Where</dt><dd>706 Forest Ave, Staten Island</dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn ghost" data-back="2">← Back</button>
+          <button type="button" class="btn primary" id="finishBtn">See how it would finish →</button>
+        </div>
+        <p class="sample-note">Demo only: pressing this button sends nothing and books nothing.</p>
+      </div>
+
+      <!-- Done -->
+      <div class="pane" id="pane4">
+        <div class="done-badge" aria-hidden="true">✓</div>
+        <h3 class="serif" style="font-size:1.35rem">That's the whole flow.</h3>
+        <p class="cardsub" id="doneText" style="margin-top:8px"></p>
+        <div class="live-note">
+          <b>Demo complete — nothing was booked or sent.</b>
+          In a live version, this request would go to the office, and the client would get a confirmation once the office approves the time. No fees are shown anywhere on this page, because the firm publishes none — pricing would stay a conversation with the office.
+        </div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="restartBtn">↺ Run the demo again</button>
+          <a class="btn navy" href="#textback">See the text-back idea ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THE GAP -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why this page exists</p>
+      <h2>The gap today: no way to book outside a phone call</h2>
+      <p>The firm's reputation is already doing the hard part — 4.9 stars across 260 Google reviews. The friction is what happens next for someone who finds the firm when the office is closed.</p>
+    </div>
+    <div class="grid3">
+      <div class="mini">
+        <div class="num">01</div>
+        <h3>No online booking today</h3>
+        <p>A buyer or seller who wants a consultation has one route: call (718) 273-1699 during office hours and hope someone can pick up.</p>
+      </div>
+      <div class="mini">
+        <div class="num">02</div>
+        <h3>Closed evenings &amp; weekends</h3>
+        <p>Hours are Monday–Friday, 9 AM–5 PM. A referral passed along on a Saturday, or a contract question that comes up at 7 PM, has nowhere to land until Monday morning.</p>
+      </div>
+      <div class="mini">
+        <div class="num">03</div>
+        <h3>The fix is small</h3>
+        <p>A booking page like the one above, plus an automatic text when a call is missed, turns those after-hours moments into a named request with a day and time attached.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEXT-BACK -->
+<section class="block alt" id="textback">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Missed-call text-back</p>
+      <h2 class="serif" style="font-size:clamp(1.6rem,3.4vw,2.2rem);margin:10px 0 12px">When a call can't be answered, a text answers instead</h2>
+      <p style="color:var(--muted);margin-bottom:10px">This is the companion piece to the booking page. It covers the calls that come in while the office is with a client, at a closing, or closed for the weekend.</p>
+      <ol class="flow">
+        <li><span class="n">1</span><div><h3>A call is missed</h3><p>After 5 PM, on a weekend, or while the line is busy — the caller would otherwise hang up with nothing scheduled.</p></div></li>
+        <li><span class="n">2</span><div><h3>An automatic text goes out</h3><p>Within moments, the caller gets a short message from the office number with a link to the booking page. Sample wording is shown on the phone.</p></div></li>
+        <li><span class="n">3</span><div><h3>They pick a weekday time</h3><p>The same three-step flow above: matter, day and time, contact details. No account, no app.</p></div></li>
+        <li><span class="n">4</span><div><h3>The office confirms</h3><p>The request waits in one place for the next business day, instead of relying on the caller to try again during office hours.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="phone" aria-label="Sample text message conversation">
+        <div class="phead"><b>Vincent J. Gallo Law Offices</b><span>(718) 273-1699 · sample conversation</span></div>
+        <p class="ptime">Saturday · 10:42 AM</p>
+        <div class="bubble them">Hi, this is Vincent J. Gallo Law Offices — sorry we missed your call. We're closed on weekends, but you can request a consultation time here: <span class="link">booking link</span></div>
+        <div class="bubble them">Pick a weekday that works for you and we'll confirm on the next business day.</div>
+        <div class="bubble me">Thanks — just requested Tuesday at 10:30 about selling our co-op.</div>
+        <p class="pnote">Sample wording for this concept. In a live version the link would open the booking page above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT + ESTIMATOR -->
+<section class="block" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The office</p>
+      <h2>Visit or call</h2>
+      <p>Everything below is the firm's public information as provided for this demo. No fees are listed, because none are published.</p>
+    </div>
+    <div class="visit">
+      <div class="panel">
+        <h3>Vincent J. Gallo Law Offices</h3>
+        <p class="addr">706 Forest Ave<br>Staten Island, NY 10310</p>
+        <p class="muted">Real estate law for buyers and sellers of houses, co-ops, and condos. Rated 4.9 stars across 260 Google reviews.</p>
+        <a class="btn navy bigcall" href="tel:+17182731699">Call (718) 273-1699</a>
+        <table class="hours" style="margin-top:22px" aria-label="Office hours">
+          <tr><td>Monday – Friday</td><td>9:00 AM – 5:00 PM</td></tr>
+          <tr><td>Saturday</td><td class="closed">Closed</td></tr>
+          <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+        </table>
+      </div>
+
+      <div class="panel" aria-label="Estimate calculator for the office">
+        <h3>For the office: rough math, your numbers</h3>
+        <p class="muted" style="margin-bottom:20px">No published fees exist to plug in, so this uses only figures you enter. Move the sliders to see what capturing missed inquiries could be worth.</p>
+        <div class="slider-row">
+          <label for="missed">Missed or after-hours inquiries per month <output id="missedOut">8</output></label>
+          <input type="range" id="missed" min="0" max="40" step="1" value="8">
+        </div>
+        <div class="slider-row">
+          <label for="capture">Share who would book if texted a link <output id="captureOut">35%</output></label>
+          <input type="range" id="capture" min="5" max="80" step="5" value="35">
+        </div>
+        <div class="slider-row">
+          <label for="fee">Average fee per matter <span style="color:var(--muted);font-weight:500">(optional — none published)</span></label>
+          <div class="fee-input"><span>$</span><input type="number" id="fee" min="0" step="50" inputmode="decimal" placeholder="Enter your own figure"></div>
+        </div>
+        <div class="est-out">
+          <span class="tag">ESTIMATE</span>
+          <p class="big" id="estBig">≈ 2.8 consultation requests / month</p>
+          <p id="estSub">Add an average fee above to see the estimated monthly value of those requests.</p>
+        </div>
+        <ul class="assumptions">
+          <li><strong>ESTIMATE only</strong> — not a prediction or a claim about this firm's call volume.</li>
+          <li>Assumes every captured request becomes a paying matter at the fee entered; real conversion will be lower.</li>
+          <li>Assumes missed/after-hours inquiries and capture rate exactly as set by the sliders.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Concept demo</b> prepared for Vincent J. Gallo Law Offices, 706 Forest Ave, Staten Island, NY 10310 · (718) 273-1699.</p>
+    <p>The wordmark is a text placeholder, not the firm's logo. Sample time slots and sample text messages are illustrative only. Nothing entered on this page is booked, sent, or stored, and no fees are shown because the firm publishes none.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var state = { matter:null, date:null, dateLabel:null, time:null };
+
+  /* ---------- open / closed status (America/New_York, Mon-Fri 9-5) ---------- */
+  function updateStatus(){
+    var el = document.getElementById('openStatus'), txt = document.getElementById('openText');
+    try{
+      var parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+      var get=function(t){for(var i=0;i<parts.length;i++)if(parts[i].type===t)return parts[i].value;return '';};
+      var day=get('weekday'), hour=parseInt(get('hour'),10)%24;
+      var weekday=['Mon','Tue','Wed','Thu','Fri'].indexOf(day)>-1;
+      if(weekday && hour>=9 && hour<17){ el.classList.add('open'); txt.textContent='Open now — until 5:00 PM today'; }
+      else if(weekday && hour<9){ txt.textContent='Closed right now — opens 9:00 AM today'; }
+      else if(day==='Fri' && hour>=17){ txt.textContent='Closed for the weekend — opens Monday 9:00 AM'; }
+      else if(day==='Sat'){ txt.textContent='Closed today (Saturday) — opens Monday 9:00 AM'; }
+      else if(day==='Sun'){ txt.textContent='Closed today (Sunday) — opens Monday 9:00 AM'; }
+      else { txt.textContent='Closed right now — opens 9:00 AM next business day'; }
+    }catch(e){ txt.textContent='Open Monday–Friday, 9 AM–5 PM'; }
+  }
+  updateStatus();
+
+  /* ---------- step navigation ---------- */
+  var labels={1:'Step 1 of 3 — What is this about?',2:'Step 2 of 3 — Pick a weekday & time',3:'Step 3 of 3 — Your details',4:'Demo complete'};
+  function go(step){
+    [1,2,3,4].forEach(function(n){
+      document.getElementById('pane'+n).classList.toggle('active', n===step);
+      var bar=document.getElementById('bar'+n);
+      if(bar) bar.classList.toggle('on', n<=Math.min(step,3));
+    });
+    document.getElementById('stepLabel').textContent=labels[step];
+  }
+  document.querySelectorAll('[data-back]').forEach(function(b){
+    b.addEventListener('click',function(){ go(parseInt(b.getAttribute('data-back'),10)); });
+  });
+
+  /* ---------- step 1: matter ---------- */
+  var chips=document.querySelectorAll('#matterChips .chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      state.matter=chip.getAttribute('data-matter');
+      document.getElementById('toStep2').disabled=false;
+    });
+  });
+  document.getElementById('toStep2').addEventListener('click',function(){ go(2); });
+
+  /* ---------- step 2: next 10 weekdays + sample times ---------- */
+  var TIMES=['9:00 AM','9:45 AM','10:30 AM','11:15 AM','1:00 PM','1:45 PM','2:30 PM','3:15 PM','4:00 PM','4:30 PM'];
+  var dayGrid=document.getElementById('dayGrid'), timeGrid=document.getElementById('timeGrid');
+  var days=[];
+  (function buildDays(){
+    var d=new Date(); d.setHours(0,0,0,0);
+    while(days.length<10){
+      d.setDate(d.getDate()+1);
+      var dow=d.getDay();
+      if(dow!==0 && dow!==6) days.push(new Date(d));
+    }
+    days.forEach(function(date,i){
+      var b=document.createElement('button');
+      b.type='button'; b.className='day'; b.setAttribute('aria-pressed','false');
+      var dow=date.toLocaleDateString('en-US',{weekday:'short'});
+      var mon=date.toLocaleDateString('en-US',{month:'short'});
+      b.innerHTML='<small>'+dow+'</small><b>'+date.getDate()+'</b><span>'+mon+'</span>';
+      b.setAttribute('aria-label', date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
+      b.addEventListener('click',function(){
+        dayGrid.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true');
+        state.date=date;
+        state.dateLabel=date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+        state.time=null;
+        document.getElementById('toStep3').disabled=true;
+        buildTimes(i);
+      });
+      dayGrid.appendChild(b);
+    });
+  })();
+  function buildTimes(dayIndex){
+    document.getElementById('timeLegend').textContent='Pick a time — '+state.dateLabel;
+    timeGrid.innerHTML='';
+    TIMES.forEach(function(t,i){
+      var b=document.createElement('button');
+      b.type='button'; b.className='time'; b.textContent=t; b.setAttribute('aria-pressed','false');
+      /* deterministic sample unavailability so the demo looks like a real calendar */
+      if((dayIndex*3+i*7)%6===2){ b.disabled=true; b.setAttribute('aria-label',t+' — sample slot unavailable'); }
+      b.addEventListener('click',function(){
+        timeGrid.querySelectorAll('.time').forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true');
+        state.time=t;
+        document.getElementById('toStep3').disabled=false;
+      });
+      timeGrid.appendChild(b);
+    });
+  }
+  document.getElementById('toStep3').addEventListener('click',function(){
+    document.getElementById('sumMatter').textContent=state.matter||'—';
+    document.getElementById('sumWhen').textContent=(state.dateLabel||'')+' · '+(state.time||'');
+    go(3);
+  });
+
+  /* ---------- step 3: details + finish ---------- */
+  document.getElementById('finishBtn').addEventListener('click',function(){
+    var name=document.getElementById('fName').value.trim();
+    var phone=document.getElementById('fPhone').value.trim();
+    var ok=true;
+    document.getElementById('eName').style.display = name ? 'none' : 'block';
+    if(!name) ok=false;
+    var phoneOk = phone.replace(/\D/g,'').length>=7;
+    document.getElementById('ePhone').style.display = phoneOk ? 'none' : 'block';
+    if(!phoneOk) ok=false;
+    if(!ok) return;
+    var first=name.split(/\s+/)[0];
+    document.getElementById('doneText').textContent =
+      'In a live version, '+first+' would now see a confirmation that their request — '+
+      (state.matter?state.matter.toLowerCase():'a consultation')+', '+state.dateLabel+' at '+state.time+
+      ' — was received by the office at 706 Forest Ave, with a text to '+phone+' once the office confirms.';
+    go(4);
+  });
+  document.getElementById('restartBtn').addEventListener('click',function(){
+    state={matter:null,date:null,dateLabel:null,time:null};
+    chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+    dayGrid.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    timeGrid.innerHTML='';
+    document.getElementById('timeLegend').textContent='Pick a time';
+    document.getElementById('toStep2').disabled=true;
+    document.getElementById('toStep3').disabled=true;
+    document.getElementById('fName').value='';
+    document.getElementById('fPhone').value='';
+    document.getElementById('fNote').value='';
+    go(1);
+    document.getElementById('book').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  /* ---------- estimator ---------- */
+  var missed=document.getElementById('missed'), capture=document.getElementById('capture'), fee=document.getElementById('fee');
+  function money(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+  function estimate(){
+    var m=parseFloat(missed.value), c=parseFloat(capture.value);
+    document.getElementById('missedOut').textContent=m;
+    document.getElementById('captureOut').textContent=c+'%';
+    var requests=m*c/100;
+    var reqTxt=(Math.round(requests*10)/10).toString().replace(/\.0$/,'');
+    var f=parseFloat(fee.value);
+    if(f>0){
+      document.getElementById('estBig').textContent='≈ '+money(requests*f)+' / month';
+      document.getElementById('estSub').textContent='Estimated from ≈ '+reqTxt+' captured consultation requests a month at '+money(f)+' per matter — about '+money(requests*f*12)+' a year, before real-world conversion.';
+    }else{
+      document.getElementById('estBig').textContent='≈ '+reqTxt+' consultation requests / month';
+      document.getElementById('estSub').textContent='Add an average fee above to see the estimated monthly value of those requests.';
+    }
+  }
+  [missed,capture,fee].forEach(function(el){ el.addEventListener('input',estimate); });
+  estimate();
+})();
+</script>
+</body>
+</html>

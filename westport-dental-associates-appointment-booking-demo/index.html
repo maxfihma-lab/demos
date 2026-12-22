@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Westport Dental Associates — Appointment Booking Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f8f7; --surface:#ffffff; --surface2:#eaf3f1; --ink:#12312f; --muted:#5a726e;
+  --line:#d5e4e0; --teal:#0d6e66; --teal-dark:#084f49; --teal-soft:#dff0ec;
+  --amber:#b7791f; --amber-bg:#fdf3df; --danger:#b42318;
+  --shadow:0 18px 45px rgba(8,61,56,.10); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0c1a19;--surface:#132624;--surface2:#18312e;--ink:#e8f3f1;--muted:#a7c2bd;--line:#294741;--teal:#2fb3a3;--teal-dark:#7fd8cb;--teal-soft:#173b36;--amber:#e8b45a;--amber-bg:#332a14;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,-apple-system,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal);font-weight:700}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* Concept banner */
+.banner{background:var(--amber-bg);color:var(--ink);border-bottom:1px solid var(--line);text-align:center;padding:.65rem 1rem;font-size:.86rem}
+.banner strong{letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+
+/* Header */
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.header-in{max-width:1160px;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
+.wordmark{line-height:1.15}
+.wordmark .name{font-family:"Newsreader",Georgia,serif;font-size:1.45rem;font-weight:600;letter-spacing:.01em}
+.wordmark .name span{color:var(--teal)}
+.wordmark .tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+.placeholder-note{font-size:.72rem;color:var(--amber);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.header-contact{text-align:right;font-size:.92rem;color:var(--muted)}
+.header-contact a{font-size:1.05rem;text-decoration:none}
+@media(max-width:640px){.header-contact{text-align:left}}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.25rem 4rem}
+
+/* Hero */
+.hero{padding:2.6rem 0 1.8rem;display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:end}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:1.8rem}}
+.hero h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.08;margin:0 0 .9rem}
+.hero h1 em{color:var(--teal);font-style:italic}
+.hero p.lede{font-size:1.08rem;color:var(--muted);max-width:36rem;margin:0}
+.proof{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.25rem;box-shadow:var(--shadow)}
+.proof .stars{color:var(--amber);font-size:1.15rem;letter-spacing:.15em}
+.proof .big{font-family:"Newsreader",Georgia,serif;font-size:1.6rem;font-weight:600}
+.proof p{margin:.35rem 0 0;color:var(--muted);font-size:.92rem}
+.proof ul{margin:.8rem 0 0;padding:0;list-style:none;font-size:.92rem}
+.proof li{padding:.4rem 0;border-top:1px solid var(--line);display:flex;gap:.55rem}
+.proof li::before{content:"✓";color:var(--teal);font-weight:800}
+
+/* Layout */
+.grid{display:grid;grid-template-columns:1.55fr .95fr;gap:1.5rem;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem}
+@media(max-width:640px){.card{padding:1.15rem}}
+.card h2{font-family:"Newsreader",Georgia,serif;font-size:1.55rem;font-weight:600;margin:0 0 .3rem}
+.card .sub{color:var(--muted);margin:0 0 1.3rem;font-size:.95rem}
+.step{margin-top:1.6rem}
+.step:first-of-type{margin-top:0}
+.step-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.8rem}
+.step-num{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+@media(prefers-color-scheme:dark){.step-num{color:#06231f}}
+.step-head h3{margin:0;font-size:1rem}
+.step-head>span:last-child:not(.step-num){color:var(--muted);font-size:.85rem;margin-left:auto;text-align:right}
+
+/* Services */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:560px){.services{grid-template-columns:1fr}}
+.service{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:1rem;min-height:44px;color:var(--ink);transition:border-color .15s,background .15s}
+.service:hover{border-color:var(--teal)}
+.service[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.service b{display:block;font-size:.98rem;margin-bottom:.2rem}
+.service small{color:var(--muted);display:block;line-height:1.45}
+
+/* Days */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem}
+@media(max-width:640px){.days{grid-template-columns:repeat(4,1fr)}}
+.day{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.6rem .25rem;min-height:64px;color:var(--ink);text-align:center;transition:border-color .15s,background .15s}
+.day:hover:not(:disabled){border-color:var(--teal)}
+.day[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.day[aria-pressed="true"]{color:#06231f}}
+.day .dow{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:700}
+.day .dnum{display:block;font-size:1.15rem;font-weight:800;line-height:1.25}
+.day .dmon{display:block;font-size:.72rem;opacity:.75}
+.day:disabled{opacity:.42;cursor:not-allowed;background:var(--surface2)}
+.day .closed{display:block;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+
+/* Times */
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
+@media(max-width:560px){.times{grid-template-columns:repeat(3,1fr)}}
+.time{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:.55rem .3rem;min-height:44px;font-weight:700;color:var(--ink);transition:border-color .15s,background .15s}
+.time:hover:not(:disabled){border-color:var(--teal)}
+.time[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.time[aria-pressed="true"]{color:#06231f}}
+.time:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through;background:var(--surface2)}
+.hours-note{font-size:.85rem;color:var(--muted);margin-top:.7rem}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:.35rem}
+.field input,.field select,.field textarea{width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:.7rem .8rem;min-height:48px}
+.field textarea{min-height:76px;resize:vertical}
+.field .hint{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.error{color:var(--danger);font-size:.85rem;font-weight:600;margin-top:.7rem;display:none}
+.error.show{display:block}
+
+.summary{background:var(--surface2);border:1px dashed var(--teal);border-radius:14px;padding:1rem 1.15rem;margin-top:1.5rem;font-size:.95rem}
+.summary b{color:var(--teal-dark)}
+.cta{display:block;width:100%;margin-top:1rem;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:1rem 1.5rem;font-size:1.02rem;font-weight:800;min-height:54px;transition:background .15s}
+@media(prefers-color-scheme:dark){.cta{color:#06231f}}
+.cta:hover{background:var(--teal-dark)}
+@media(prefers-color-scheme:dark){.cta:hover{background:var(--teal)}}
+.cta-note{text-align:center;color:var(--muted);font-size:.83rem;margin:.7rem 0 0}
+
+.success{display:none;text-align:center;padding:1rem 0 .5rem}
+.success.show{display:block}
+.success .check{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center}
+.success h3{font-family:"Newsreader",Georgia,serif;font-size:1.6rem;margin:0 0 .5rem}
+.success p{color:var(--muted);max-width:30rem;margin:0 auto .6rem}
+.success .ref{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-weight:800;letter-spacing:.04em;margin:.5rem 0 1rem}
+.ghost{background:none;border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:.7rem 1.4rem;font-weight:800;min-height:48px}
+
+/* Side column */
+.side{display:grid;gap:1.5rem}
+.side .card{padding:1.35rem}
+.side h2{font-size:1.3rem}
+.phone{border:1.5px solid var(--line);border-radius:26px;padding:1rem;background:var(--surface2);max-width:320px;margin:1rem auto 0}
+.phone .p-head{text-align:center;font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.8rem}
+.phone .p-head b{color:var(--ink);display:block;font-size:.9rem}
+.msg{display:none;max-width:88%;padding:.65rem .85rem;border-radius:16px;font-size:.88rem;line-height:1.45;margin-bottom:.55rem}
+.msg.show{display:block;animation:msgin .35s ease}
+@keyframes msgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.in{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.out{background:var(--teal);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+@media(prefers-color-scheme:dark){.msg.out{color:#06231f}}
+.msg .book-link{display:inline-block;margin-top:.45rem;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:.45rem .9rem;text-decoration:none;min-height:36px}
+.sim-btn{width:100%;margin-top:1rem}
+.call-log{font-size:.85rem;color:var(--muted);text-align:center;min-height:1.4em;margin-top:.8rem}
+
+.vs{display:grid;gap:.8rem;margin-top:1rem}
+.vs div{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;font-size:.92rem}
+.vs div.after{background:var(--teal-soft);border-color:var(--teal)}
+.vs b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
+.vs .before b{color:var(--amber)} .vs .after b{color:var(--teal-dark)}
+.vs p{margin:0;color:var(--muted)} .vs .after p{color:var(--ink)}
+
+.est-badge{display:inline-block;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber);font-weight:800;font-size:.72rem;letter-spacing:.1em;padding:.25rem .65rem;border-radius:999px;text-transform:uppercase}
+.slider-row{margin-top:1.1rem}
+.slider-row label{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
+.slider-row output{color:var(--teal-dark)}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--teal)}
+.est-result{text-align:center;background:var(--surface2);border-radius:14px;padding:1.1rem;margin-top:1.2rem}
+.est-result .num{font-family:"Newsreader",Georgia,serif;font-size:2.6rem;font-weight:600;line-height:1;color:var(--teal-dark)}
+.est-result p{margin:.4rem 0 0;color:var(--muted);font-size:.88rem}
+.assumptions{font-size:.82rem;color:var(--muted);margin-top:.9rem}
+.assumptions li{margin-bottom:.3rem}
+
+/* Bottom sections */
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+@media(max-width:860px){.sections{grid-template-columns:1fr}}
+.hours-table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:.8rem}
+.hours-table td{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.hours-table td:last-child{text-align:right;font-weight:700}
+.hours-table tr.today td{color:var(--teal-dark)}
+.hours-table .today-tag{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--teal-soft);border-radius:999px;padding:.15rem .55rem;margin-left:.5rem}
+.noticed{list-style:none;margin:.8rem 0 0;padding:0}
+.noticed li{padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.noticed li:last-child{border-bottom:0}
+.noticed b{color:var(--teal-dark)}
+footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.4rem;color:var(--muted);font-size:.87rem}
+footer p{margin:.4rem 0}
+</style>
+</head>
+<body>
+
+<div class="banner"><strong>Concept preview</strong> &nbsp;·&nbsp; A demo built for Westport Dental Associates to review. This is not their official website, and nothing you enter here is booked or sent.</div>
+
+<header>
+  <div class="header-in">
+    <div class="wordmark">
+      <div class="name">Westport <span>Dental</span> Associates</div>
+      <div class="tag">Family dentistry · Westport, Connecticut · Since 1963</div>
+      <div class="placeholder-note">Placeholder text wordmark — concept only, not the practice logo</div>
+    </div>
+    <div class="header-contact">
+      329 Riverside Ave, Westport, CT 06880<br>
+      <a href="tel:+12032273709">(203) 227-3709</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1>Pick a time. <em>It&rsquo;s yours</em> — no waiting for a callback.</h1>
+      <p class="lede">Today, booking here means sending a request and waiting for the scheduling coordinator to call back and confirm. This concept replaces that with real-time booking: choose a service, see open times that match the practice&rsquo;s actual hours, and get an instant confirmation.</p>
+    </div>
+    <aside class="proof" aria-label="About the practice">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <div class="big">4.9 on Google · 465 reviews</div>
+      <p>Family-owned since 1963, with six doctors under one roof.</p>
+      <ul>
+        <li>Board-certified prosthodontist on staff</li>
+        <li>Pediatric dentist for younger patients</li>
+        <li>Early 7:00 AM starts, Saturday hours</li>
+      </ul>
+    </aside>
+  </section>
+
+  <div class="grid">
+    <!-- Booking -->
+    <section class="card" id="booking" aria-label="Book an appointment (demo)">
+      <div id="booking-form">
+        <h2>Book an appointment</h2>
+        <p class="sub">Four quick steps. In the live version this would hold your slot the moment you confirm — in this demo, nothing is booked or sent.</p>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num">1</span><h3>What do you need?</h3></div>
+          <div class="services" id="services" role="group" aria-label="Choose a service"></div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num">2</span><h3>Pick a day</h3><span>Next 14 days · Sundays closed</span></div>
+          <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num">3</span><h3>Pick a time</h3><span id="time-context"></span></div>
+          <div class="times" id="times" role="group" aria-label="Choose a time"></div>
+          <p class="hours-note" id="hours-note"></p>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-num">4</span><h3>Your details</h3></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input id="f-name" type="text" autocomplete="name" placeholder="e.g. Jordan Miller">
+            </div>
+            <div class="field">
+              <label for="f-phone">Mobile phone</label>
+              <input id="f-phone" type="tel" autocomplete="tel" placeholder="(203) 555-0100">
+              <div class="hint">For the confirmation text and reminders.</div>
+            </div>
+            <div class="field">
+              <label for="f-type">Patient type</label>
+              <select id="f-type">
+                <option>New patient</option>
+                <option>Existing patient</option>
+                <option>Booking for my child</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-notes">Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+              <textarea id="f-notes" placeholder="Tooth pain, insurance questions, anxiety about visits…"></textarea>
+            </div>
+          </div>
+          <p class="error" id="form-error" role="alert"></p>
+        </div>
+
+        <div class="summary" id="summary" aria-live="polite"></div>
+        <button class="cta" id="confirm-btn" type="button">Confirm appointment (demo)</button>
+        <p class="cta-note">Concept preview — tapping confirm shows the confirmation screen only. No appointment is created and no information leaves this page.</p>
+      </div>
+
+      <div class="success" id="success" aria-live="polite">
+        <div class="check" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d6e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 id="success-title">You&rsquo;re booked.</h3>
+        <p id="success-detail"></p>
+        <div class="ref" id="success-ref"></div>
+        <p>In the live version, a confirmation text would arrive within seconds, with a reminder the day before and a one-tap reschedule link — no phone tag for the front desk.</p>
+        <p><strong>Demo only:</strong> nothing was booked or sent. To actually schedule, call <a href="tel:+12032273709">(203) 227-3709</a>.</p>
+        <button class="ghost" id="again-btn" type="button">Book another (demo)</button>
+      </div>
+    </section>
+
+    <!-- Side column -->
+    <div class="side">
+      <section class="card" aria-label="Missed-call text-back demo">
+        <h2>Missed a call? A text goes out instantly.</h2>
+        <p class="sub">When the front desk is with a patient — or it&rsquo;s 6:40 AM, before the 7:00 open — callers who hang up usually just try the next practice. This catches them instead.</p>
+        <div class="phone" aria-live="polite">
+          <div class="p-head"><b>Westport Dental Associates</b>(203) 227-3709</div>
+          <div id="thread">
+            <div class="msg in" id="m1">Hi, this is Westport Dental Associates — sorry we missed your call! You can book a time that works for you right here, or reply to this text and we&rsquo;ll help.<br><a class="book-link" href="#booking">Book an appointment →</a></div>
+            <div class="msg out" id="m2">Thanks! Just booked a cleaning for Thursday morning.</div>
+            <div class="msg in" id="m3">You&rsquo;re all set. We&rsquo;ll text a reminder the day before. Reply here if anything changes.</div>
+          </div>
+        </div>
+        <p class="call-log" id="call-log">Tap below to see what the caller receives.</p>
+        <button class="cta sim-btn" id="sim-btn" type="button">Simulate a missed call</button>
+        <p class="cta-note">Demo only — no call is placed and no text is sent.</p>
+      </section>
+
+      <section class="card" aria-label="Before and after">
+        <h2>The gap this fixes</h2>
+        <div class="vs">
+          <div class="before"><b>Today — request &amp; wait</b><p>No booking link on the Google listing. Patients submit a request, then wait for the scheduling coordinator to contact them to confirm. Every hour of delay is a chance to book elsewhere.</p></div>
+          <div class="after"><b>With this — instant</b><p>Real open times, confirmed on the spot, day or night. Missed calls get a text with the same booking link. The front desk starts the day with a full, confirmed schedule instead of a callback list.</p></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Estimated recovered appointments">
+        <span class="est-badge">Estimate</span>
+        <h2 style="margin-top:.6rem">What could this recover?</h2>
+        <p class="sub">Move the sliders to your own numbers. This is an <strong>estimate</strong> based only on the assumptions below — not practice data.</p>
+        <div class="slider-row">
+          <label for="missed">Calls missed or sent to voicemail per week <output id="missed-out">12</output></label>
+          <input type="range" id="missed" min="0" max="40" step="1" value="12">
+        </div>
+        <div class="slider-row">
+          <label for="rate">Share who would book via text / online <output id="rate-out">35%</output></label>
+          <input type="range" id="rate" min="5" max="80" step="5" value="35">
+        </div>
+        <div class="est-result">
+          <div class="num" id="est-num">≈ 18</div>
+          <p><strong>ESTIMATE</strong> of additional booked appointments per month</p>
+        </div>
+        <ul class="assumptions">
+          <li><strong>Assumptions:</strong> missed calls per week × 4.33 weeks × the booking share you selected.</li>
+          <li>Counts appointments only — no dollar figure is shown, since no verified public prices were used for this demo.</li>
+          <li>Actual results depend on real call volume, which only the practice can measure.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="sections">
+    <section class="card" aria-label="Office hours">
+      <h2>Office hours</h2>
+      <p class="sub">The picker above only offers times inside these hours — including the late Thursday and Saturday morning.</p>
+      <table class="hours-table" id="hours-table"></table>
+      <p class="hours-note">329 Riverside Ave, Westport, CT 06880 · <a href="tel:+12032273709">(203) 227-3709</a></p>
+    </section>
+
+    <section class="card" aria-label="What we noticed">
+      <h2>What we noticed</h2>
+      <p class="sub">Why this practice, and why booking first:</p>
+      <ul class="noticed">
+        <li><b>4.9 stars, 465 reviews</b> — patients clearly love it here. The demand is proven; the front door is the bottleneck.</li>
+        <li><b>No booking link</b> on the Google listing, where most new patients start.</li>
+        <li><b>Request-and-wait scheduling</b> — confirmation depends on a callback during office hours.</li>
+        <li><b>0 owner replies</b> in the first 5 Google reviews — a small, free trust signal left on the table. (Automated review replies could be added alongside booking.)</li>
+        <li><b>Six doctors, one schedule</b> — prosthodontics and pediatrics included, so the picker routes by visit type from the first tap.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <p><strong>Concept preview.</strong> This page was prepared as a personalized demo for Westport Dental Associates to review. It is not the practice&rsquo;s official website, the wordmark above is a text placeholder (not their logo), sample open times are illustrative, and nothing entered here is booked, sent, or stored.</p>
+    <p>Practice details shown (address, phone, hours, rating, history) are from public listings. No prices are shown, as none were verified from a public source. The one figure on this page — recovered appointments — is labeled an estimate with its assumptions stated.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Hours by JS weekday (0=Sun): [open, close] in 24h, null = closed.
+  var HOURS = {0:null, 1:[7,17], 2:[7,17], 3:[7,17], 4:[7,19], 5:[7,16], 6:[7,13]};
+  var DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  var SERVICES = [
+    {id:"exam", name:"New patient exam", desc:"First visit — full exam, X-rays as needed, and a plan."},
+    {id:"cleaning", name:"Cleaning", desc:"Routine hygiene visit for existing patients."},
+    {id:"pediatric", name:"Pediatric visit", desc:"With the practice's pediatric dentist."},
+    {id:"prostho", name:"Prosthodontics consult", desc:"Crowns, bridges, implants & dentures — board-certified prosthodontist."}
+  ];
+
+  var state = { service: SERVICES[0], date: null, time: null };
+
+  function fmtHour(h){
+    var suffix = h >= 12 ? "PM" : "AM";
+    var hr = h % 12; if (hr === 0) hr = 12;
+    return hr + ":00 " + suffix;
+  }
+  function fmtTime(h, m){
+    var suffix = h >= 12 ? "PM" : "AM";
+    var hr = h % 12; if (hr === 0) hr = 12;
+    return hr + ":" + (m === 0 ? "00" : m) + " " + suffix;
+  }
+  function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+
+  /* Services */
+  var svcWrap = document.getElementById("services");
+  SERVICES.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "service";
+    b.setAttribute("aria-pressed", s === state.service ? "true" : "false");
+    b.innerHTML = "<b></b><small></small>";
+    b.querySelector("b").textContent = s.name;
+    b.querySelector("small").textContent = s.desc;
+    b.addEventListener("click", function(){
+      state.service = s;
+      svcWrap.querySelectorAll(".service").forEach(function(el){ el.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      renderSummary();
+    });
+    svcWrap.appendChild(b);
+  });
+
+  /* Days: next 14 */
+  var daysWrap = document.getElementById("days");
+  var today = new Date(); today.setHours(0,0,0,0);
+  var dayButtons = [];
+  for (var i = 0; i < 14; i++){
+    (function(offset){
+      var d = new Date(today); d.setDate(today.getDate() + offset);
+      var closed = !HOURS[d.getDay()];
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "day";
+      b.setAttribute("aria-pressed","false");
+      b.setAttribute("aria-label", DAY_NAMES[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate() + (closed ? " — closed" : ""));
+      b.innerHTML = '<span class="dow"></span><span class="dnum"></span><span class="dmon"></span>' + (closed ? '<span class="closed">Closed</span>' : "");
+      b.querySelector(".dow").textContent = DAY_NAMES[d.getDay()].slice(0,3);
+      b.querySelector(".dnum").textContent = d.getDate();
+      b.querySelector(".dmon").textContent = MON[d.getMonth()];
+      if (closed){ b.disabled = true; }
+      else {
+        b.addEventListener("click", function(){ selectDate(d, b); });
+      }
+      daysWrap.appendChild(b);
+      dayButtons.push({date:d, btn:b, closed:closed});
+    })(i);
+  }
+
+  function selectDate(d, btn){
+    state.date = d; state.time = null;
+    dayButtons.forEach(function(x){ x.btn.setAttribute("aria-pressed", x.btn === btn ? "true" : "false"); });
+    renderTimes(); renderSummary();
+  }
+
+  /* Times for selected date, inside practice hours.
+     Last start is 1 hour before close (demo assumption, stated on page).
+     A few slots are marked taken deterministically so the demo looks real. */
+  var timesWrap = document.getElementById("times");
+  var timeCtx = document.getElementById("time-context");
+  var hoursNote = document.getElementById("hours-note");
+  function renderTimes(){
+    timesWrap.innerHTML = "";
+    if (!state.date){ timeCtx.textContent = ""; hoursNote.textContent = ""; return; }
+    var hrs = HOURS[state.date.getDay()];
+    var label = DAY_NAMES[state.date.getDay()] + ", " + MON[state.date.getMonth()] + " " + state.date.getDate();
+    timeCtx.textContent = label;
+    hoursNote.textContent = "Open " + fmtHour(hrs[0]) + " – " + fmtHour(hrs[1]) + " on " + DAY_NAMES[state.date.getDay()] + "s. Last appointment starts 1 hour before close. Struck-through times are shown as taken (illustrative).";
+    var now = new Date();
+    var seedBase = state.date.getFullYear()*372 + (state.date.getMonth()+1)*31 + state.date.getDate();
+    for (var h = hrs[0]; h <= hrs[1]-1; h++){
+      [0,30].forEach(function(m){
+        if (h === hrs[1]-1 && m === 30) return; // keep last start at close-1h
+        var t = fmtTime(h,m);
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "time"; b.textContent = t;
+        b.setAttribute("aria-pressed","false");
+        var taken = ((seedBase * 7 + h * 3 + (m?1:0) * 5) % 4) === 0;
+        var past = sameDay(state.date, now) && (h < now.getHours() || (h === now.getHours() && m <= now.getMinutes()));
+        if (taken || past){
+          b.disabled = true;
+          b.setAttribute("aria-label", t + (past ? " — already passed" : " — taken"));
+        } else {
+          b.addEventListener("click", function(){
+            state.time = t;
+            timesWrap.querySelectorAll(".time").forEach(function(el){ el.setAttribute("aria-pressed","false"); });
+            b.setAttribute("aria-pressed","true");
+            renderSummary();
+          });
+        }
+        timesWrap.appendChild(b);
+      });
+    }
+  }
+
+  /* Summary + confirm */
+  var summary = document.getElementById("summary");
+  function dateLabel(){
+    return state.date ? DAY_NAMES[state.date.getDay()] + ", " + MON[state.date.getMonth()] + " " + state.date.getDate() : null;
+  }
+  function renderSummary(){
+    var parts = ["<b>" + state.service.name + "</b>"];
+    parts.push(state.date ? "on <b>" + dateLabel() + "</b>" : "— pick a day");
+    if (state.date) parts.push(state.time ? "at <b>" + state.time + "</b>" : "— pick a time");
+    summary.innerHTML = "Your visit: " + parts.join(" ") + "<br><span style='color:var(--muted)'>Westport Dental Associates · 329 Riverside Ave, Westport, CT</span>";
+  }
+
+  var errorEl = document.getElementById("form-error");
+  document.getElementById("confirm-btn").addEventListener("click", function(){
+    var name = document.getElementById("f-name").value.trim();
+    var phone = document.getElementById("f-phone").value.trim();
+    var problems = [];
+    if (!state.date) problems.push("pick a day");
+    if (state.date && !state.time) problems.push("pick a time");
+    if (!name) problems.push("add your name");
+    if (phone.replace(/\D/g,"").length < 7) problems.push("add a mobile number for the confirmation text");
+    if (problems.length){
+      errorEl.textContent = "Almost there — please " + problems.join(", ") + ".";
+      errorEl.classList.add("show");
+      return;
+    }
+    errorEl.classList.remove("show");
+    var first = name.split(/\s+/)[0];
+    document.getElementById("success-title").textContent = "You're booked, " + first + ".";
+    document.getElementById("success-detail").textContent =
+      state.service.name + " on " + dateLabel() + " at " + state.time +
+      " at Westport Dental Associates, 329 Riverside Ave, Westport, CT. A confirmation text would go to " + phone + ".";
+    var ref = "WDA-DEMO-" + Math.abs((state.date.getDate()*100 + state.time.length*17 + name.length*31) % 9000 + 1000);
+    document.getElementById("success-ref").textContent = "Demo reference: " + ref;
+    document.getElementById("booking-form").style.display = "none";
+    document.getElementById("success").classList.add("show");
+    document.getElementById("booking").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  document.getElementById("again-btn").addEventListener("click", function(){
+    document.getElementById("success").classList.remove("show");
+    document.getElementById("booking-form").style.display = "";
+    state.time = null;
+    timesWrap.querySelectorAll(".time").forEach(function(el){ el.setAttribute("aria-pressed","false"); });
+    renderSummary();
+  });
+
+  /* Default: first open day */
+  var firstOpen = dayButtons.filter(function(x){ return !x.closed; })[0];
+  if (firstOpen) selectDate(firstOpen.date, firstOpen.btn);
+  renderSummary();
+
+  /* Missed-call simulation */
+  var simBtn = document.getElementById("sim-btn");
+  var callLog = document.getElementById("call-log");
+  var msgs = ["m1","m2","m3"].map(function(id){ return document.getElementById(id); });
+  var simRunning = false;
+  simBtn.addEventListener("click", function(){
+    if (simRunning) return;
+    simRunning = true;
+    msgs.forEach(function(m){ m.classList.remove("show"); });
+    simBtn.disabled = true;
+    callLog.textContent = "Incoming call to (203) 227-3709… front desk is with a patient.";
+    setTimeout(function(){
+      callLog.textContent = "Call missed. Text-back fires automatically — within seconds:";
+      msgs[0].classList.add("show");
+    }, 1400);
+    setTimeout(function(){ msgs[1].classList.add("show"); }, 3000);
+    setTimeout(function(){
+      msgs[2].classList.add("show");
+      callLog.textContent = "Caller booked without anyone picking up the phone. (Demo — nothing was sent.)";
+      simBtn.disabled = false;
+      simBtn.textContent = "Run it again";
+      simRunning = false;
+    }, 4600);
+  });
+
+  /* Estimate */
+  var missed = document.getElementById("missed"), rate = document.getElementById("rate");
+  function renderEst(){
+    document.getElementById("missed-out").textContent = missed.value;
+    document.getElementById("rate-out").textContent = rate.value + "%";
+    var est = Math.round(Number(missed.value) * 4.33 * Number(rate.value) / 100);
+    document.getElementById("est-num").textContent = "≈ " + est;
+  }
+  missed.addEventListener("input", renderEst);
+  rate.addEventListener("input", renderEst);
+  renderEst();
+
+  /* Hours table (Mon-first), highlight today */
+  var order = [1,2,3,4,5,6,0];
+  var table = document.getElementById("hours-table");
+  order.forEach(function(dow){
+    var hrs = HOURS[dow];
+    var tr = document.createElement("tr");
+    if (dow === new Date().getDay()) tr.className = "today";
+    var td1 = document.createElement("td");
+    td1.textContent = DAY_NAMES[dow];
+    if (dow === new Date().getDay()){
+      var tag = document.createElement("span");
+      tag.className = "today-tag"; tag.textContent = "Today";
+      td1.appendChild(tag);
+    }
+    var td2 = document.createElement("td");
+    td2.textContent = hrs ? fmtHour(hrs[0]) + " – " + fmtHour(hrs[1]) : "Closed";
+    tr.appendChild(td1); tr.appendChild(td2);
+    table.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>

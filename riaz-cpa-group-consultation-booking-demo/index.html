@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>RIAZ CPA Group — Consultation Booking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5; --panel:#ffffff; --panel2:#f6f8fb; --ink:#14243a; --muted:#5a6b80;
+    --line:#d7dfea; --navy:#0e2238; --navy2:#16324f; --accent:#0e7a5f; --accent-ink:#ffffff;
+    --gold:#c08a1e; --gold-soft:#fdf3dd; --danger:#b3261e; --chip:#e7eef6;
+    --shadow:0 18px 44px rgba(14,34,56,.14); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a141f; --panel:#12202f; --panel2:#16283c; --ink:#e8eff6; --muted:#9db0c3;
+      --line:#26394e; --navy:#081726; --navy2:#0f2740; --accent:#2fae8c; --accent-ink:#04160f;
+      --gold:#e0aa3e; --gold-soft:#2c2410; --danger:#ff8a80; --chip:#1c3049;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:44px}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .demo-bar{background:var(--gold);color:#1d1503;text-align:center;font-weight:600;font-size:.92rem;padding:10px 16px}
+  .demo-bar strong{text-transform:uppercase;letter-spacing:.06em}
+
+  header.site{background:var(--navy);color:#eef3f8}
+  .site-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+  .wordmark{line-height:1.1}
+  .wordmark .name{font-family:"IBM Plex Serif",serif;font-size:1.7rem;font-weight:600;letter-spacing:.04em}
+  .wordmark .name span{color:var(--gold)}
+  .wordmark .sub{font-size:.78rem;color:#b9c9da;margin-top:4px}
+  .site nav{display:flex;flex-wrap:wrap;gap:6px}
+  .site nav a{color:#dbe6f1;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+  .site nav a:hover{background:rgba(255,255,255,.1)}
+
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 78%);color:#eef3f8;padding:34px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+  .hero h1{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 18px}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero p.lede{font-size:1.12rem;color:#c9d8e8;margin:0 0 22px;max-width:34rem}
+  .credit{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;margin-bottom:26px;max-width:36rem}
+  .credit strong{color:#fff}
+  .credit p{margin:0;color:#c9d8e8;font-size:.98rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;
+    padding:12px 22px;font-weight:600;text-decoration:none;min-height:48px;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-gold{background:var(--gold);color:#1d1503}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#eef3f8}
+  .btn-outline{background:var(--panel);border-color:var(--line);color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:36rem}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px}
+  .stat .big{font-family:"IBM Plex Mono",monospace;font-size:1.45rem;font-weight:600;color:#fff}
+  .stat .lbl{font-size:.8rem;color:#b9c9da;margin-top:2px}
+
+  /* Simulated listing card */
+  .listing{background:var(--panel);color:var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:22px;position:relative}
+  .listing .sim-tag{position:absolute;top:-13px;left:20px;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:700;
+    letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .listing h2{font-size:1.35rem;margin:6px 0 4px}
+  .stars{color:var(--gold);letter-spacing:.12em;font-size:1.05rem}
+  .rating-line{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;color:var(--muted);font-size:.95rem}
+  .rating-line b{color:var(--ink)}
+  .listing .meta{color:var(--muted);font-size:.95rem;margin:12px 0 0;display:grid;gap:5px}
+  .listing .meta b{color:var(--ink);font-weight:600}
+  .listing-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .listing-actions .wide{grid-column:1/-1}
+  .new-chip{display:inline-block;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold);
+    font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:8px}
+  .listing-note{font-size:.86rem;color:var(--muted);margin:14px 0 0}
+
+  section{padding:56px 0}
+  section.alt{background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:44rem;margin-bottom:30px}
+  .sec-head h2{font-family:"IBM Plex Serif",serif;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:600;line-height:1.18;margin:0 0 10px}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.03rem}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .booking{padding:26px}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .step-pill{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;min-height:40px}
+  .step-pill .n{font-family:"IBM Plex Mono",monospace;background:var(--navy);color:#fff;width:24px;height:24px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+  @media (prefers-color-scheme: dark){ .step-pill .n{background:var(--gold);color:#1d1503} }
+  fieldset{border:0;margin:0 0 24px;padding:0}
+  legend{font-weight:700;font-size:1.02rem;margin-bottom:12px;padding:0}
+  .opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt label{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px;background:var(--panel)}
+  .opt label .t{font-weight:600}
+  .opt label .d{font-size:.86rem;color:var(--muted)}
+  .opt input:checked + label{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel));box-shadow:inset 0 0 0 1px var(--accent)}
+  .opt input:focus-visible + label{outline:3px solid var(--gold);outline-offset:2px}
+  .days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .day{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 6px;text-align:center;font-weight:600}
+  .day small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .day[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel));box-shadow:inset 0 0 0 1px var(--accent)}
+  .day[disabled]{opacity:.45;cursor:not-allowed;text-decoration:none}
+  .times{display:flex;flex-wrap:wrap;gap:10px}
+  .time{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 20px;font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .time[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .hint{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:grid;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:600;font-size:.94rem}
+  .field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);min-height:48px;width:100%}
+  .summary{background:var(--panel2);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;margin:4px 0 20px}
+  .summary p{margin:0}
+  .summary .mono{font-weight:600}
+  .success{border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel));border-radius:14px;padding:20px;margin-top:20px}
+  .success h3{margin:0 0 8px}
+  .success p{margin:0 0 8px;color:var(--muted)}
+  .success p b{color:var(--ink)}
+  [hidden]{display:none!important}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .panel-card{padding:26px}
+  .panel-card h3{font-family:"IBM Plex Serif",serif;font-size:1.4rem;font-weight:600;margin:0 0 8px}
+  .panel-card > p{color:var(--muted);margin:0 0 18px}
+  .scenario-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .scen{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem}
+  .scen[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .scen[aria-pressed="true"]{background:var(--gold);color:#1d1503;border-color:var(--gold)} }
+  .phone{border:1.5px solid var(--line);border-radius:24px;background:var(--panel2);padding:16px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+  .phone-head{font-size:.82rem;color:var(--muted);text-align:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .phone-head b{color:var(--ink)}
+  .bubble{max-width:86%;border-radius:18px;padding:12px 15px;font-size:.96rem;line-height:1.45;animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .bubble.them{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+  .bubble.me{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px;align-self:flex-end}
+  .bubble.sys{align-self:center;background:var(--chip);color:var(--muted);font-size:.82rem;border-radius:999px;padding:6px 14px;text-align:center}
+  .bubble .linklike{font-weight:700;text-decoration:underline}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .quick button{border:1.5px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem}
+
+  .review-queue{display:grid;gap:12px;margin-bottom:20px}
+  .rq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+  .rq .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .rq p{margin:6px 0 0;color:var(--muted);font-size:.94rem}
+  .tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+  .tag.done{background:color-mix(in srgb,var(--accent) 12%,var(--panel));color:var(--accent);border-color:var(--accent)}
+  .draft{background:var(--panel2);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+  .draft p{margin:0;white-space:pre-wrap}
+  .draft .lbl{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:8px}
+  .flow-step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+  .flow-step .num{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:.85rem;letter-spacing:.08em}
+  .flow-step h3{margin:8px 0 8px;font-size:1.12rem}
+  .flow-step p{margin:0;color:var(--muted);font-size:.96rem}
+  .flow-step .arrow{position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--muted);z-index:1}
+
+  .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .slider-row{margin-bottom:22px}
+  .slider-row label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:8px}
+  .slider-row label output{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent)}
+  .slider-row input[type=range]{width:100%;accent-color:var(--accent);min-height:44px}
+  .slider-row .note{font-size:.86rem;color:var(--muted);margin:2px 0 0}
+  .est-out{display:grid;gap:12px}
+  .est{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--panel2)}
+  .est .big{font-family:"IBM Plex Mono",monospace;font-size:1.9rem;font-weight:600;line-height:1.15}
+  .est .lbl{color:var(--muted);font-size:.92rem;margin-top:4px}
+  .assumptions{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .assumptions p{margin:0 0 6px}
+
+  .audit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .audit-cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .audit-cell .score{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:600}
+  .audit-cell .score span{color:var(--muted);font-size:1rem}
+  .audit-cell h3{margin:4px 0 6px;font-size:1rem}
+  .audit-cell p{margin:0;color:var(--muted);font-size:.9rem}
+  .bar{height:8px;border-radius:99px;background:var(--chip);margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .bar i.low{background:var(--gold)}
+
+  footer{background:var(--navy);color:#c9d8e8;padding:44px 0 54px}
+  footer .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:32px}
+  footer h2{font-family:"IBM Plex Serif",serif;color:#fff;font-weight:600;margin:0 0 10px;font-size:1.5rem}
+  footer p{margin:0 0 12px}
+  footer a{color:var(--gold)}
+  .fine{font-size:.85rem;color:#93a9bf;border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px}
+
+  @media (max-width:860px){
+    .hero-grid,.duo,.calc,footer .cols{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .flow-step .arrow{display:none}
+    .days{grid-template-columns:repeat(5,1fr)}
+    .form-grid{grid-template-columns:1fr}
+    section{padding:42px 0}
+  }
+  @media (max-width:520px){
+    .days{grid-template-columns:repeat(3,1fr)}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .stat-row .stat:last-child{grid-column:1/-1}
+    .listing-actions{grid-template-columns:1fr}
+    .booking,.panel-card{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><strong>Concept demo</strong> — built for RIAZ CPA Group to preview. Nothing here books an appointment, sends a text, or posts a reply.</div>
+
+<header class="site">
+  <div class="wrap site-in">
+    <div class="wordmark">
+      <div class="name">RIAZ <span>CPA</span> GROUP</div>
+      <div class="sub">Text-wordmark placeholder — not the firm&rsquo;s logo</div>
+    </div>
+    <nav aria-label="Demo sections">
+      <a href="#book">Book</a>
+      <a href="#textback">Missed-call text</a>
+      <a href="#reviews">Review replies</a>
+      <a href="#estimate">Estimate</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your reviews already sell you. Now let Google <em>book</em> for you.</h1>
+      <p class="lede">One connected system for RIAZ CPA Group: a booking link on your Google listing, an automatic text when a call is missed, and a reply on every new review — so the reputation you have earned turns into consultations, even before 11&nbsp;AM or on a weekend.</p>
+      <div class="credit">
+        <p><strong>Credit where it is due:</strong> you already offer online scheduling on cpariaz.com — a free-consultation flow where a client shares a few details, then picks a time — plus a TaxDome portal for existing clients. This concept does not replace that. It connects it to the place new clients actually find you: your Google listing, which today has no booking link.</p>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#book">Try the booking flow</a>
+        <a class="btn btn-ghost" href="#textback">See the missed-call text</a>
+      </div>
+      <div class="stat-row" aria-label="Verified facts, checked December 16, 2026">
+        <div class="stat"><div class="big">5.0 ★</div><div class="lbl">Google rating, 424 reviews (checked Dec 16, 2026)</div></div>
+        <div class="stat"><div class="big">0</div><div class="lbl">Owner replies in the first 5 reviews checked</div></div>
+        <div class="stat"><div class="big">11–8</div><div class="lbl">Mon–Fri hours listed; no weekend hours listed</div></div>
+      </div>
+    </div>
+
+    <div class="listing" aria-label="Simulated Google listing">
+      <span class="sim-tag">Simulation — not Google</span>
+      <h2>RIAZ CPA GROUP</h2>
+      <div class="rating-line"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> <span>(424 reviews)</span> <span>· Accountant</span></div>
+      <div class="meta">
+        <span><b>580 Montgomery St, Unit 8</b>, Jersey City, NJ 07302</span>
+        <span>Mon–Fri <b>11:00 AM – 8:00 PM</b> · Sat–Sun: no hours listed</span>
+        <span>Family-owned, CPA-led tax, accounting &amp; advisory</span>
+      </div>
+      <div class="listing-actions">
+        <button class="btn btn-outline" id="mockCall" type="button">Call</button>
+        <button class="btn btn-outline" id="mockDir" type="button">Directions</button>
+        <a class="btn btn-accent wide" href="#book">Book a free consultation <span class="new-chip">New in this concept</span></a>
+      </div>
+      <p class="listing-note" id="mockNote">Today, this listing has no booking button — a ready-to-book prospect has to leave Google, find your website, and complete an intake form before seeing a single open time. The button above is the fix: one tap from your reviews to a held time.</p>
+    </div>
+  </div>
+</div>
+
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Fix 1 · Booking on Google</p>
+      <h2>Times first, details second — in one tap from your listing</h2>
+      <p>Your current website flow asks for intake details before showing any times. This concept flips the order and puts it on Google: pick a service, see openings inside your listed hours (demo slots below are illustrative), then add contact details. Free consultation is the only price shown, because it is the only one you publish.</p>
+    </div>
+
+    <div class="card booking">
+      <div class="steps" aria-hidden="true">
+        <span class="step-pill"><span class="n">1</span> Service &amp; location</span>
+        <span class="step-pill"><span class="n">2</span> Day &amp; time</span>
+        <span class="step-pill"><span class="n">3</span> Your details</span>
+      </div>
+
+      <form id="bookForm" novalidate>
+        <fieldset>
+          <legend>What do you need help with?</legend>
+          <div class="opt-grid" id="serviceGrid">
+            <div class="opt"><input type="radio" name="service" id="svc-tax" value="Tax preparation" checked>
+              <label for="svc-tax"><span class="t">Tax preparation</span><span class="d">Individual, partnership, S corp, corporation, rentals, multi-state</span></label></div>
+            <div class="opt"><input type="radio" name="service" id="svc-books" value="Bookkeeping &amp; payroll">
+              <label for="svc-books"><span class="t">Bookkeeping &amp; payroll</span><span class="d">Ongoing books and payroll for your business</span></label></div>
+            <div class="opt"><input type="radio" name="service" id="svc-plan" value="Tax planning &amp; advisory">
+              <label for="svc-plan"><span class="t">Tax planning &amp; advisory</span><span class="d">Plan ahead instead of catching up at filing time</span></label></div>
+            <div class="opt"><input type="radio" name="service" id="svc-notice" value="IRS / state notice help">
+              <label for="svc-notice"><span class="t">IRS / state notice help</span><span class="d">Notices and representation</span></label></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Location</legend>
+          <div class="opt-grid">
+            <div class="opt"><input type="radio" name="location" id="loc-jc" value="Jersey City" checked>
+              <label for="loc-jc"><span class="t">Jersey City</span><span class="d">580 Montgomery St, Unit 8 · Mon–Fri 11 AM–8 PM</span></label></div>
+            <div class="opt"><input type="radio" name="location" id="loc-ed" value="Edison">
+              <label for="loc-ed"><span class="t">Edison</span><span class="d">3826 Park Avenue, Suite 103 · by appointment only</span></label></div>
+          </div>
+          <p class="hint" id="locHint">Jersey City times below follow your listed hours. Edison is by appointment only, so a live version would treat an Edison pick as a request to confirm, not an instant booking.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pick a day</legend>
+          <div class="days" id="dayGrid" role="group" aria-label="Choose a day"></div>
+          <p class="hint">Weekends are disabled because no Saturday or Sunday hours are listed. In the live system, a weekend visitor still gets the missed-call text and can hold a weekday time — see Fix 2.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pick a time <span class="mono" style="font-weight:500;color:var(--muted);font-size:.85rem">(demo slots — illustrative, not live availability)</span></legend>
+          <div class="times" id="timeGrid" role="group" aria-label="Choose a time"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="form-grid">
+            <div class="field"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" placeholder="e.g. Jordan Lee"></div>
+            <div class="field"><label for="fPhone">Mobile phone (for confirmation text)</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="(201) 555-0100"></div>
+            <div class="field full"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <div class="field full"><label for="fNotes">Anything the team should know? (optional)</label>
+              <textarea id="fNotes" name="notes" rows="3" placeholder="e.g. New S corp, first year filing, received a state notice…"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="summary" aria-live="polite"><p id="summaryText">Choose a day and time above to see your consultation summary.</p></div>
+        <p class="hint" id="formError" role="alert" style="color:var(--danger);font-weight:600" hidden></p>
+        <button class="btn btn-accent" type="submit" style="font-size:1.05rem;padding:14px 30px">Hold this free consultation (demo)</button>
+        <p class="hint">Concept demo: submitting shows what the client would see. Nothing is booked, emailed, or texted.</p>
+      </form>
+
+      <div class="success" id="bookSuccess" hidden tabindex="-1">
+        <h3>✓ That is what your client would see</h3>
+        <p id="successText"></p>
+        <p>In the live system, the client instantly gets a confirmation text and email, a reminder before the appointment, and the intake lands in your existing workflow — TaxDome stays exactly as it is for existing clients.</p>
+        <button class="btn btn-outline" id="bookAgain" type="button">Run the demo again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="textback">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Fix 2 &amp; 3 · Never miss, never leave a review unanswered</p>
+      <h2>The calls you cannot take, and the reviews you have not answered</h2>
+      <p>With an 11 AM open, no listed weekend hours, and a team that sits with clients, some calls will land when nobody can pick up. And 424 five-star reviews with no owner replies in the first five checked is marketing sitting silent. Both fixes run on their own, with your approval where it counts.</p>
+    </div>
+
+    <div class="duo">
+      <div class="card panel-card">
+        <h3>Missed-call text-back</h3>
+        <p>Pick a moment, simulate the missed call, and watch what the caller receives seconds later — a text with the booking link, instead of silence and a trip to the next firm on Google.</p>
+        <div class="scenario-row" role="group" aria-label="Choose a scenario">
+          <button class="scen" type="button" data-scen="morning" aria-pressed="true">Tue 9:40 AM — before open</button>
+          <button class="scen" type="button" data-scen="saturday" aria-pressed="false">Sat 10:15 AM — no hours listed</button>
+          <button class="scen" type="button" data-scen="busy" aria-pressed="false">Thu 2:05 PM — team with clients</button>
+        </div>
+        <div class="phone" aria-live="polite" aria-label="Simulated text conversation">
+          <div class="phone-head"><b>RIAZ CPA GROUP</b> · simulated texts — nothing is sent</div>
+          <div id="chatLog" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+          <button class="btn btn-accent" id="simulateCall" type="button">Simulate the missed call</button>
+          <button class="btn btn-outline" id="resetChat" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="card panel-card" id="reviews">
+        <h3>Review-reply studio</h3>
+        <p>Newest first, a short draft is prepared for each review and waits for a one-tap approval before posting. Review text below is illustrative — real client reviews are not reproduced in this demo.</p>
+        <div class="review-queue">
+          <div class="rq">
+            <div class="top"><span class="stars" aria-label="5 stars">★★★★★</span><span class="tag" id="rqTag1">Awaiting reply</span></div>
+            <p>Recent 5-star Google review (text not reproduced). One of 424 reviews at a 5.0 average, checked Dec 16, 2026.</p>
+          </div>
+          <div class="rq">
+            <div class="top"><span class="stars" aria-label="5 stars">★★★★★</span><span class="tag">Awaiting reply</span></div>
+            <p>Next in the queue. Working newest-first keeps the replies a prospect sees current.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="revName">Reviewer first name (demo)</label><input id="revName" placeholder="e.g. Priya" value="Priya"></div>
+          <div class="field"><label for="revService">What they mentioned</label>
+            <select id="revService">
+              <option value="tax preparation">Tax preparation</option>
+              <option value="bookkeeping and payroll">Bookkeeping &amp; payroll</option>
+              <option value="tax planning">Tax planning</option>
+              <option value="help with an IRS notice">IRS notice help</option>
+              <option value="their consultation">A consultation</option>
+            </select></div>
+          <div class="field full"><label for="revTone">Tone</label>
+            <select id="revTone">
+              <option value="warm">Warm &amp; personal</option>
+              <option value="brief">Short &amp; simple</option>
+              <option value="referral">Warm, with a gentle referral ask</option>
+            </select></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+          <button class="btn btn-accent" id="genReply" type="button">Draft the reply</button>
+          <button class="btn btn-outline" id="copyReply" type="button" disabled>Copy draft</button>
+          <button class="btn btn-outline" id="approveReply" type="button" disabled>Approve (demo)</button>
+        </div>
+        <div class="draft" id="draftBox" hidden>
+          <div class="lbl">Draft reply — owner approves before anything posts</div>
+          <p id="draftText"></p>
+        </div>
+        <p class="hint" id="replyStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">One system, three doors</p>
+      <h2>Every path leads to a held consultation</h2>
+      <p>Each piece feeds the next: reviews persuade, booking captures, text-back rescues the calls that slip through, and fresh replies keep the listing looking alive.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="num">DOOR 1 · GOOGLE</div><h3>Reviews → one-tap booking</h3>
+        <p>A prospect reading your 424 reviews taps “Book a free consultation” and holds a time inside your Mon–Fri 11 AM–8 PM hours — no detour to the website, no intake form before seeing openings.</p>
+        <span class="arrow" aria-hidden="true">→</span></div>
+      <div class="flow-step"><div class="num">DOOR 2 · THE PHONE</div><h3>Missed call → instant text</h3>
+        <p>Before 11, on a weekend, or mid-appointment: the caller gets a text with the same booking link within seconds, and can reply with a question instead of calling the next firm.</p>
+        <span class="arrow" aria-hidden="true">→</span></div>
+      <div class="flow-step"><div class="num">DOOR 3 · REVIEWS</div><h3>Happy client → answered review</h3>
+        <p>After a consultation, a review request goes out; each new review gets a drafted, owner-approved reply, newest first — so the next prospect sees a firm that responds.</p></div>
+    </div>
+    <p class="hint">What stays exactly as it is: your website scheduler, your TaxDome client portal, your free consultations, and both locations. This system connects to them; it does not replace them.</p>
+  </div>
+</section>
+
+<section class="alt" id="estimate">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">What it could be worth</p>
+      <h2>Run your own numbers</h2>
+      <p>Every figure below is an <b>ESTIMATE</b> built only from the assumptions you set with the sliders. No RIAZ CPA Group prices are used — the free consultation is your only published price, and the value-per-client slider is your assumption, not a quote.</p>
+    </div>
+    <div class="card panel-card calc">
+      <div>
+        <div class="slider-row">
+          <label for="missed">Calls missed or unanswered per week <output id="missedOut">5</output></label>
+          <input type="range" id="missed" min="0" max="30" step="1" value="5">
+          <p class="note">Assumption: calls that land before 11 AM, on weekends, or while the team is with clients.</p>
+        </div>
+        <div class="slider-row">
+          <label for="conv">Share who book after the text-back <output id="convOut">20%</output></label>
+          <input type="range" id="conv" min="0" max="60" step="5" value="20">
+          <p class="note">Assumption: of those missed callers, the share who tap the link and hold a consultation.</p>
+        </div>
+        <div class="slider-row">
+          <label for="value">Assumed first-year value per new client <output id="valueOut">$1,500</output></label>
+          <input type="range" id="value" min="250" max="5000" step="250" value="1500">
+          <p class="note">Your assumption only — RIAZ CPA Group publishes no service prices, so nothing here is presented as your fee.</p>
+        </div>
+        <div class="assumptions">
+          <p><b>ESTIMATE — assumptions shown:</b> 52 weeks a year; every booked consultation becomes a client at the assumed value; no-shows, seasonality (tax season), and repeat years are excluded.</p>
+          <p>Formula: missed calls/week × 52 × booking share × assumed value. Change any slider and the ESTIMATE updates.</p>
+        </div>
+      </div>
+      <div class="est-out" aria-live="polite">
+        <div class="est"><span class="tag">Estimate</span>
+          <div class="big" id="estConsults">52</div>
+          <div class="lbl">ESTIMATE — extra consultations held per year from text-back alone</div></div>
+        <div class="est"><span class="tag">Estimate</span>
+          <div class="big" id="estRevenue">$78,000</div>
+          <div class="lbl">ESTIMATE — first-year revenue those clients represent, at your assumed value</div></div>
+        <div class="est"><span class="tag">Estimate</span>
+          <div class="big" id="estMonthly">4.3</div>
+          <div class="lbl">ESTIMATE — extra consultations per month, on average</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Why these three fixes</p>
+      <h2>What a Dec 16, 2026 check of your public presence found</h2>
+      <p>Scores from a review of your Google listing and website. Nothing was submitted, called, or emailed to produce them.</p>
+    </div>
+    <div class="audit-grid">
+      <div class="audit-cell"><div class="score">9<span>/10</span></div><h3>Reviews</h3>
+        <p>5.0 stars across 424 reviews — among the strongest reputations around. Caveat: 0 owner replies in the first 5 checked.</p>
+        <div class="bar"><i style="width:90%"></i></div></div>
+      <div class="audit-cell"><div class="score">6<span>/10</span></div><h3>Booking</h3>
+        <p>Online scheduling exists on your site — ahead of most firms. But no booking link on Google, and intake comes before any times are shown.</p>
+        <div class="bar"><i class="low" style="width:60%"></i></div></div>
+      <div class="audit-cell"><div class="score">6<span>/10</span></div><h3>Google profile</h3>
+        <p>Address, phone, website, evening hours to 8 PM. Gaps: no booking link, no review replies, no after-hours path from the listing.</p>
+        <div class="bar"><i class="low" style="width:60%"></i></div></div>
+      <div class="audit-cell"><div class="score">4<span>/10</span></div><h3>Response time</h3>
+        <p>Not directly measured — no inquiry was submitted. No stated response time anywhere, an 11 AM open, and no listed weekend hours.</p>
+        <div class="bar"><i class="low" style="width:40%"></i></div></div>
+      <div class="audit-cell"><div class="score">7<span>/10</span></div><h3>Website</h3>
+        <p>Polished and complete: services, both locations, published email, free consultations, TaxDome portal. Hours and team bios are not on the site.</p>
+        <div class="bar"><i style="width:70%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Want this connected to your real listing?</h2>
+        <p>This concept was prepared for RIAZ CPA Group by Max Fihma at Fihma Advisory, who helps accounting firms through AI with booking and missed-call text-back. A short conversation can walk through what connecting it to your Google listing, your existing scheduler, and TaxDome would actually involve. No pressure, no obligation.</p>
+        <a class="btn btn-gold" href="mailto:max@fihmaadvisory.com?subject=RIAZ%20CPA%20Group%20booking%20demo">Email Max about this demo</a>
+      </div>
+      <div>
+        <p><b style="color:#fff">RIAZ CPA GROUP</b> <span style="font-size:.82rem">(text-wordmark placeholder)</span></p>
+        <p>580 Montgomery St, Unit 8<br>Jersey City, NJ 07302<br>Mon–Fri 11:00 AM – 8:00 PM</p>
+        <p>Edison: 3826 Park Avenue, Suite 103<br>By appointment only</p>
+        <p>Jersey City: <a href="tel:+19175316299">(917) 531-6299</a><br>
+           Edison: <a href="tel:+17328802999">(732) 880-2999</a><br>
+           <a href="mailto:info@cpariaz.com">info@cpariaz.com</a></p>
+      </div>
+    </div>
+    <p class="fine">Concept demo only. The listing, texts, time slots, and review queue on this page are simulations — nothing was booked, sent, or posted, and no real client review is reproduced. Facts shown (5.0 stars / 424 reviews, hours, locations, services, free consultation) were verified from the firm&rsquo;s public listing and website on December 16, 2026. Every revenue and consultation figure is an ESTIMATE based on the assumptions shown beside it. Existing clients continue to use the TaxDome portal.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* Simulated listing buttons */
+  $("mockCall").addEventListener("click", function(){
+    $("mockNote").innerHTML = "In this concept, tapping <b>Call</b> still rings (917) 531-6299 as usual. The difference is what happens when nobody can pick up — <a href=\"#textback\">try the missed-call text-back below</a>.";
+  });
+  $("mockDir").addEventListener("click", function(){
+    $("mockNote").innerHTML = "Directions work as they do today, to <b>580 Montgomery St, Unit 8, Jersey City</b>. The only change in this concept is the booking button above.";
+  });
+
+  /* ---------- Booking ---------- */
+  var selectedDay = null, selectedTime = null;
+  var dayGrid = $("dayGrid"), timeGrid = $("timeGrid");
+  var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var today = new Date(); today.setHours(0,0,0,0);
+
+  for (var i = 0; i < 10; i++){
+    (function(offset){
+      var d = new Date(today); d.setDate(today.getDate() + offset);
+      var dow = d.getDay(), weekend = (dow === 0 || dow === 6);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "day"; btn.setAttribute("aria-pressed","false");
+      var label = (offset === 0 ? "Today" : DOW[dow]) + " " + MON[d.getMonth()] + " " + d.getDate();
+      btn.innerHTML = esc(DOW[dow]) + " " + d.getDate() + "<small>" + (weekend ? "No hours listed" : MON[d.getMonth()] + (offset===0 ? " · today" : "")) + "</small>";
+      btn.setAttribute("aria-label", label + (weekend ? " — no weekend hours listed, unavailable" : ""));
+      if (weekend){ btn.disabled = true; }
+      btn.addEventListener("click", function(){
+        selectedDay = { date: d, label: DOW[dow] + ", " + MON[d.getMonth()] + " " + d.getDate() };
+        Array.prototype.forEach.call(dayGrid.children, function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        renderTimes(); updateSummary();
+      });
+      dayGrid.appendChild(btn);
+    })(i);
+  }
+
+  function renderTimes(){
+    timeGrid.innerHTML = ""; selectedTime = null;
+    var slots = ["11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM","7:00 PM"];
+    slots.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "time"; b.textContent = t; b.setAttribute("aria-pressed","false");
+      b.addEventListener("click", function(){
+        selectedTime = t;
+        Array.prototype.forEach.call(timeGrid.children, function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true"); updateSummary();
+      });
+      timeGrid.appendChild(b);
+    });
+  }
+  renderTimes();
+
+  function chosen(name){
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+  function updateSummary(){
+    var svc = chosen("service"), loc = chosen("location");
+    if (selectedDay && selectedTime){
+      $("summaryText").innerHTML = "Free consultation — <span class=\"mono\">" + esc(svc) + "</span> at <span class=\"mono\">" + esc(loc) +
+        "</span>, <span class=\"mono\">" + esc(selectedDay.label) + " at " + esc(selectedTime) + "</span>." +
+        (loc === "Edison" ? " Edison is by appointment only, so this would be sent as a request to confirm." : "");
+    } else {
+      $("summaryText").textContent = "Choose a day and time above to see your consultation summary.";
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="service"],input[name="location"]'), function(r){
+    r.addEventListener("change", updateSummary);
+  });
+
+  $("bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $("formError"), name = $("fName").value.trim(),
+        phone = $("fPhone").value.trim(), email = $("fEmail").value.trim();
+    var problems = [];
+    if (!selectedDay || !selectedTime) problems.push("pick a day and time");
+    if (!name) problems.push("add your name");
+    if (!phone && !email) problems.push("add a phone or email for the confirmation");
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) problems.push("check the email address");
+    if (problems.length){
+      err.textContent = "Almost there — please " + problems.join(", ") + ".";
+      err.hidden = false; return;
+    }
+    err.hidden = true;
+    var loc = chosen("location");
+    $("successText").innerHTML = "<b>" + esc(name.split(" ")[0]) + "</b>, your free " + esc(chosen("service").toLowerCase()) +
+      " consultation at <b>" + esc(loc) + "</b> would be held for <b>" + esc(selectedDay.label) + " at " + esc(selectedTime) + "</b>" +
+      (loc === "Edison" ? " (as a request to confirm, since Edison is by appointment only)" : "") +
+      ". <b>Demo only — nothing was actually booked or sent.</b>";
+    $("bookSuccess").hidden = false;
+    $("bookSuccess").focus();
+  });
+  $("bookAgain").addEventListener("click", function(){
+    $("bookSuccess").hidden = true;
+    $("bookForm").reset();
+    selectedDay = null; selectedTime = null;
+    Array.prototype.forEach.call(dayGrid.children, function(b){ b.setAttribute("aria-pressed","false"); });
+    renderTimes(); updateSummary();
+    document.getElementById("book").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  });
+
+  /* ---------- Missed-call text-back ---------- */
+  var scenarios = {
+    morning:  { when: "Tuesday 9:40 AM", why: "the Jersey City office does not open until 11:00 AM" },
+    saturday: { when: "Saturday 10:15 AM", why: "no weekend hours are listed" },
+    busy:     { when: "Thursday 2:05 PM", why: "the team is sitting with clients" }
+  };
+  var currentScen = "morning";
+  var chatLog = $("chatLog");
+
+  function bubble(cls, html){
+    var d = document.createElement("div");
+    d.className = "bubble " + cls; d.innerHTML = html;
+    chatLog.appendChild(d); return d;
+  }
+  function resetChat(){
+    chatLog.innerHTML = "";
+    bubble("sys", "Pick a scenario, then simulate the missed call.");
+  }
+  resetChat();
+
+  Array.prototype.forEach.call(document.querySelectorAll(".scen"), function(b){
+    b.addEventListener("click", function(){
+      currentScen = b.getAttribute("data-scen");
+      Array.prototype.forEach.call(document.querySelectorAll(".scen"), function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); resetChat();
+    });
+  });
+  $("resetChat").addEventListener("click", resetChat);
+
+  $("simulateCall").addEventListener("click", function(){
+    var s = scenarios[currentScen];
+    chatLog.innerHTML = "";
+    bubble("sys", "📞 Missed call · " + s.when + " — " + s.why + ".");
+    var delay = reduced ? 0 : 700;
+    setTimeout(function(){
+      bubble("them", "Hi, this is <b>RIAZ CPA GROUP</b> in Jersey City — sorry we missed your call. " +
+        "You can hold a <b>free consultation</b> here in one tap: <span class=\"linklike\">book.riazcpa.example</span> " +
+        "(Mon–Fri, 11 AM–8 PM). Or just reply to this text with your question and we will get back to you.");
+      var quick = document.createElement("div"); quick.className = "quick";
+      var b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Reply: “Book me in”";
+      var b2 = document.createElement("button"); b2.type = "button"; b2.textContent = "Reply: “I got an IRS notice”";
+      quick.appendChild(b1); quick.appendChild(b2); chatLog.appendChild(quick);
+
+      b1.addEventListener("click", function(){
+        quick.remove();
+        bubble("me", "Book me in");
+        setTimeout(function(){
+          bubble("them", "Perfect — tap the link above and pick any open time. You will get a confirmation text right away, and a reminder before your consultation. Anything you would like us to know beforehand, just reply here.");
+          var go = document.createElement("div"); go.className = "quick";
+          var a = document.createElement("a"); a.href = "#book"; a.className = "btn btn-accent"; a.textContent = "Open the booking demo";
+          go.appendChild(a); chatLog.appendChild(go);
+        }, reduced ? 0 : 600);
+      });
+      b2.addEventListener("click", function(){
+        quick.remove();
+        bubble("me", "I got an IRS notice");
+        setTimeout(function(){
+          bubble("them", "Thanks for telling us — notices are time-sensitive, so we have flagged this for the team. " +
+            "If you would like, hold a free consultation here: <span class=\"linklike\">book.riazcpa.example</span> and bring the notice with you. " +
+            "Please do not text photos of documents with personal details; the team will share a secure upload link.");
+        }, reduced ? 0 : 600);
+      });
+    }, delay);
+  });
+
+  /* ---------- Review replies ---------- */
+  var draft = "";
+  $("genReply").addEventListener("click", function(){
+    var name = $("revName").value.trim() || "there";
+    var svc = $("revService").value, tone = $("revTone").value;
+    if (tone === "brief"){
+      draft = "Thank you, " + name + "! We appreciate you trusting RIAZ CPA Group with " + svc + ", and we are glad it went well. — The RIAZ CPA Group team";
+    } else if (tone === "referral"){
+      draft = "Thank you so much, " + name + "! Hearing that " + svc + " went smoothly means a lot to our family-owned team here in Jersey City. " +
+        "If a friend or fellow business owner ever needs a hand with their taxes or books, we would be honored by the introduction. — The RIAZ CPA Group team";
+    } else {
+      draft = "Thank you, " + name + "! We are so glad " + svc + " went well. Knowing your name and your numbers is exactly how we like to work, " +
+        "and we appreciate you taking the time to say so. We look forward to helping again whenever you need us. — The RIAZ CPA Group team";
+    }
+    $("draftText").textContent = draft;
+    $("draftBox").hidden = false;
+    $("copyReply").disabled = false; $("approveReply").disabled = false;
+    $("replyStatus").textContent = "Draft ready. In the live system it waits here until someone on the team approves it — nothing posts on its own.";
+  });
+  $("copyReply").addEventListener("click", function(){
+    if (!draft) return;
+    function done(){ $("replyStatus").textContent = "Draft copied — paste it wherever you like. (Demo: nothing was posted.)"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(draft).then(done, function(){ $("replyStatus").textContent = "Copy was blocked by the browser — select the draft text above to copy it manually."; });
+    } else {
+      $("replyStatus").textContent = "Select the draft text above to copy it manually.";
+    }
+  });
+  $("approveReply").addEventListener("click", function(){
+    var tag = $("rqTag1");
+    tag.textContent = "Reply approved (demo)"; tag.className = "tag done";
+    $("replyStatus").textContent = "Approved in the demo. In the live system this is the one tap that posts the reply under the review — here, nothing was posted.";
+    $("approveReply").disabled = true;
+  });
+
+  /* ---------- Estimate calculator ---------- */
+  function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+  function calc(){
+    var missed = +$("missed").value, conv = +$("conv").value, value = +$("value").value;
+    $("missedOut").textContent = missed;
+    $("convOut").textContent = conv + "%";
+    $("valueOut").textContent = money(value);
+    var consults = missed * 52 * (conv / 100);
+    $("estConsults").textContent = Math.round(consults).toLocaleString("en-US");
+    $("estRevenue").textContent = money(consults * value);
+    $("estMonthly").textContent = (consults / 12).toFixed(1);
+  }
+  ["missed","conv","value"].forEach(function(id){ $(id).addEventListener("input", calc); });
+  calc();
+  updateSummary();
+})();
+</script>
+</body>
+</html>
